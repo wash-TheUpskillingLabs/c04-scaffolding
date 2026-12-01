@@ -75,19 +75,16 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
   <!-- Screen 3: result, then pick one gap -->
   <section id="result" hidden>
-    <!-- TODO(human): The shape of the result. Options you were weighing:
-         (1) Plain: name their biggest gap area and one next step.
-         (2) Persona: a playful name for where they are.
-         (3) Map: show every area's count and let them spot the gap themselves.
-         Weigh: your question's first half is "can they spot their own gaps?"
-         If the page names the gap for them, you can't watch them spot it.
-         For now this shows a plain count per area as a stand-in. -->
-    <h2>[Result heading]</h2>
-    <ul class="tally" id="tally"></ul>
-
-    <!-- TODO(human): One possible next step per gap area. Write one line for each area in NEXT_STEPS below.
-         Weigh: a real link sends them off the page mid-test. A made-up step keeps them here. -->
+    <!-- Result: a persona (builder's choice, Dec 1). Text lives in PERSONAS in the script. -->
+    <p class="quiet">[Result heading, e.g. "You're..."]</p>
+    <h1 id="persona"></h1>
+    <p id="line"></p>
     <p id="next"></p>
+
+    <!-- TODO(human): keep or delete the counts below the persona.
+         Keeping them lets the person check the persona against their own answers.
+         Deleting them keeps the result simple and more quiz-like. -->
+    <ul class="tally" id="tally"></ul>
 
     <h2>Pick one thing to work on</h2>
     <div class="field">
@@ -129,31 +126,38 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
 </main>
 <script>
-// The statements. Area A is yours, from #23, #29, #39 and #42.
-// Areas B and C are Claude's suggestions for you to keep, cut or rewrite.
-// B comes from the volunteer organizer's Week 0 doc (no interview backs it yet). C comes from #23, #42 and #17.
-// TODO(human): Final list and wording. Keep "I can ..." (a thing you could do), per your choice.
+// The statements, chosen by the builder (Dec 1).
+// GitHub: from #23, #29, #39 and #42. AI context: from the volunteer organizer's Week 0 doc.
+// Luma and Slack: setup, from the Week 0 doc; Luma also from #42 ("I don't think everyone probably knew to [go on] Luma").
+// Tech terms: "what is shipping?" from #23.
+// TODO(human): the area names and which statement goes in which area. The grouping below is a first pass by Claude.
 const AREAS = {
   A: "GitHub and teamwork",
   B: "Working with AI",
-  C: "How the Cycle works",
+  C: "Getting set up",
+  D: "Tech words",
 };
 const STATEMENTS = [
   { area: "A", text: "I can explain to a friend what a pull request is" },
   { area: "A", text: "I can connect Claude to GitHub" },
-  { area: "A", text: "I know how to create branches" }, // TODO(human): "I know how" or "I can create a branch"?
+  { area: "A", text: "I can create a branch" },
   { area: "A", text: "I can get my teammates' work into one shared repo" },
   { area: "B", text: "I can give an AI tool enough context to get a useful first answer" },
-  { area: "B", text: "I can tell when an AI answer might be made up, and check it" },
-  { area: "B", text: "I know what I shouldn't paste into an AI tool" },
-  { area: "C", text: "I can explain what \"shipping\" means in a Build Cycle" },
-  { area: "C", text: "I can explain what \"you do the thinking, Claude does the clerical work\" asks of me" },
-  { area: "C", text: "I back up my work as I go" },
+  { area: "C", text: "I can register for an event in Luma" },
+  { area: "C", text: "I can join a channel on Slack" },
+  { area: "D", text: "I can understand tech terms like \"to ship something\", \"repo or repository\", \"Front end / Back end\"" },
 ];
 const CHOICES = ["I can", "Not sure", "What's that?"];
 
-// TODO(human): one possible next step per area (see the note on screen 3).
-const NEXT_STEPS = { A: "[Next step for A]", B: "[Next step for B]", C: "[Next step for C]" };
+// The result is a persona, chosen by the builder (Dec 1). One per gap area: the area with the most "What's that?".
+// TODO(human): each persona's name and one encouraging sentence, and one possible next step.
+// Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
+const PERSONAS = {
+  A: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+  B: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+  C: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+  D: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+};
 // TODO(human): a one-sentence explanation per statement, or delete screen 4's first block.
 const EXPLAIN = {};
 
@@ -196,9 +200,14 @@ $("done").onclick = () => {
   $("tally").innerHTML = Object.keys(AREAS).map((a) =>
     `<li>${AREAS[a]}: ${count[a].whatsThat} "What's that?", ${count[a].notSure} "Not sure", out of ${count[a].total}</li>`).join("");
 
-  // Stand-in: the area with the most "What's that?" (ties: the first one). Replace with your result shape.
-  const gapArea = Object.keys(AREAS).sort((x, y) => count[y].whatsThat - count[x].whatsThat)[0];
-  $("next").textContent = NEXT_STEPS[gapArea];
+  // The area with the most "What's that?", then most "Not sure" (ties: the first one).
+  const gapArea = Object.keys(AREAS).sort((x, y) =>
+    (count[y].whatsThat - count[x].whatsThat) || (count[y].notSure - count[x].notSure))[0];
+  const p = PERSONAS[gapArea];
+  $("persona").textContent = p.name;
+  $("line").textContent = p.line;
+  $("next").textContent = p.next;
+  window.gapArea = gapArea;
 
   // Offer every statement they didn't mark "I can".
   const sel = $("gap");
@@ -219,6 +228,7 @@ $("save").onclick = () => {
     "Answers:",
     ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
     `Totals: ${tally["I can"]} I can, ${tally["Not sure"]} Not sure, ${tally["What's that?"]} What's that?`,
+    `Persona shown: ${AREAS[window.gapArea]}`,
     `Picked: ${$("gap").value === "" ? "(none)" : STATEMENTS[$("gap").value].text}`,
     `Goal: ${$("goal").value || "(blank)"}`,
     `When: ${$("when").value || "(none)"}`,

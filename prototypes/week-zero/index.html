@@ -53,21 +53,17 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
   <!-- Screen 1: intro -->
   <section id="intro">
-    <!-- TODO(human): What the person sees first.
-         Decide: the title, and one or two sentences that set up why they're doing this.
-         Weigh: your script already sets the scene out loud, so the page may need very little.
-         Words like "test" or "assessment" can make people answer the way they think they should.
-         Fun (your BuzzFeed idea) lowers the stakes, but too much polish and people turn polite. -->
-    <h1>[Title goes here]</h1>
-    <p>[One or two sentences: what this is and why they're doing it.]</p>
-    <!-- TODO(human): The start button's label. -->
-    <button type="button" id="start">[Start]</button>
+    <!-- Claude's plain first draft, added at the builder's request (Dec 1).
+         TODO(human): rewrite in your voice, or keep. Weigh: does it feel like a test? Does "before you join a team" push them toward "before"? -->
+    <h1>What's your Week 0?</h1>
+    <p>Before you join a project team, see what you already know and what you might want to learn first. Ten quick questions. There are no wrong answers.</p>
+    <button type="button" id="start">Start</button>
   </section>
 
   <!-- Screen 2: the statements -->
   <section id="quiz" hidden>
-    <!-- TODO(human): One line of instructions above the list, if any. -->
-    <p>[Instructions, if any.]</p>
+    <!-- Claude's draft. TODO(human): check it. -->
+    <p>For each one, pick the answer that fits you today.</p>
     <ol id="list"></ol>
     <button type="button" id="done" disabled>[See my results]</button>
     <p class="quiet" id="left"></p>
@@ -145,7 +141,10 @@ const STATEMENTS = [
   { area: "B", text: "I can give an AI tool enough context to get a useful first answer" },
   { area: "C", text: "I can register for an event in Luma" },
   { area: "C", text: "I can join a channel on Slack" },
-  { area: "D", text: "I can understand tech terms like \"to ship something\", \"repo or repository\", \"Front end / Back end\"" },
+  // Split from one bundled line by the builder (Dec 1). Wording uses the "explain to a friend" test, by Claude: check it.
+  { area: "D", text: "I can explain to a friend what \"to ship something\" means" },
+  { area: "D", text: "I can explain to a friend what a repo (repository) is" },
+  { area: "D", text: "I can explain to a friend the difference between front end and back end" },
 ];
 const CHOICES = ["I can", "Not sure", "What's that?"];
 

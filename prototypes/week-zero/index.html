@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 0 check-in</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Tokens and rules copied from the comment at the top of index.html's <style>.
+   Paper background, Geologica, one 14px radius, hairline rules. No cards, no arrows, no gradients. */
+:root {
+  --ink:#00141b; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
+  --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
+  --r:14px; --max:640px; --g:16px;
+  --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html, body { background:var(--paper); }
+body { margin:0; font-family:var(--font); font-size:17px; line-height:28px; color:var(--on-paper); -webkit-font-smoothing:antialiased; }
+main { max-width:var(--max); margin:0 auto; padding:40px var(--g) 64px; }
+h1 { font-size:32px; line-height:40px; font-weight:600; letter-spacing:-.02em; margin:0 0 16px; }
+h2 { font-size:22px; line-height:28px; font-weight:600; margin:32px 0 12px; }
+p { margin:0 0 16px; }
+.quiet { color:var(--on-paper-2); font-size:15px; line-height:24px; }
+.draft { color:var(--on-paper-2); font-size:13px; line-height:20px; border:1px dashed var(--rule); border-radius:var(--r); padding:8px 12px; margin:0 0 24px; }
+ol { list-style:none; margin:0; padding:0; }
+ol li { padding:16px 0; border-top:1px solid var(--rule); }
+ol li:last-child { border-bottom:1px solid var(--rule); }
+.stmt { display:block; margin:0 0 8px; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; }
+.choices label { border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; font-size:15px; cursor:pointer; }
+.choices input { margin:0 6px 0 0; accent-color:var(--teal-deep); }
+button { font:inherit; font-weight:600; font-size:16px; background:var(--teal-deep); color:#fff; border:0; border-radius:var(--r); padding:12px 20px; margin:24px 0 0; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+textarea, select { font:inherit; width:100%; border:1px solid var(--rule); border-radius:var(--r); padding:8px 12px; background:#fff; color:var(--on-paper); }
+.field { margin:0 0 16px; }
+.field label { display:block; font-weight:500; margin:0 0 4px; }
+.tally { margin:0 0 16px; padding:0; list-style:none; }
+.tally li { padding:8px 0; border-top:1px solid var(--rule); }
+.tally li:last-child { border-bottom:1px solid var(--rule); }
+[hidden] { display:none !important; }
+pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid var(--rule); border-radius:var(--r); padding:12px; }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="draft">Rough prototype. Made-up content, nothing is saved or sent anywhere.</p>
+
+  <!-- Screen 1: intro -->
+  <section id="intro">
+    <!-- TODO(human): What the person sees first.
+         Decide: the title, and one or two sentences that set up why they're doing this.
+         Weigh: your script already sets the scene out loud, so the page may need very little.
+         Words like "test" or "assessment" can make people answer the way they think they should.
+         Fun (your BuzzFeed idea) lowers the stakes, but too much polish and people turn polite. -->
+    <h1>[Title goes here]</h1>
+    <p>[One or two sentences: what this is and why they're doing it.]</p>
+    <!-- TODO(human): The start button's label. -->
+    <button type="button" id="start">[Start]</button>
+  </section>
+
+  <!-- Screen 2: the statements -->
+  <section id="quiz" hidden>
+    <!-- TODO(human): One line of instructions above the list, if any. -->
+    <p>[Instructions, if any.]</p>
+    <ol id="list"></ol>
+    <button type="button" id="done" disabled>[See my results]</button>
+    <p class="quiet" id="left"></p>
+  </section>
+
+  <!-- Screen 3: result, then pick one gap -->
+  <section id="result" hidden>
+    <!-- TODO(human): The shape of the result. Options you were weighing:
+         (1) Plain: name their biggest gap area and one next step.
+         (2) Persona: a playful name for where they are.
+         (3) Map: show every area's count and let them spot the gap themselves.
+         Weigh: your question's first half is "can they spot their own gaps?"
+         If the page names the gap for them, you can't watch them spot it.
+         For now this shows a plain count per area as a stand-in. -->
+    <h2>[Result heading]</h2>
+    <ul class="tally" id="tally"></ul>
+
+    <!-- TODO(human): One possible next step per gap area. Write one line for each area in NEXT_STEPS below.
+         Weigh: a real link sends them off the page mid-test. A made-up step keeps them here. -->
+    <p id="next"></p>
+
+    <h2>Pick one thing to work on</h2>
+    <div class="field">
+      <label for="gap">Which one?</label>
+      <select id="gap"><option value="">Choose a statement</option></select>
+    </div>
+    <div class="field">
+      <label for="goal">Your goal, in your own words</label>
+      <textarea id="goal" rows="2"></textarea>
+    </div>
+    <div class="field">
+      <!-- TODO(human): The "when" choices. This is where you watch the second half of your question
+           ("do they choose to close them before the Cycle?").
+           Weigh: if "before the Cycle" is listed first or sounds like the right answer, people will pick it to please you.
+           Is "not now" or "I'd rather learn it in my team" an option? Your first interviewee said "it depends". -->
+      <label for="when">When?</label>
+      <select id="when">
+        <option value="">Choose one</option>
+        <option>[Option A]</option>
+        <option>[Option B]</option>
+        <option>[Option C]</option>
+      </select>
+    </div>
+    <button type="button" id="save">[Done]</button>
+  </section>
+
+  <!-- Screen 4: what the "What's that?" terms mean (at the end, as you asked), plus a note for the observer -->
+  <section id="end" hidden>
+    <!-- TODO(human): Show short explanations for the "What's that?" items, or not?
+         Weigh: they are at the end, so they no longer change the answers. But do they help this test, or are they a
+         second prototype (does a short explanation help?). Fill in EXPLAIN below, or delete this block. -->
+    <h2>[What those terms mean]</h2>
+    <ul class="tally" id="explain"></ul>
+
+    <h2>For the observer</h2>
+    <p class="quiet">Copy this into your notes before you close the tab. Nothing is stored.</p>
+    <pre id="log"></pre>
+  </section>
+
+</main>
+<script>
+// The statements. Area A is yours, from #23, #29, #39 and #42.
+// Areas B and C are Claude's suggestions for you to keep, cut or rewrite.
+// B comes from the volunteer organizer's Week 0 doc (no interview backs it yet). C comes from #23, #42 and #17.
+// TODO(human): Final list and wording. Keep "I can ..." (a thing you could do), per your choice.
+const AREAS = {
+  A: "GitHub and teamwork",
+  B: "Working with AI",
+  C: "How the Cycle works",
+};
+const STATEMENTS = [
+  { area: "A", text: "I can explain to a friend what a pull request is" },
+  { area: "A", text: "I can connect Claude to GitHub" },
+  { area: "A", text: "I know how to create branches" }, // TODO(human): "I know how" or "I can create a branch"?
+  { area: "A", text: "I can get my teammates' work into one shared repo" },
+  { area: "B", text: "I can give an AI tool enough context to get a useful first answer" },
+  { area: "B", text: "I can tell when an AI answer might be made up, and check it" },
+  { area: "B", text: "I know what I shouldn't paste into an AI tool" },
+  { area: "C", text: "I can explain what \"shipping\" means in a Build Cycle" },
+  { area: "C", text: "I can explain what \"you do the thinking, Claude does the clerical work\" asks of me" },
+  { area: "C", text: "I back up my work as I go" },
+];
+const CHOICES = ["I can", "Not sure", "What's that?"];
+
+// TODO(human): one possible next step per area (see the note on screen 3).
+const NEXT_STEPS = { A: "[Next step for A]", B: "[Next step for B]", C: "[Next step for C]" };
+// TODO(human): a one-sentence explanation per statement, or delete screen 4's first block.
+const EXPLAIN = {};
+
+const $ = (id) => document.getElementById(id);
+const answers = {};
+
+// Build the list.
+STATEMENTS.forEach((s, i) => {
+  const li = document.createElement("li");
+  const name = "s" + i;
+  li.innerHTML = `<span class="stmt">${s.text}</span><div class="choices">` +
+    CHOICES.map((c) => `<label><input type="radio" name="${name}" value="${c}">${c}</label>`).join("") + `</div>`;
+  li.addEventListener("change", (e) => { answers[i] = e.target.value; update(); });
+  $("list").appendChild(li);
+});
+
+function update() {
+  const n = Object.keys(answers).length;
+  $("done").disabled = n < STATEMENTS.length;
+  $("left").textContent = n < STATEMENTS.length ? `${STATEMENTS.length - n} to go` : "";
+}
+update();
+
+function show(id) {
+  ["intro", "quiz", "result", "end"].forEach((s) => ($(s).hidden = s !== id));
+  window.scrollTo(0, 0);
+}
+
+$("start").onclick = () => show("quiz");
+
+$("done").onclick = () => {
+  // Count "What's that?" and "Not sure" per area.
+  const count = {};
+  Object.keys(AREAS).forEach((a) => (count[a] = { total: 0, notSure: 0, whatsThat: 0 }));
+  STATEMENTS.forEach((s, i) => {
+    count[s.area].total++;
+    if (answers[i] === "Not sure") count[s.area].notSure++;
+    if (answers[i] === "What's that?") count[s.area].whatsThat++;
+  });
+  $("tally").innerHTML = Object.keys(AREAS).map((a) =>
+    `<li>${AREAS[a]}: ${count[a].whatsThat} "What's that?", ${count[a].notSure} "Not sure", out of ${count[a].total}</li>`).join("");
+
+  // Stand-in: the area with the most "What's that?" (ties: the first one). Replace with your result shape.
+  const gapArea = Object.keys(AREAS).sort((x, y) => count[y].whatsThat - count[x].whatsThat)[0];
+  $("next").textContent = NEXT_STEPS[gapArea];
+
+  // Offer every statement they didn't mark "I can".
+  const sel = $("gap");
+  sel.length = 1;
+  STATEMENTS.forEach((s, i) => {
+    if (answers[i] !== "I can") sel.add(new Option(s.text, i));
+  });
+  show("result");
+};
+
+$("save").onclick = () => {
+  const wt = STATEMENTS.map((s, i) => i).filter((i) => answers[i] === "What's that?");
+  $("explain").innerHTML = wt.map((i) => `<li>${STATEMENTS[i].text}: ${EXPLAIN[i] || "[explanation]"}</li>`).join("") ||
+    "<li>None marked \"What's that?\"</li>";
+  const tally = { "I can": 0, "Not sure": 0, "What's that?": 0 };
+  Object.values(answers).forEach((v) => tally[v]++);
+  $("log").textContent = [
+    "Answers:",
+    ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
+    `Totals: ${tally["I can"]} I can, ${tally["Not sure"]} Not sure, ${tally["What's that?"]} What's that?`,
+    `Picked: ${$("gap").value === "" ? "(none)" : STATEMENTS[$("gap").value].text}`,
+    `Goal: ${$("goal").value || "(blank)"}`,
+    `When: ${$("when").value || "(none)"}`,
+  ].join("\n");
+  show("end");
+};
+</script>
+</body>
+</html>

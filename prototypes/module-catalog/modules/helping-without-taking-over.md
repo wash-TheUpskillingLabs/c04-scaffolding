@@ -35,7 +35,7 @@ way_out: If the person you're helping is getting upset rather than thinking, it'
 thumbnail:
 ---
 
-Made-up example for the prototype, formed from a made-up situation log. Not reviewed.
+Made-up example for the prototype, formed from a made-up help log. Not reviewed.
 
 ## Overview
 
@@ -45,7 +45,7 @@ When teachers probed and gave time, struggle stayed productive. Telling the answ
 
 1. With others: in pairs, one person plays someone stuck on a deployment. The other may only ask questions for five minutes.
 2. Alone: write the three questions you'll ask before giving an answer.
-3. After your next real session: log the situation in a few lines (the problem, what worked).
+3. After your next real session: write a help log in a few lines (the problem, what worked).
 
 ## For facilitators
 

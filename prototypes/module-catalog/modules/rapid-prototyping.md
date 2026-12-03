@@ -36,7 +36,7 @@ way_out: A prototype that confused all three people is a finding, not a failure.
 thumbnail:
 ---
 
-Made-up example for the prototype. Not formed from logged situations, so it shows a module written from a past workshop instead. Not reviewed.
+Made-up example for the prototype. Not formed from help logs, so it shows a module written from a past workshop instead. Not reviewed.
 
 ## Overview
 

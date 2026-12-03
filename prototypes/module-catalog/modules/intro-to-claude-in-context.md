@@ -36,7 +36,7 @@ way_out:
 thumbnail:
 ---
 
-Made-up example for the prototype, formed from made-up situation logs. Not reviewed. C04 uses Claude. Whether other coding agents are allowed is open.
+Made-up example for the prototype, formed from made-up help logs. Not reviewed. C04 uses Claude. Whether other coding agents are allowed is open.
 
 ## Overview
 

@@ -36,7 +36,7 @@ way_out: If you're stuck for more than fifteen minutes, post in your team channe
 thumbnail:
 ---
 
-Made-up example for the prototype, formed from made-up situation logs. Not reviewed.
+Made-up example for the prototype, formed from made-up help logs. Not reviewed.
 
 ## Overview
 

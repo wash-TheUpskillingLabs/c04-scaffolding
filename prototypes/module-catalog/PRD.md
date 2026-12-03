@@ -89,7 +89,7 @@ The goal is that help given in a specific situation can become shared learning m
 
 **Goals**
 
-- A mentor or participant can log a situation in a few lines (what the problem was and what worked) without special training. [Steering notes, Nov 14]
+- A mentor or participant can write a help log in a few lines (what the problem was and what worked) without special training. [Steering notes, Nov 14]
 - Modules are seeded from logged cases and share a standard structure: a general-knowledge entry plus resources. The record also raises a learning outcome, exercises, facilitator resources and assumed skills as core questions. [Steering notes, Nov 14]
 - A named person reviews each module's learning material before it is used, so quality doesn't depend on one outside expert. [Steering notes, Nov 14; the named person is Claude's proposal]
 - A card lets a participant, a workshop leader and an employer see what a module is, when to use it, who delivers it, and what skill or output it builds. [Pod maintainer]
@@ -99,7 +99,7 @@ The goal is that help given in a specific situation can become shared learning m
 
 - Someone who never joins a Cycle can find a module by the situation they face and use it without the Cycle's vocabulary. [Memo, Nov 21; Pod maintainer]
 - Volunteers and mentors work within clear roles, so quality holds, participants are supported and people don't burn out. [Pod maintainer]
-- Priority (Must): the catalog can be maintained by a non-technical volunteer. Fixing or refreshing a module, adding a situation log, editing a card and proposing a new module all work without Git, GitHub or Markdown skills. Updates are still reviewed before they go live. [Pod maintainer, Nov 24]
+- Priority (Must): the catalog can be maintained by a non-technical volunteer. Fixing or refreshing a module, adding a help log, editing a card and proposing a new module all work without Git, GitHub or Markdown skills. Updates are still reviewed before they go live. [Pod maintainer, Nov 24]
 - The Cycle's own workshops are built from modules, so the Cycle draws on the catalog instead of running separate content. [Pod maintainer]
 - Modules are open to the public, and some help people prepare for a Cycle. [Pod maintainer]
 - A participant who is stuck at a step in the participant guide can open a module for that step. [Pod maintainer]
@@ -116,11 +116,11 @@ The goal is that help given in a specific situation can become shared learning m
 
 ## Requirements
 
-The requirements come in six parts: capturing situations, the module itself, the card that lists it, review of the learning material, structure for volunteers and mentors, and the shared taxonomy. They come from the steering committee member's notes, the interviews, and the Nov 21 memo and participant guide, and each is a candidate to test.
+The requirements come in six parts: capturing help given, the module itself, the card that lists it, review of the learning material, structure for volunteers and mentors, and the shared taxonomy. They come from the steering committee member's notes, the interviews, and the Nov 21 memo and participant guide, and each is a candidate to test.
 
-### Capture a situation
+### Capture help given
 
-- A short log for help given in a specific situation: what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14]
+- A short log for help given in a specific situation (a help log, the schema draft's name): what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14]
 - A log can name the participants and mentors involved, as the people who solved it. Whether logs are public, and whether someone can ask to be left out, is open. [Pod maintainer, Nov 24]
 - The record asks how the way a mentor solved an escalated team's problem is captured. Putting it in the log, and forming modules from accrued logs, is the pod's proposal. [Steering notes, Nov 14 (question); Claude's proposal]
 - Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14; Claude's proposal]
@@ -208,7 +208,7 @@ Whatever the learning goals turn out to be, volunteers and mentors need some str
 - A clear path beyond volunteering, such as the participant to practitioner to contributor to leader path a past participant proposed. The Brigade case quotes chapter leaders saying there is no clear path to grow beyond being a volunteer organization, and one chapter later paid former fellows as mentors. [Memo, Nov 21; Case: Brigades]
 - Plan for short tenures and give new volunteers a valuable first task quickly. Several Brigade chapters saw about three months of high commitment from a new volunteer, and Code for Miami's newcomers dropped off when they got little value. [Case: Brigades]
 - Decide which roles count as volunteers. The pod's stakeholder map (players.md) keeps volunteers separate from participants and marks which roles count as volunteers as open, so the list of roles above, including organizer, is provisional. [players.md]
-- Priority (Must), the pod maintainer's proposal of Nov 24: the catalog can be maintained by a non-technical volunteer. That covers fixing or refreshing a module, adding a situation log, editing a card, and proposing a new module, without Git, GitHub or Markdown skills. The capability is the requirement. The mechanism is Front Door's lane. [Pod maintainer, Nov 24]
+- Priority (Must), the pod maintainer's proposal of Nov 24: the catalog can be maintained by a non-technical volunteer. That covers fixing or refreshing a module, adding a help log, editing a card, and proposing a new module, without Git, GitHub or Markdown skills. The capability is the requirement. The mechanism is Front Door's lane. [Pod maintainer, Nov 24]
 - A non-builder's change goes through review before it goes live, so opening up updates doesn't lower quality. Who reviews, how fast, and which roles may publish directly and which only propose are open. [Claude's proposal]
 - A tension to resolve: a steering committee member said GitHub is a requirement for joining the ecosystem (#25), and the same organizer suggested Markdown as the format. But GitHub overwhelmed non-technical participants (#28, heard), and a GitHub gap came up in seven of eight interviews (#16, #23, #26, #28, #29, #39, #42, my count; the eighth, #25, is the steering committee member who called GitHub a requirement). If a non-technical volunteer has to be able to maintain the catalog, the editing route has to sit in front of the repo, such as a form or simple editor, and not depend on it. An option that could fit both (Nov 25, not decided): a content system such as Sanity, which the pod maintainer says is free for volunteer-led organizations, works with the current tooling, including Claude Code and GitHub. Volunteers would edit in it without GitHub, and the content could still flow to the repo. Another option is a custom content system, which a builder has offered to build. Reusable content components and a flexible content model are requirements either way (see The module). Other options (Decap, Strapi, Directus, Contentful) are compared against the requirements in [content-system-options.md](content-system-options.md). Whether this suits the steering committee, and how it fits OLOS as the source of truth, is open. Front Door's lane. [Claude's proposal; Interviews #25, #28; Pod maintainer, Nov 25] **The pod maintainer's view (Nov 25):** GitHub is important and The Labs should keep using it, as the organizer said. Both hold: participants keep learning GitHub in the Cycle (the GitHub modules), and catalog content can be added and kept current without it (schema draft, Decided Nov 25). [Pod maintainer, Nov 25]
 - Keeping the catalog current is a volunteer task that doesn't need a builder, so it can be a valuable first task for a new volunteer. [Claude's proposal]
@@ -244,7 +244,7 @@ These have some evidence behind them, but the steering committee and the pod mai
 
 ## Success measures and dates
 
-Three things to test: whether people can pick the right module from its card, whether a logged situation can become a module, and whether the learning material gets reviewed. The first test is to write three or four real past workshops as modules and show their cards to testers. The handoff's idea was a participant, a workshop leader and an employer. Who the testers will be, and how many, is not known yet. The README set Nov 8 to 13 for rapid prototypes, but C04 is an internal Cycle and runs its dates informally, so only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). The targets below are proposals for the pod maintainer to set.
+Three things to test: whether people can pick the right module from its card, whether a help log can become a module, and whether the learning material gets reviewed. The first test is to write three or four real past workshops as modules and show their cards to testers. The handoff's idea was a participant, a workshop leader and an employer. Who the testers will be, and how many, is not known yet. The README set Nov 8 to 13 for rapid prototypes, but C04 is an internal Cycle and runs its dates informally, so only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). The targets below are proposals for the pod maintainer to set.
 
 | Measure | How we'd check | Proposed target |
 | --- | --- | --- |
@@ -257,8 +257,8 @@ Three things to test: whether people can pick the right module from its card, wh
 | Release is used | People who use the release before the Dec 7 hand-off. The README set Nov 23 for a first release. Research kept going, and the PRD was updated to match, with most updates ready by Nov 25 and 26. An updated prototype based on this is expected to be reviewed with the PRD at the Dec 3 evening meeting, between 6:30 and 8:00 (the agenda does not name it). A few people have looked at the prototype so far | At least three |
 | Release changes because of feedback | What changed between the version people have seen and the Dec 7 release, and what each change was traced to (a person who used it, or an interview finding). Nothing has changed from user feedback yet; changes so far come from newer research. Interview findings can shape what the pod builds first, and the pod maintainer expects the feedback loop the catalog sets up to be an ongoing source of updates. For example, it can show whether a module needs additional reading or hands-on exercises | At least one change, traced to a person or an interview |
 | Hand-off | Final release Mon Dec 7: written account, January maintainer named, pull request to OLOS | All three done |
-| Situations are logged | Situations logged in a few lines (the problem, what worked), by different people | At least three by Dec 7 |
-| A module forms from logs | Modules written from logged situations | At least one by Dec 7 |
+| Help logs are written | Help logs written in a few lines (the problem, what worked), by different people | At least three by Dec 7 |
+| A module forms from logs | Modules written from help logs | At least one by Dec 7 |
 | Material is reviewed | Modules with a named reviewer before first use | All modules in the first release |
 | Someone else can submit | A person who didn't build it submits a module or registers an event from the written steps | To be set |
 | Found without a Cycle | A tester who has never joined a Cycle gets a situation and picks the right module from the cards | Set with the other card targets |
@@ -299,7 +299,7 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 
 - Outside experts supply the content, so a review step that is too heavy could stop them contributing.
 - The catalog depends on a three-sided marketplace: the organization, outside experts and participants. If one side doesn't show up, few modules get made.
-- Bottom-up capture works only if mentors log situations. Nothing yet says who asks them to, or how.
+- Bottom-up capture works only if mentors write help logs. Nothing yet says who asks them to, or how.
 - An outside host's workshop reflects on The Labs, so brand safety matters. How much control the Labs keeps is open.
 - A catalog can drift into a curriculum and start to sound like a licensed career or postsecondary school, which isn't the Open Lab format. A steering committee member also says a curriculum is regulated, as it is for licensed schools in New York and DC.
 

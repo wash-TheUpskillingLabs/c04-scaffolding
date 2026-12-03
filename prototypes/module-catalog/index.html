@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module catalog</title>
-<meta name="description" content="A Scaffolding prototype: a module catalog that grows bottom-up from logged situations. Mostly made-up data.">
+<meta name="description" content="A Scaffolding prototype: a module catalog that grows bottom-up from help logs. Mostly made-up data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&display=swap" rel="stylesheet">
@@ -24,8 +24,8 @@
 <main class="wrap">
   <nav class="views" role="tablist" aria-label="Views">
     <button role="tab" data-view="catalog" aria-selected="true">Catalog</button>
-    <button role="tab" data-view="situations" aria-selected="false">Situations</button>
-    <button role="tab" data-view="log" aria-selected="false">Log a situation</button>
+    <button role="tab" data-view="situations" aria-selected="false">Help logs</button>
+    <button role="tab" data-view="log" aria-selected="false">Write a help log</button>
     <button role="tab" data-view="thinking" aria-selected="false">Thinking</button>
   </nav>
 
@@ -48,12 +48,12 @@
 
   <section id="view-situations" hidden>
     <h2>Recurring, with no module yet</h2>
-    <p class="quiet">Tags that two or more logged situations share, where none of those situations has a module. These are candidates. When repeated help becomes a module, and who decides, is still open.</p>
+    <p class="quiet">Tags that two or more help logs share, where none of those help logs has a module. These are candidates. When repeated help becomes a module, and who decides, is still open.</p>
     <div id="seeds"></div>
     <h2>Tags in use</h2>
     <p class="quiet">Tags can emerge from use, then an admin approves them as terms. A tag not yet approved is marked emerging, awaiting approval. Who approves, and how someone asks for a new term, is open.</p>
     <ul class="plain" id="tags"></ul>
-    <h2>All situations</h2>
+    <h2>All help logs</h2>
     <ul class="situations" id="situations"></ul>
   </section>
 
@@ -88,7 +88,7 @@
   </section>
 
   <section id="view-log" hidden>
-    <h2>Log a situation</h2>
+    <h2>Write a help log</h2>
     <p>A few lines: what the problem was and what worked. Roles only, never names, because the repo is public. No recordings or transcripts.</p>
     <form class="form-grid" id="log-form">
       <div><label for="l-problem">The problem</label><textarea id="l-problem" required placeholder="What was someone stuck on?"></textarea></div>
@@ -103,7 +103,7 @@
       </div>
     </form>
     <div id="log-out" hidden>
-      <p>Open it as a GitHub issue, or save the text below as a file in <code>situations/</code> and run <code>node build.mjs</code>.</p>
+      <p>Open it as a GitHub issue, or save the text below as a file in <code>help-logs/</code> and run <code>node build.mjs</code>.</p>
       <a class="btn" id="log-issue" target="_blank" rel="noopener">Open as a GitHub issue</a>
       <button class="btn secondary" type="button" id="log-copy">Copy the text</button>
       <p class="quiet" id="log-file"></p>
@@ -165,7 +165,7 @@ $("shown").insertAdjacentHTML("beforeend", FIELDS.map((f) => `<label class="chk"
 $("shown").addEventListener("change", (e) => { const f = FIELDS.find((x) => x.id === e.target.dataset.field); if (f) { f.on = e.target.checked; render(); } });
 
 function card(m) {
-  const formed = m.formed_from.length ? `Formed from ${m.formed_from.length} logged situation${m.formed_from.length > 1 ? "s" : ""}` : (m.source === "written-from" ? "Written from a guide, not from logged situations" : "Not formed from logged situations");
+  const formed = m.formed_from.length ? `Formed from ${m.formed_from.length} help log${m.formed_from.length > 1 ? "s" : ""}` : (m.source === "written-from" ? "Written from a guide, not from help logs" : "Not formed from help logs");
   const src = m.source === "written-from" ? `<span class="tag-src real">Written from a real guide</span>` : `<span class="tag-src">Invented</span>`;
   const rows = FIELDS.filter((f) => f.on).map((f) => [f, f.html(m)]).filter(([, v]) => v).map(([f, v]) => `<dt>${esc(f.label)}</dt><dd>${v}</dd>`).join("");
   return `<li><article class="card">
@@ -193,7 +193,7 @@ function render() {
     return true;
   });
   $("count").textContent = `${shown.length} of ${C.modules.length} modules`;
-  $("cards").innerHTML = shown.map(card).join("") || `<li class="quiet">No module fits. That might be a situation worth logging.</li>`;
+  $("cards").innerHTML = shown.map(card).join("") || `<li class="quiet">No module fits. That might be worth a help log.</li>`;
 }
 render();
 
@@ -209,13 +209,13 @@ const seeds = C.tags.filter((t) => t.unmoduled >= 2);
 $("seeds").innerHTML = seeds.length
   ? seeds.map((t) => {
       const ss = C.situations.filter((s) => !s.module && s.tags.includes(t.tag));
-      return `<div class="seed"><strong>${esc(t.tag)}</strong>: ${ss.length} situations<ul class="situations">${ss.map(situationItem).join("")}</ul>
+      return `<div class="seed"><strong>${esc(t.tag)}</strong>: ${ss.length} help logs<ul class="situations">${ss.map(situationItem).join("")}</ul>
         <a href="${REPO}/blob/main/prototypes/module-catalog/modules/_template.md">Start a module from the template</a></div>`;
     }).join("")
   : `<p class="quiet">Nothing recurring without a module right now.</p>`;
-$("tags").innerHTML = C.tags.map((t) => `<li>${esc(t.tag)}${t.known ? "" : " (emerging, awaiting approval)"}<span class="meta">${t.modules} module${t.modules === 1 ? "" : "s"}, ${t.situations} situation${t.situations === 1 ? "" : "s"}</span></li>`).join("");
+$("tags").innerHTML = C.tags.map((t) => `<li>${esc(t.tag)}${t.known ? "" : " (emerging, awaiting approval)"}<span class="meta">${t.modules} module${t.modules === 1 ? "" : "s"}, ${t.situations} help log${t.situations === 1 ? "" : "s"}</span></li>`).join("");
 
-// Log a situation
+// Write a help log
 $("l-module").innerHTML = `<option value="">None, or not sure</option>` + C.modules.map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}</option>`).join("");
 $("log-form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -241,8 +241,8 @@ ${worked}
 `;
   const slug = problem.toLowerCase().replace(/[^a-z0-9]+/g, "-").split("-").filter(Boolean).slice(0, 5).join("-") || "situation";
   $("log-md").textContent = md;
-  $("log-file").textContent = `File name: situations/${today}-${slug}.md`;
-  const title = "Situation: " + problem.split(/[.!?\n]/)[0].slice(0, 70);
+  $("log-file").textContent = `File name: help-logs/${today}-${slug}.md`;
+  const title = "Help log: " + problem.split(/[.!?\n]/)[0].slice(0, 70);
   $("log-issue").href = `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(md)}`;
   $("log-out").hidden = false;
 });

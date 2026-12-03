@@ -52,7 +52,7 @@ A rapid prototype is a probe, not a product. It exists to see what real people d
 
 Try first, explain after. Let people build before showing the worked example a second time. When someone is stuck, ask what question their prototype is testing. Most stuck prototypes are trying to answer three.
 
-**Stepping back.** A worked example is shown once at the start. After that, help only when someone asks.
+**Handing over.** A worked example is shown once at the start. After that, help only when someone asks.
 
 ## Resources
 

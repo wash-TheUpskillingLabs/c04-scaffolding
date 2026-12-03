@@ -50,7 +50,7 @@ These are starting points, not a fixed list. `build.mjs` warns, but does not fai
 
 ## Plain-words fields
 
-`who_its_for` and `recommended_experience` (shown as "Good to know", a working name) are plain sentences, not coded values. They are advice and never a gate. The old `learner_stage` values (dependent, interested, involved, self-directed) are a starting point for the words, not required.
+`who_its_for` and `recommended_experience` (shown as "Before you start", a working name) are plain sentences, not coded values. They are advice and never a gate. Grow's learner stages (dependent, interested, involved, self-directed) are a starting point for the words, not required.
 
 ## Standards for portability (proposed)
 

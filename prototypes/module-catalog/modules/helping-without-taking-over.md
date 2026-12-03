@@ -51,7 +51,7 @@ When teachers probed and gave time, struggle stayed productive. Telling the answ
 
 Model it: when someone in the session asks you a question, ask them one back first. Name the moment when giving the answer is the right call.
 
-**Stepping back.** Practised in pairs with role-play, then used for real with a short log afterward.
+**Handing over.** Practised in pairs with role-play, then used for real with a short log afterward.
 
 ## Resources
 

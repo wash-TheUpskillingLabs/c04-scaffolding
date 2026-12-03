@@ -31,11 +31,9 @@ const STARTING = {
   skill_type: ["technical", "durable"],
   source: ["invented", "written-from"],
 };
-// Dec 3 decisions: "Who it's for" and "recommended experience" are plain words (advice, never a gate),
-// and "prerequisites" became "related content" with a relation and a reason.
+// Dec 3 decisions: "Who it's for" and "Before you start" (key: recommended_experience) are plain words, advice never a gate.
 const LIST_FIELDS = ["stage", "scale", "maintained_by", "timing", "form", "related_content", "skills", "tags", "formed_from"];
 const MUST = ["title", "summary", "kind", "status", "output_type", "output", "stage", "scale", "delivered_by", "learning_outcome", "source"];
-const RENAMED = { learner_stage: "who_its_for (plain words, advice only)", prerequisites: "related_content (a relation and a reason)" };
 // Proposed mapping to published terms (PRD, Taxonomy). Authors write plain words; the build adds the standard term.
 // interactivityType is LRMI's (active, expositive, mixed). These pairings are a proposal for a maintainer to confirm.
 const FORM_STANDARD = { reading: "expositive", recording: "expositive", exercise: "active", "live-workshop": "mixed" };
@@ -190,7 +188,6 @@ const modules = readDir("modules").map((f) => {
     const v = m[k];
     if (v === undefined || v === "" || (Array.isArray(v) && v.length === 0)) errors.push(`${file}: "${k}" is a Must metadata field and is empty`);
   }
-  for (const [old, now] of Object.entries(RENAMED)) if (old in data) errors.push(`${file}: "${old}" was replaced by ${now}`);
   for (const k of FORBIDDEN) if (k in data) errors.push(`${file}: "${k}" isn't a metadata field. Modules are optional by default, and the catalog doesn't grade.`);
   for (const [k, allowed] of Object.entries(STARTING)) {
     for (const v of asList(m[k])) if (v && !allowed.includes(v)) warnings.push(`${file}: ${k} "${v}" is outside the starting values in taxonomy.md`);
@@ -317,7 +314,7 @@ function standardsHtml(m) {
     ...m.skill_list.filter((k) => k.onet).map((k) => `<dt>O*NET skill for "${esc(k.name)}"</dt><dd>${esc(k.onet)}</dd>`),
   ].join("");
   if (!rows) return "";
-  return `<h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. The pairings below are a proposal to confirm, not a final mapping.</p><dl class="fields">${rows}</dl>`;
+  return `<h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. Using standard language for Form was agreed on Dec 3. Which vocabulary and values is still open, so the pairings below are a proposal, not a final mapping.</p><dl class="fields">${rows}</dl>`;
 }
 
 function feedbackHtml(m) {
@@ -401,7 +398,7 @@ function modulePage(m) {
     ${row("Reviewed by", m.reviewed_by ? esc(m.reviewed_by + (m.reviewed_on ? `, ${m.reviewed_on}` : "")) : "Not yet")}
     ${row("Timing", esc(labels("timing", m.timing)))}
     ${row("Who it's for", esc(m.who_its_for) + (m.who_its_for ? ' <span class="quiet">Advice, not a gate.</span>' : ""))}
-    ${row("Good to know <span class=\"quiet\">(working name)</span>", esc(m.recommended_experience) + (m.recommended_experience ? ' <span class="quiet">Advice, not a gate.</span>' : ""))}
+    ${row("Before you start <span class=\"quiet\">(working name)</span>", esc(m.recommended_experience) + (m.recommended_experience ? ' <span class="quiet">Advice, not a gate.</span>' : ""))}
     ${row("Form", esc(labels("form", m.form)))}
     ${row("Skills", m.skill_list.map((k) => `${esc(k.name)} <span class="quiet">(${esc(label("skill_type", k.type))})</span>`).join(", "))}
     ${row("Home <span class=\"quiet\">(working name)</span>", esc(label("home", m.home)))}

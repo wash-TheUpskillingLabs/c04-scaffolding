@@ -40,7 +40,6 @@ It validates every module and situation, then writes `catalog.js`, a page for ea
 The build fails, and writes nothing, when a module:
 
 - leaves a Must metadata field empty (kind, output, stage, scale, delivered by, learning outcome, title, summary, status, source)
-- still uses `learner_stage` or `prerequisites`, which Dec 3 replaced with `who_its_for` and `related_content`
 - says `source: written-from` without a `source_note`
 - uses a metadata field that would make it required or graded (`required`, `mandatory`, `grade`, `score`, `credential`)
 - is marked `stable` with nobody in `reviewed_by`
@@ -53,7 +52,7 @@ Values outside the starting set are only warnings, because the taxonomy is meant
 
 - **The card is a view, not part of a module.** The metadata belongs to the module. The card shows a default set of fields plus the title, summary and thumbnail, and a row of checkboxes above the cards switches each field on or off, so testers can say which ones they would use. The defaults are a guess for testers to correct. Home is off by default because whether learners should see it is open.
 - **Plain words, then standard terms.** Authors write plain words. Each module page shows a proposed mapping to LRMI (kind of learning, time) and O*NET (skills) for a maintainer to check. The pairings are a proposal, not a decision.
-- **Working names.** "Good to know" (the second recommended field) and "Home" can change.
+- **Working names.** "Before you start" (what is recommended first), "Handing over" (a facilitator-notes heading) and "Home" can change.
 - **Skills as technical or durable** tests a suggestion from issue #47. It is not decided.
 - **Feedback prompt.** "Was this the right fit?" on each module page opens a prefilled GitHub issue as the review-queue item. It never edits a module.
 - **"Recurring" means two or more situations sharing a tag with no module.** That is a display rule, not a decision. When repeated help becomes a module, and who decides, is still open.

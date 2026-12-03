@@ -58,7 +58,7 @@ Three things trip people up most often:
 
 Ask each person what they expect to happen before each step, then let them do it. Don't take the keyboard. When a push is rejected, ask what the message says before explaining it. Most of the session is waiting while people try, and that's the point.
 
-**Stepping back.** The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.
+**Handing over.** The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.
 
 ## Resources
 

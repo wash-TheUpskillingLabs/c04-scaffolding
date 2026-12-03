@@ -62,14 +62,17 @@
     <p>This is the Scaffolding pod's current thinking, shown so people can react to it. The first version was a quick first pass and carried little weight. This version follows the <a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/PRD.md">PRD</a> as it stood on Dec 3. The PRD is the record; if this page and the PRD disagree, the PRD wins.</p>
     <h3>Decided on Dec 3</h3>
     <ul>
-      <li><strong>Cards recommend and never gate.</strong> "Who it's for" and "Good to know" are advice. Nothing on a card keeps anyone out.</li>
+      <li><strong>Cards recommend and never gate.</strong> "Who it's for" and "Before you start" are advice. Nothing on a card keeps anyone out.</li>
       <li><strong>Related content replaces prerequisites.</strong> Recommended reading, exercises and workshops, each with a relation and a reason. A prerequisite is the strongest relation, kept for a hands-on step that can't be done without it.</li>
+      <li><strong>Form uses standard language,</strong> as issue #47 recommends. Which vocabulary and values is still open.</li>
+      <li><strong>How the helper hands over is a facilitator note, not a card field.</strong> It is a teaching method (how the person running a module gives responsibility to the learner), not a learning goal. A field with fixed values is parked.</li>
       <li><strong>Tags can emerge, then get approved.</strong> Otherwise the list overruns, like labels in a ticket tracker. Who approves is a discussion point for the final product.</li>
       <li><strong>The feedback loop is an ongoing source of updates.</strong> On each module, "Was this the right fit?" goes to a review queue. It shows whether a module needs a different level, more reading or an exercise, and it never edits the module on its own.</li>
     </ul>
     <h3>Working names, may change</h3>
     <ul>
-      <li><strong>Good to know</strong>: the second recommended field. Other candidates are "What to bring" and "Helps to know".</li>
+      <li><strong>Before you start</strong>: what is recommended before starting. It replaces "Good to know", which was too vague. Other candidates are "Recommended first" and "Get ready". Open: does it stay a one-line field for experience, or fold into Related content, since a step (create a GitHub account) or a reading (about agents) is already a related item?</li>
+      <li><strong>Handing over</strong>: the facilitator-notes heading for how support comes down as people get more confident. The industry names are "fading" (cognitive apprenticeship) and "gradual release of responsibility" ("I do, we do, you do").</li>
       <li><strong>Home</strong>: whether a module belongs to the national catalog or one regional lab. Whether learners see it on the card is open. It is off by default here. Turn it on above.</li>
     </ul>
     <h3>Proposed, to confirm</h3>
@@ -148,7 +151,7 @@ const FIELDS = [
   { id: "kind", label: "Kind", on: true, html: (m) => esc(label("kind", m.kind)) },
   { id: "form", label: "Form", on: true, html: (m) => esc(list(m.form).map((v) => label("form", v)).join(", ")) },
   { id: "who", label: "Who it's for", on: true, html: (m) => esc(m.who_its_for) },
-  { id: "know", label: "Good to know (working name)", on: true, html: (m) => esc(m.recommended_experience) },
+  { id: "know", label: "Before you start (working name)", on: true, html: (m) => esc(m.recommended_experience) },
   { id: "when", label: "When", on: true, html: (m) => esc(list(m.stage).map((v) => label("stage", v)).join(", ")) },
   { id: "time", label: "Time", on: true, html: (m) => esc(m.time) },
   { id: "output", label: "Output", on: false, html: (m) => esc(label("output_type", m.output_type)) },

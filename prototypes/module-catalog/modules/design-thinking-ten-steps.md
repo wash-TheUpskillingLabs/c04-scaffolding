@@ -68,7 +68,7 @@ For a newly formed team the guide suggests getting to know the audience through 
 
 The guide's own advice: it is not prescriptive. Ask what the team is trying and what they would drop if it isn't working. Timebox the brainstorm, and keep it light. The later steps (a requirements document, specifications, use cases) can be drafted with an AI assistant and then refined by the team, as the guide suggests.
 
-**Stepping back.** The facilitator walks through steps one to three with the whole group, the team does four to six with the facilitator watching, and seven onward on their own.
+**Handing over.** The facilitator walks through steps one to three with the whole group, the team does four to six with the facilitator watching, and seven onward on their own.
 
 ## Resources
 

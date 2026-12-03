@@ -52,7 +52,7 @@ Made-up example for the prototype, formed from made-up situation logs. Not revie
 
 Sit beside, not in front. If someone asks "what should I ask it," ask them what they're stuck on, and have them type that. Let a big request go wrong once, then show how to get back to the last commit.
 
-**Stepping back.** After the first change, the helper only asks questions. By the third, the participant works alone.
+**Handing over.** After the first change, the helper only asks questions. By the third, the participant works alone.
 
 ## Resources
 

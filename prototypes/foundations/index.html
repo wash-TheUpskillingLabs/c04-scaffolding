@@ -77,10 +77,13 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
     <p id="line"></p>
     <p id="next"></p>
 
-    <!-- TODO(human): keep or delete the counts below the persona.
-         Keeping them lets the person check the persona against their own answers.
-         Deleting them keeps the result simple and more quiz-like. -->
-    <ul class="tally" id="tally"></ul>
+    <!-- Counts deleted (builder, Dec 3). Instead: the next step for every other area where they have a gap.
+         Claude's reading of "show next steps for the core skills": check it.
+         TODO(human): the heading. -->
+    <div id="more" hidden>
+      <h2>[More next steps]</h2>
+      <ul class="tally" id="more-list"></ul>
+    </div>
 
     <h2 id="pick-h">Pick one thing to work on</h2>
     <!-- Shown instead of "pick a gap" when every answer is "I can" (builder's words, Dec 3). -->
@@ -105,16 +108,10 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
     <button type="button" id="save">[Done]</button>
   </section>
 
-  <!-- Screen 4: what the "What's that?" terms mean (at the end, as you asked), plus a note for the observer -->
+  <!-- Screen 4: the tip, and a note for the observer. Explanations cut (builder, Dec 3). -->
   <section id="end" hidden>
-    <!-- The builder's tip. Placed here, after they choose, so it doesn't steer the answer (Claude's default).
-         TODO(human): confirm the placement, and pick the wording. -->
+    <!-- The builder's tip: version 2, placed after they choose so it doesn't steer the answer (confirmed Dec 3). -->
     <p><strong>Tip:</strong> A little time on the foundations before the Cycle, or in your first couple of weeks, means less time stuck and more time building with your team.</p>
-    <!-- TODO(human): Show short explanations for the "What's that?" items, or not?
-         Weigh: they are at the end, so they no longer change the answers. But do they help this test, or are they a
-         second prototype (does a short explanation help?). Fill in EXPLAIN below, or delete this block. -->
-    <h2>[What those terms mean]</h2>
-    <ul class="tally" id="explain"></ul>
 
     <h2>For the observer</h2>
     <p class="quiet">Copy this into your notes before you close the tab. Nothing is stored.</p>
@@ -160,8 +157,6 @@ const PERSONAS = {
   C: { name: "The Packer", line: "Good explorers check their bags before they leave. A few quick setups and you're ready.", next: "Next step: Join one channel on Slack and RSVP to one event on Luma, so you're packed before Week 1." },
   D: { name: "The New Arrival", line: "Every new place has its own language. A few words and you'll get around fine.", next: "Next step: Keep an AI tab open as your phrasebook, and ask it the questions you'd feel silly asking out loud. Try: \"Explain [word] like I'm new to tech, with an everyday example, and tell me when I'd hear it.\"" },
 };
-// TODO(human): a one-sentence explanation per statement, or delete screen 4's first block.
-const EXPLAIN = {};
 
 const $ = (id) => document.getElementById(id);
 const answers = {};
@@ -199,8 +194,6 @@ $("done").onclick = () => {
     if (answers[i] === "Not sure") count[s.area].notSure++;
     if (answers[i] === "What's that?") count[s.area].whatsThat++;
   });
-  $("tally").innerHTML = Object.keys(AREAS).map((a) =>
-    `<li>${AREAS[a]}: ${count[a].whatsThat} "What's that?", ${count[a].notSure} "Not sure", out of ${count[a].total}</li>`).join("");
 
   // The area with the most "What's that?", then most "Not sure" (ties: the first one).
   const gapArea = Object.keys(AREAS).sort((x, y) =>
@@ -211,6 +204,12 @@ $("done").onclick = () => {
   $("line").textContent = p.line;
   $("next").textContent = p.next;
   window.gapArea = allCan ? "ALL" : gapArea;
+
+  // Next steps for the other areas with at least one answer that isn't "I can".
+  const others = allCan ? [] : Object.keys(AREAS).filter((a) =>
+    a !== gapArea && (count[a].whatsThat + count[a].notSure) > 0);
+  $("more-list").innerHTML = others.map((a) => `<li>${AREAS[a]}: ${PERSONAS[a].next}</li>`).join("");
+  $("more").hidden = others.length === 0;
 
   // All "I can": swap "pick a gap" for helping someone newer.
   // TODO(human): the heading for this case. "Help someone newer" is a placeholder.
@@ -228,9 +227,6 @@ $("done").onclick = () => {
 };
 
 $("save").onclick = () => {
-  const wt = STATEMENTS.map((s, i) => i).filter((i) => answers[i] === "What's that?");
-  $("explain").innerHTML = wt.map((i) => `<li>${STATEMENTS[i].text}: ${EXPLAIN[i] || "[explanation]"}</li>`).join("") ||
-    "<li>None marked \"What's that?\"</li>";
   const tally = { "I can": 0, "Not sure": 0, "What's that?": 0 };
   Object.values(answers).forEach((v) => tally[v]++);
   $("log").textContent = [

@@ -251,6 +251,7 @@ Three things to test: whether people can find a module that helps with their sit
 | --- | --- | --- |
 | Finds a module that helps | Each tester gets a situation and looks for a module. The tester says whether they found one that helps, and which one. If none fits, that is logged as a gap in the catalog. The tester is the judge, so there is no answer key. How search or browsing works is Front Door's lane | To be set |
 | Related modules help | From a module they found, a tester follows the related content and says whether any of it helps with their situation | To be set |
+| Stuck, finds a module | A participant stuck at a step, and a Poderator with a stuck pod, each find a module without help. The tester says whether what they found got them unstuck | Both, on most situations |
 | Can say what it builds | Tester says in their own words what skill or output the module builds | To be set |
 | Cards fit real workshops | How many of the four past workshops are written without changing the format | All four |
 | Fields get used | Which fields testers read, and which they skip | Cut any field nobody used |

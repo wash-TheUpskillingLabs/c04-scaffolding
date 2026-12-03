@@ -89,7 +89,7 @@ The goal is that help given in a specific situation can become shared learning m
 **Goals**
 
 - A mentor or participant can log a situation in a few lines (what the problem was and what worked) without special training. [Steering notes, Nov 14]
-- Modules form from logged situations and share a standard structure: a general-knowledge entry plus resources, a learning outcome, exercises, resources for facilitators, and the skills it assumes. [Steering notes, Nov 14]
+- Modules are seeded from logged cases and share a standard structure: a general-knowledge entry plus resources. The record also raises a learning outcome, exercises, facilitator resources and assumed skills as core questions. [Steering notes, Nov 14]
 - A named person reviews each module's learning material before it is used, so quality doesn't depend on one outside expert. [Steering notes, Nov 14; the named person is Claude's proposal]
 - A card lets a participant, a workshop leader and an employer see what a module is, when to use it, who delivers it, and what skill or output it builds. [Pod maintainer]
 - Structure emerges: tags and categories grow from use, with a small top-down core, such as GitHub training, which is validated as needed to join the ecosystem. [Steering notes, Nov 14]
@@ -121,15 +121,15 @@ The requirements come in six parts: capturing situations, the module itself, the
 
 - A short log for help given in a specific situation: what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14]
 - A log can name the participants and mentors involved, as the people who solved it. Whether logs are public, and whether someone can ask to be left out, is open. [Pod maintainer, Nov 24]
-- When a team in OLOS escalates and a mentor accepts, how it was solved goes in the log. Accrued logs are what modules are formed from. [Steering notes, Nov 14]
-- Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14]
+- The record asks how the way a mentor solved an escalated team's problem is captured. Putting it in the log, and forming modules from accrued logs, is the pod's proposal. [Steering notes, Nov 14 (question); Claude's proposal]
+- Everything starts tied to one situation. Treating a situation that recurs as a candidate for a module is the pod's reading. Who decides, and when, is open. [Steering notes, Nov 14; Claude's proposal]
 
 - Retros and handoff READMEs written at the end of a cycle are a ready source of situations. The memo proposes a short retro (what turned out wrong about the frame) and a handoff README for each project, and suggests organizers point new cohorts to past project repos. Neither is in place yet. [Memo, Nov 21]
 
 ### The module
 
 - An organizer who sits on the steering committee gave the opinion that a Markdown file is the simplest thing that can hold a module. It is one person's opinion, not a decision. Front Door has not confirmed it owns how modules are stored and delivered, and whoever edits a module must be able to be a non-technical volunteer. [Steering notes, Nov 14; Pod maintainer (Front Door's lane)]
-- A standard structure: a general-knowledge entry plus resources, like an encyclopedia entry; a learning outcome, worked back from what the learner should be able to do; the exercises participants go through; resources for facilitators; and the skills it assumes (rapid prototyping assumes Git, Vercel and Supabase). [Steering notes, Nov 14]
+- A standard structure: a general-knowledge entry plus resources, like an encyclopedia entry. The record also asks what the learning outcome is (worked back from what the learner should be able to do), what exercises participants go through, what resources facilitators need, and what skills it assumes (rapid prototyping assumes Git, Vercel and Supabase). [Steering notes, Nov 14]
 - Two kinds: upskilling modules for learners, and training modules for the people who deliver them. [Steering notes, Nov 5 (#25)]
 - A module can be general or cohort-specific (team setup, team formation, tool-specific guides). C04 uses Claude, and whether other coding agents are allowed is open. [Steering notes, Nov 14]
 - Modules are optional by default. [Steering notes, Nov 5 (#25)]

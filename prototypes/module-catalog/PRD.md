@@ -1,28 +1,28 @@
 # PRD: A Bottom-Up Module Catalog for The Upskilling Labs (C04 Scaffolding)
 
-Draft of 2026-11-14, updated 2026-11-25. Hypotheses to test, not settled design.
+Draft of 2026-11-14, updated 2026-12-03. Hypotheses to test, not settled design.
 
 ## Overview
 
-**The problem:** Most newcomers meet The Labs only through the Build Cycle, and outside a Cycle it offers a series of workshops. Those workshops have no feedback loop. Participants have no good way to say what worked, so The Labs has too little information about what to keep. One steering committee member also says they rely on outside experts with no quality check. That leaves little to build a catalog from, and the catalog has to do two jobs: support the Cycle and stand on its own.
+**The problem:** People reach The Labs in different ways: through the Cycle, workshops, information sessions and community events. The Labs could do a better job of collecting feedback loops from Upskillers to evaluate what is working and what needs tweaking. The pod reads this as a gap: workshops have no feedback loop, participants have no good way to say what worked, and so The Labs has too little information about what to keep (an inference, see Evidence). One steering committee member also says they rely on outside experts with no quality check. That leaves little to build a catalog from, and the catalog has to do two jobs: support the Cycle and stand on its own.
 
-**The proposal:** The Scaffolding pod proposes a module catalog that grows bottom-up: help given in specific situations is logged, and modules form around the situations that keep coming back. A module is a bundle of content on a topic (a blog post, guides, facilitation material, recordings, slide decks) with a standard structure, a named maintainer and a review of the material itself. Each module has a card, the catalog entry that lists it: a title, summary, key fields and a thumbnail image, as an event has a card.
+**The proposal:** The Scaffolding pod proposes a module catalog that grows bottom-up: help given in specific situations is logged, and modules form around the situations that keep coming back. A module is a bundle of content on a topic (a blog post, guides, facilitation material, recordings, slide decks) with a standard structure, a named maintainer and a review of the material itself. Its form and the method used to deliver it may vary: a workshop, exercises, self-guided learning or a guide. Each module has a card, the reusable front-end component that presents it in the catalog: a title, summary, key fields and a thumbnail image, as an event has a card. The card is where Front Door, Scaffolding and Wayfinding intersect, so it is shared across the three pods.
 
-**What it should let people do:** The Cycle's own workshops are built from modules, so the Cycle draws on the catalog. Modules are also open to the public, and some help someone prepare for a Cycle. A participant stuck at a step in the participant guide can open the module for that step, and a Poderator can pull one in when a pod is stuck. A non-technical volunteer can maintain the catalog.
+**What it should let people do:** The Cycle's own workshops are built from modules, so the Cycle draws on the catalog. Modules are also open to the public, and some help someone prepare for a Cycle. An effective content model and taxonomy will aid in enabling offerings that can stand alone or be offered in conjunction with a Build Cycle. A participant stuck at a step in the participant guide can open the module for that step, and a Poderator can pull one in when a pod is stuck. A non-technical volunteer can maintain the catalog.
 
-**What it is not:** It is a catalog, not a curriculum, because The Labs is an Open Lab and modules follow no fixed path. It does not cover the route map (Wayfinding) or where content is stored and how it reaches people (Front Door). See Non-goals.
+**What it is not:** It is a catalog, not a curriculum, because The Labs is an Open Lab (an open community, open-source tools and an open format) and modules follow no fixed path. It does not cover the route map (Wayfinding) or where content is stored and how it reaches people (Front Door). See Non-goals.
 
 **Status:** Everything here is a hypothesis to test, and the open questions are listed at the end. The draft is built from the research listed under Evidence base.
 
 **Evidence base:**
 
 - Research issues #3 to #15, logged Oct 28, mostly published research summarized by the steering committee.
-- Eight interviews in the research folder (#16, #23, #25, #26, #28, #29, #39, #42). These are the first-hand evidence: three participants (one a problem proposer, #42), a maintainer's self-report, two participants turned Poderators (#29, #39), an organizer and a steering committee member. None is from an employer, mentor or workshop leader. They are described by role, since the repo is public.
-- The steering committee member's Nov 14 notes, not in the repo yet.
-- Three case files, with a list of other cases considered.
+- Interviews, cited by issue number: #16, #23, #25, #26, #28, #29, and two newer ones, #39 and #42. These are the first-hand evidence: participants, a participant-turned-maintainer's self-report, a participant turned Poderator, an organizer and a steering committee member. #39 is a Cycle 2 participant who became a Cycle 3 Poderator, and #42 is a C03 participant and project proposer. Both are worked into the Evidence and Users tables below. None of these interviews is with an employer, mentor or workshop leader. They are described by role, since the repo is public.
+- The steering committee member's Nov 14 notes, now in the repo as a record (PR #41).
+- Five case files, three of them drafts, with a list of other cases considered.
 - The Nov 21 memo and the participant guide.
 
-**What this means for the catalog:** Unclear or shifting structure inside the Cycle (#16, #28, #29, #39, and in part #23 and #42) is a Cycle and Wayfinding problem more than a catalog one. The catalog's own part comes from the steering committee member's notes: workshops have no quality check, and help given in specific situations should be logged so it can inform formal content. This is my reading, to test.
+**What this means for the catalog:** Unclear or shifting structure inside the Cycle (#16, #28, #29, #39, and in part #23 and #42) is a Cycle and Wayfinding problem more than a catalog one. The catalog's own part comes from the steering committee member's notes: workshops have no quality check, and help given in specific situations should be logged so it can inform formal content. The two newest interviews add a smaller point: #42 asked for recordings, step-by-step videos and a written guide she could use any time, and for information about each session before and after it. This is my reading, to test.
 
 ## Evidence
 
@@ -30,14 +30,15 @@ The detail lives in the repo's research folder, one record per interview, case o
 
 | Finding | Where it comes from | How far to trust it |
 | --- | --- | --- |
-| Most newcomers meet The Labs only through the Cycle, and outside one it offers workshops. | [#14](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/14), [#25](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/25) | One organizer's account, plus the pod lead's typed notes of a steering committee member. |
+| People reach The Labs in different ways. One organizer says most people see it through the Cycle (#14), but others came through a workshop (#29, and #26, where one was recommended as Cycle prep), information sessions (#39), or a library event and a recorded roundtable (#42). | [#14](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/14), [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29), [#26](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/26), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39), [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42) | Mixed accounts from individuals. None of the sources read here counts how people arrive. #14 is one organizer's impression. All interviews thus far are with people who joined a Cycle. |
 | Participants have no good way to say what worked, so The Labs has too little information about what to keep. | The pod's reading, to test. Consistent with [#25](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/25) (the workshop model "doesn't work") and [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29) (presenters weak at teaching). | An inference, not a stated finding. No account describes the feedback gap directly. |
-| Workshops rely on outside experts and their own content, with no quality check. | Nov 14 notes of a steering committee member. Not in the repo yet. | One person, typed into Claude as they spoke. Wording to confirm. |
-| Structure and purpose were unclear or shifted during the Cycle. | [#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), [#28](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/28), [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39), and in part [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23) and [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42). Six of eight interviews, two of them only in part. | Mostly first-hand. My count. This is a Cycle and Wayfinding problem more than a catalog one. The C03 problem proposer (#42) found the schedule itself clear ("very straightforward. That was very structured"); what she didn't know was what voting and project teams would look like, and there was no support when she was stuck. |
-| Learners arrived without the grounding they needed, and information was spread across places or not read. | [#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23), [#26](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/26), [#28](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/28), [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39) (a GitHub 101 that assumed setup), [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42) (GitHub "what is that?", and no idea what to expect at the hackathon). Seven of eight. | Mostly first-hand. My count. Whether the #25 and #28 organizers are one person is open. |
+| Workshops rely on outside experts and their own content, with no quality check. | Nov 14 notes of a steering committee member. Now in the repo (PR #41). | One person, typed into Claude as they spoke. Wording to confirm. |
+| Structure and purpose were unclear or shifted during the Cycle. | [#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), [#28](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/28), [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39), and in part [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23) and [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42). Six of eight interviews, two of them only in part. | Mostly first-hand. My count. This is a Cycle and Wayfinding problem more than a catalog one. The C03 problem proposer (#42) found the schedule itself clear ("very straightforward. That was very structured"); what she didn't know was what voting and project teams would look like, and there was no support when she was stuck. #39 called the unstructured phases intentional and "okay" for self-motivated teams, while saying the Labs should step in for those who need more guidance. |
+| Learners arrived without the grounding they needed, and information was spread across places or not read. | [#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23), [#26](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/26), [#28](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/28), [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39) (a GitHub 101 that assumed setup), [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42) (GitHub "what is that?", and no idea what to expect at the hackathon). Seven of eight. | Mostly first-hand. My count. The #25 and #28 organizers are two different people. |
+| Learners wanted material they could use on their own time: recordings of sessions, step-by-step videos, a written guide, and information about each session before and after it. | #42 (recordings, videos, handbook, examples of past work, information before and after each session; the interviewer restated her idea as "audience and outcome", and she agreed). #39 (cheat sheets and prerequisites before technical sessions). #23 (recordings or slides to self-learn from). | One participant's detailed account (#42), echoed by #23 and #39. Both were in the Cycle, so this may differ for people outside one. |
 | Specific workshops were valued; timing, level and access got in the way. | Valued: [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39) ("the vast majority of the other sessions were excellent," apart from one GitHub 101), [#29](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/29) (a branding workshop "was good"), [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42) (still applies a problem-solving workshop "to most of the things that I do"). In the way: [#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16) ("Honestly, not really"; not matched to her level), [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23) (design thinking "might have been useful before the cycle"; GitHub sessions didn't fit her time), [#26](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/26) (times didn't work). | First-hand, mixed. Fits a catalog: what a session is for, who it suits, and a way to catch up later. |
-| Help asked for through the Learning Log reached no one. | [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42) (reported being stuck, "I did, I did, I did"; no one reached out), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39) (Poderators had no access in OLOS), [#28](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/28) (an organizer understood it was "supposed to be for the Poderators"). | One participant first-hand, one Poderator first-hand, one organizer's understanding. Bears on capture: a request for help needs a route to someone who can act. |
-| Help starts hypersituated and should be logged so modules form around recurring situations. | Nov 14 notes of a steering committee member, on bottom-up creation. Not in the repo yet. | One person, typed live. A design direction to test, not a finding. |
+| Help asked for through the Learning Log reached no one. | [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42) (reported being stuck, "I did, I did, I did"; no one reached out), [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39) (never saw it as a Cycle 3 Poderator, "Nobody told me where it was"; the interview notes add that an organizer or developer confirmed Poderators had no access in OLOS, with that person's role and the date still to be checked), [#28](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/28) (an organizer understood it was "supposed to be for the Poderators"). | One participant first-hand, one Poderator first-hand, one organizer's understanding. Bears on capture: a request for help needs a route to someone who can act. |
+| Help starts hypersituated and should be logged so modules form around recurring situations. | Nov 14 notes of a steering committee member, on bottom-up creation. Now in the repo (PR #41). | One person, typed live. A design direction to test, not a finding. |
 | Volunteers and organizers may be carrying too much, and nobody has measured hours. | Two relayed mentions (a volunteer cutting back, an organizer worried about several organizers' load). The Code for America Brigades case file in the research folder. | Two secondhand mentions, one each. The case is a draft from public sources, not an account from The Labs. |
 | Learning-science ideas that could shape the catalog. | Research issues [#3 to #15](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues), and the catalog design section below. | Mostly secondary summaries, with studies from classrooms. Candidates to test, not findings. |
 
@@ -50,10 +51,10 @@ The research points to a handful of things a card could say, but each row is my 
 | What the research says | Issues | What a card could do about it |
 | --- | --- | --- |
 | Trying a problem before being taught tends to help learners who already have some knowledge | #3, #4 | Say when it fits: before an attempt, when stuck, or after. A module is most useful as the explanation that follows an attempt. |
-| Novices need some grounding before they struggle | #6 | List prerequisites and the output, so training modules can supply the minimum grounding. |
+| Novices need some grounding before they struggle | #6 | Recommend background content, and say what the module assumes. A prerequisite is used only where an exercise can't be done without it. Training modules can supply the minimum grounding. |
 | How a helper responds matters: asking and giving time works, telling does not | #4, #10 | Give mentors and peers a training module on helping without taking over. |
 | Support is meant to come down | #8, #10 | Say what gets withdrawn and when. |
-| Learners differ in how self-directed they are | #10 | Name the learner stage the card suits. |
+| Learners differ in how self-directed they are | #10 | Say who the card is for and what experience is recommended, in plain words. Whether self-direction needs its own field is open. |
 | Motivation depends on choice, feeling capable, and belonging | #9, #11 | Optional by default. Output is something finished. Small-group formats count for belonging. |
 | Newcomers move from the edge toward the center | #13, #15 | Keep the contributor to maintainer ladder, with open contribution and named maintainers. |
 | Learning starts before and continues after a Cycle | #14 | Let "stage" include prep, a maintained project after, and no Cycle at all (Nov 21 memo). |
@@ -64,13 +65,13 @@ One more point from #12 is about dates, not cards, and is in the success measure
 
 ## Users and their needs
 
-The interviews give first-hand accounts from participants, a Poderator, an organizer and a steering committee member. Mentors and workshop leaders are still known only secondhand, and no employer has been interviewed.
+The interviews give first-hand accounts from participants, two of whom later served as Poderators, an organizer and a steering committee member. Mentors and workshop leaders are still known only secondhand, and no employer has been interviewed.
 
 | Who | What they need from a module card | How well we know it |
 | --- | --- | --- |
-| Participant in a Build Cycle | To see what a piece of learning is, whether it is optional, what they walk away with, and what to call that skill at work | Six participant accounts (#16, #23, #26, #29, #39, #42), plus the research on struggle (#3 to #6) |
-| Poderator | To pull the right module in when a pod is stuck, without being a project manager | Two participants turned Poderators (#29, #39) and an organizer (#28) |
-| Mentor, peer or SME (volunteer) | To know how to help without taking over, to hand a session to someone else, and to stop re-answering the same questions | The research (#4, #10) and participants' accounts of mentors (#16, #29, #39, #42; in #42 a mentor set up GitHub for her, then for her team). No mentor interviewed. |
+| Participant in a Build Cycle | To see what a piece of learning is, whether it is optional, what they walk away with, and what to call that skill at work | Participant accounts (#16, #23, #26, #29, #39, #42), plus the research on struggle (#3 to #6) |
+| Poderator | To pull the right module in when a pod is stuck, without being a project manager | Two participants turned Poderator (#29, #39) and an organizer (#28). #39 felt discouraged from stepping in when a pod struggled. |
+| Mentor, peer or SME (volunteer) | To know how to help without taking over, to hand a session to someone else, and to stop re-answering the same questions | The research (#4, #10) and participants' accounts of mentors (#16, #29, #39, #42). No mentor interviewed. |
 | Module maintainer | A format light enough that a few volunteers can create and keep it current | Organizer aims (#15) |
 | Employer or hiring manager | Words they recognize for what the Cycle taught | Not yet interviewed |
 | Wayfinding and Front Door pods | A shared description of a module: consistent stops for the map, a schema for the content store | Boundary note drafted in the handoff, not known to be sent |
@@ -82,36 +83,36 @@ The interviews give first-hand accounts from participants, a Poderator, an organ
 
 ## Goals and non-goals
 
-Each bullet in the goals and requirements ends with its source in brackets. Steering notes are the steering committee member's notes of Nov 5 (#25) and Nov 14 (not in the repo yet). Pod lead means the pod lead's own message or handoff. Claude's proposal means no source gave it, and it can be struck. Memo is the Nov 21 memo.
+Each bullet in the goals and requirements ends with its source in brackets. Steering notes are the steering committee member's notes of Nov 5 (#25) and Nov 14 (record in the repo, PR #41). Pod maintainer means the pod maintainer's own message or handoff. Claude's proposal means no source gave it, and it can be struck. Memo is the Nov 21 memo.
 
 The goal is that help given in a specific situation can become shared learning material, and that someone can look at a module's card and know what it is, when to use it, who delivers it, and what skill or output it builds.
 
 **Goals**
 
-- A mentor or participant can log a situation in a few lines (what the problem was and what worked) without special training. [Steering notes, Nov 14, not in repo]
-- Modules form from logged situations and share a standard structure: a general-knowledge entry plus resources, a learning outcome, exercises, resources for facilitators, and the skills it assumes. [Steering notes, Nov 14, not in repo]
-- A named person reviews each module's learning material before it is used, so quality doesn't depend on one outside expert. [Steering notes, Nov 14, not in repo; the named person is Claude's proposal]
-- A card lets a participant, a workshop leader and an employer see what a module is, when to use it, who delivers it, and what skill or output it builds. [Pod lead]
-- Structure emerges: tags and categories grow from use, with a small top-down core, such as GitHub training, which is validated as needed to join the ecosystem. [Steering notes, Nov 14, not in repo]
-- Wayfinding and Front Door can use the same taxonomy and data model. The three pods share it as the glue between them, and the card fields here are Scaffolding's input to it, not the final word. [Pod lead]
-- A new regional organization or outside host can submit a module or register an event with little setup. Whether it goes live at once or after approval is open. [Steering notes, Nov 14, not in repo]
+- A mentor or participant can log a situation in a few lines (what the problem was and what worked) without special training. [Steering notes, Nov 14]
+- Modules are seeded from logged cases and share a standard structure: a general-knowledge entry plus resources. The record also raises a learning outcome, exercises, facilitator resources and assumed skills as core questions. [Steering notes, Nov 14]
+- A named person reviews each module's learning material before it is used, so quality doesn't depend on one outside expert. [Steering notes, Nov 14; the named person is Claude's proposal]
+- A card lets a participant, a workshop leader and an employer see what a module is, when to use it, who delivers it, and what skill or output it builds. [Pod maintainer]
+- Structure emerges: tags and categories grow from use, with some things set from the top, such as GitHub training, which is validated as needed to join the ecosystem. [Steering notes, Nov 14]
+- Wayfinding and Front Door can use the same taxonomy and data model. The three pods share it as the glue between them, and the card fields here are Scaffolding's input to it, not the final word. The reusable card component is where the three pods intersect. An effective content model and taxonomy will aid in enabling offerings that can stand alone or be offered in conjunction with a Build Cycle. [Pod maintainer]
+- An outside host can register an event, and whether that needs approval is open. Whether a host or a new regional organization can submit modules is not settled. [Steering notes, Nov 14]
 
-- Someone who never joins a Cycle can find a module by the situation they face and use it without the Cycle's vocabulary. [Memo, Nov 21; Pod lead]
-- Volunteers and mentors work within clear roles, so quality holds, participants are supported and people don't burn out. [Pod lead]
-- Priority (Must): the catalog can be maintained by a non-technical volunteer. Fixing or refreshing a module, adding a situation log, editing a card and proposing a new module all work without Git, GitHub or Markdown skills. Updates are still reviewed before they go live. [Pod lead, Nov 24]
-- The Cycle's own workshops are built from modules, so the Cycle draws on the catalog instead of running separate content. [Pod lead]
-- Modules are open to the public, and some help people prepare for a Cycle. [Pod lead]
-- A participant who is stuck at a step in the participant guide can open a module for that step. [Pod lead]
-- A Poderator can pull in a module when a pod is stuck. [Pod lead]
+- Someone who never joins a Cycle can find a module by the situation they face and use it without the Cycle's vocabulary. [Memo, Nov 21; Pod maintainer]
+- Volunteers and mentors work within clear roles, so quality holds, participants are supported and people don't burn out. [Pod maintainer]
+- Priority (Must): the catalog can be maintained by a non-technical volunteer. Fixing or refreshing a module, adding a situation log, editing a card and proposing a new module all work without Git, GitHub or Markdown skills. Updates are still reviewed before they go live. [Pod maintainer, Nov 24]
+- The Cycle's own workshops are built from modules, so the Cycle draws on the catalog instead of running separate content. [Pod maintainer]
+- Modules are open to the public, and some help people prepare for a Cycle. [Pod maintainer]
+- A participant who is stuck at a step in the participant guide can open a module for that step. [Pod maintainer]
+- A Poderator can pull in a module when a pod is stuck. [Pod maintainer]
 
 **Non-goals**
 
-- A curriculum. The Labs is an Open Lab, and the pod doesn't want to sound like a licensed career or postsecondary school. A steering committee member also called this a catalog, not a curriculum, since a curriculum is regulated. New York licenses private career school curricula, and DC licenses postsecondary schools. Modules follow no fixed path. Modules are optional by default. [Pod lead; Steering notes, Nov 14, not in repo (regulated)]
-- The route map and "you are here" view. That is Wayfinding's lane. [Pod lead]
-- Where content is stored and how it reaches people. That is Front Door's lane. One organizer on the steering committee gave the opinion that Markdown is the simplest format, and nothing more is assumed here. [Steering notes, Nov 14, not in repo (Markdown); Pod lead (Front Door's lane)]
-- Deciding whether The Labs is a platform with verified creators or the creator itself, or what approval an outside host needs. Those are open questions for the steering committee. [Steering notes, Nov 14, not in repo (open questions)]
+- A curriculum. The Labs is an Open Lab, which here means three things at once: an open community, open-source tools and an open format. The pod doesn't want to sound like a licensed career or postsecondary school. A steering committee member also called this a catalog, not a curriculum, since a curriculum is regulated. New York licenses private career school curricula, and DC licenses postsecondary schools. Modules follow no fixed path. Modules are optional by default. [Pod maintainer; Steering notes, Nov 14 (regulated)]
+- The route map and "you are here" view. That is Wayfinding's lane. [Pod maintainer]
+- Where content is stored and how it reaches people. That is Front Door's lane. One organizer on the steering committee gave the opinion that Markdown is the simplest format, and nothing more is assumed here. [Steering notes, Nov 14 (Markdown); Pod maintainer (Front Door's lane)]
+- Deciding whether The Labs is a platform with verified creators or the creator itself, or what approval an outside host needs. Those are open questions for the steering committee. [Steering notes, Nov 14 (open questions)]
 - Proving that the research applies at The Labs. The studies are by analogy, and the pod would have to test them. [Claude's proposal]
-- Scoring, grading or issuing credentials. [Pod lead, Nov 24]
+- Scoring, grading or issuing credentials. [Pod maintainer, Nov 24]
 
 ## Requirements
 
@@ -119,37 +120,37 @@ The requirements come in six parts: capturing situations, the module itself, the
 
 ### Capture a situation
 
-- A short log for help given in a specific situation: what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14, not in repo]
-- A log can name the participants and mentors involved, as the people who solved it. Whether logs are public, and whether someone can ask to be left out, is open. [Pod lead, Nov 24]
-- When a team in OLOS escalates and a mentor accepts, how it was solved goes in the log. Accrued logs are what modules are formed from. [Steering notes, Nov 14, not in repo]
-- Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14, not in repo]
+- A short log for help given in a specific situation: what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14]
+- A log can name the participants and mentors involved, as the people who solved it. Whether logs are public, and whether someone can ask to be left out, is open. [Pod maintainer, Nov 24]
+- The record asks how the way a mentor solved an escalated team's problem is captured. Putting it in the log, and forming modules from accrued logs, is the pod's proposal. [Steering notes, Nov 14 (question); Claude's proposal]
+- Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14; Claude's proposal]
 
 - Retros and handoff READMEs written at the end of a cycle are a ready source of situations. The memo proposes a short retro (what turned out wrong about the frame) and a handoff README for each project, and suggests organizers point new cohorts to past project repos. Neither is in place yet. [Memo, Nov 21]
 
 ### The module
 
-- An organizer who sits on the steering committee gave the opinion that a Markdown file is the simplest thing that can hold a module. It is one person's opinion, not a decision. Front Door has not confirmed it owns how modules are stored and delivered, and whoever edits a module must be able to be a non-technical volunteer. [Steering notes, Nov 14, not in repo; Pod lead (Front Door's lane)]
-- A standard structure: a general-knowledge entry plus resources, like an encyclopedia entry; a learning outcome, worked back from what the learner should be able to do; the exercises participants go through; resources for facilitators; and the skills it assumes (rapid prototyping assumes Git, Vercel and Supabase). [Steering notes, Nov 14, not in repo]
+- An organizer who sits on the steering committee gave the opinion that a Markdown file is the simplest thing that can hold a module. It is one person's opinion, not a decision. Front Door has not confirmed it owns how modules are stored and delivered, and whoever edits a module must be able to be a non-technical volunteer. [Steering notes, Nov 14; Pod maintainer (Front Door's lane)]
+- A standard structure: a general-knowledge entry plus resources, like an encyclopedia entry. The record also asks what the learning outcome is (worked back from what the learner should be able to do), what exercises participants go through, what resources facilitators need, and what skills it assumes (rapid prototyping assumes Git, Vercel and Supabase). [Steering notes, Nov 14]
 - Two kinds: upskilling modules for learners, and training modules for the people who deliver them. [Steering notes, Nov 5 (#25)]
-- A module can be general or cohort-specific (team setup, team formation, tool-specific guides). C04 uses Claude, and whether other coding agents are allowed is open. [Steering notes, Nov 14, not in repo]
+- A module can be general or cohort-specific (team setup, team formation, tool-specific guides). C04 uses Claude, and whether other coding agents are allowed is open. [Steering notes, Nov 14]
 - Modules are optional by default. [Steering notes, Nov 5 (#25)]
 
 - A module should make sense with no Cycle at all. The memo asks the pod to agree a point of view: modules are the Labs' learning offer for everyone, and the Build Cycle is optional, hands-on practice. People learn before a Cycle, during one, after one, and without ever joining. This is not yet agreed (see the open questions). [Memo, Nov 21]
 - Cycle-specific details (dates, topic, repo links) sit apart from the lasting content, so a module can be reused without rewriting it. The two "What to Expect" docs were written for the July to October Cycle, and their dates and topic are now out of date. [Memo, Nov 21]
-- An exercise can sit beside an AI prompt, with a reminder to check what the AI says against real people and sources. The participant guide does this at each step, and the Labs' pitch promises both AI skills and durable skills. [Participant guide]
-- A way to tell the outcome has been reached. The participant guide gives each step a goal and a "move on when" check, which is a candidate form of the learning outcome. It also has a worked example, a list of common traps and a list of past workshops that help. Whether those belong in the standard structure or only in that guide is to test. [Participant guide; Steering notes, Nov 14, not in repo]
+- An exercise can sit beside an AI prompt, with a reminder to check what the AI says against real people and sources. The participant guide does this at most steps (it gives AI prompts for steps 1 to 5 of 9), and the Labs' pitch promises both AI skills and durable skills. [Participant guide]
+- A way to tell the outcome has been reached. The participant guide gives each step a goal and a "move on when" check, which is a candidate form of the learning outcome. It also has a worked example, a list of common traps and a list of past workshops that help. Whether those belong in the standard structure or only in that guide is to test. [Participant guide; Steering notes, Nov 14]
 - The framing steps could themselves be modules, such as mapping the players, used by someone at work who never joins a Cycle and by a participant at that step. Each step in the guide would then point to a module instead of a one-off workshop. This is a proposal in the memo. [Memo, Nov 21]
 - The first set could be the nine framing steps. The memo's table matches a past workshop to eight of them, by title and recording name only, and none to looking further out (Dorst's Field). Most of those sessions still need their deck or recording archived, and the matches need checking against what was taught. [Memo, Nov 21]
-- A module can take more than one form: a workshop, exercises, self-guided learning, or a guide. A workshop is one form a module can take, not the module itself. Whether one module can hold several forms, or each form is its own module, is open. [Pod lead, Nov 24]
-- Cycle workshops are written as modules, with the workshop as the form delivered in the Cycle. The same module is open to the public and can serve people before or outside a Cycle. [Pod lead, Nov 24]
-- Each framing step in the participant guide links to the modules that help with it, so a participant who is stuck can open one. The Cycle step field is what makes the link. [Pod lead, Nov 24]
-- A Poderator can find modules by the situation a pod is in, such as stuck at a step or short of evidence, and not only by step. The Situation and Timing fields are what make that possible. [Pod lead, Nov 24]
-- Priority (Must), whatever system holds the content: **reusable content components.** A piece of content (a GitHub setup guide, a recording, an exercise, a team ground-rules page) is written once and used in many places: in several modules, sessions and Cycle steps. A change in one place shows everywhere it's used. The schema draft's `content_uses` and `related_content` are one way to do this. [Pod lead, Nov 25]
-- Priority (Must), whatever system holds the content: **a flexible content model.** New kinds of content, fields and relations can be added as the catalog learns what it needs (for example "example" as a kind of resource, or "right level" on feedback), without rebuilding the system. Tags already grow from use; the model should too. [Pod lead, Nov 25]
+- A module can take more than one form: a workshop, exercises, self-guided learning, or a guide. A workshop is one form a module can take, not the module itself. Whether one module can hold several forms, or each form is its own module, is open. [Pod maintainer, Nov 24]
+- Cycle workshops are written as modules, with the workshop as the form delivered in the Cycle. The same module is open to the public and can serve people before or outside a Cycle. [Pod maintainer, Nov 24]
+- Each framing step in the participant guide links to the modules that help with it, so a participant who is stuck can open one. The Cycle step field is what makes the link. [Pod maintainer, Nov 24]
+- A Poderator can find modules by the situation a pod is in, such as stuck at a step or short of evidence, and not only by step. The Situation and Timing fields are what make that possible. [Pod maintainer, Nov 24]
+- Priority (Must), whatever system holds the content: **reusable content components.** A piece of content (a GitHub setup guide, a recording, an exercise, a team ground-rules page) is written once and used in many places: in several modules, sessions and Cycle steps. A change in one place shows everywhere it's used. The schema draft's `content_uses` and `related_content` are one way to do this. [Pod maintainer, Nov 25]
+- Priority (Must), whatever system holds the content: **a flexible content model.** New kinds of content, fields and relations can be added as the catalog learns what it needs (for example "example" as a kind of resource, or "right level" on feedback), without rebuilding the system. Tags already grow from use; the model should too. [Pod maintainer, Nov 25]
 
 ### The card
 
-The card is what someone sees when browsing: a title, summary and thumbnail image, plus the fields below. The fields are candidates, and the first four modules should show which ones people use. The allowed values are starting points, not a fixed list.
+The card is the reusable front-end component that presents a module when someone browses the catalog: a title, summary and thumbnail image, plus the fields below. It is where Front Door, Scaffolding and Wayfinding intersect, and who builds and maintains it across the three pods is open. The fields are candidates, and the first four modules should show which ones people use. The allowed values are starting points, not a fixed list.
 
 | Field | What it answers | Priority | From |
 | --- | --- | --- | --- |
@@ -157,33 +158,40 @@ The card is what someone sees when browsing: a title, summary and thumbnail imag
 | Output | Training (no required output) or workshop (has an output), and what people leave with | Must | Steering committee interview |
 | Stage | Where the learner is: before a Cycle, during one, after one (going deeper, keeping a project going, becoming a mentor), or with no Cycle at all | Must | #14, Nov 21 memo |
 | Scale | 1:1, 1:few, or 1:cohort/public | Must | Steering committee interview |
+| Home (working name) | Whether the module belongs to the national catalog or to one regional lab, and where it also shows as a listing. Follows Front Door's National, Regional or Both scoping. Whether learners need to see this on the card, or only the people who maintain it, is open | To discuss | Schema draft (Nov 19, Nov 25), Front Door's scoping |
 | Delivered by | The presenter or role that runs it. A presenter can be credited by name, so the person delivering it again knows who built it | Must | #10 |
 | Maintained by | The few people who keep it current | Must | #13, #15 |
 | Timing | Before an attempt, when stuck, or after | Should | #3, #6 |
-| Learner stage | Where the learner is in how self-directed they are. The stages are not named yet. #10 offers dependent, interested, involved and self-directed as a starting point | To discuss | #10, Nov 21 memo |
+| Who it's for | The audience the module suits, in plain words, such as people new to the topic or people who have shipped before. It is advice, never a gate. #10's stage words (dependent, interested, involved, self-directed) are a starting point, not a requirement. Whether how self-directed the learner is gets its own field is open | To discuss | #10, Nov 21 memo, pod maintainer Dec 3 |
+| Recommended experience (working name) | The knowledge or experience that helps before starting, in plain words, such as some Git or having run a user interview. The name is not chosen. Advice, never a gate | To discuss | Pod maintainer, Dec 3 |
 | How support fades | What gets withdrawn, and when | Should | #8 |
 | Maps to | The plain-language step name first, then the source term (such as Dorst's) and the names used elsewhere for similar work, so a learner can say what they did in a job interview | Should | Handoff notes, Nov 21 participant guide |
 | Time | How long it takes | Should | Handoff notes |
-| Prerequisites | What to have done first | Should | #6 |
+| Related content | Recommended reading, training, exercises, recordings and workshops, each linked with a relation (the schema draft's working list: prerequisite, background, go deeper, related, other format) and a short reason. Items are reusable content, either in the catalog or links to outside material. Most cards should have some. A prerequisite is the stronger link, kept for cases where a hands-on step can't be done without it (a GitHub account for a GitHub exercise). It never blocks attendance | Should | #6, pod maintainer Dec 3, schema proposal 9 |
 | Reviewed by | Who checked the learning material itself, and when, before it was used | Must | Steering committee follow-up, #16, #28, #29 |
 | Learning outcome | What the learner can do afterward, worked back from to decide the exercises | Must | Steering committee follow-up notes |
 | Thumbnail | The image shown on the card, as an OpenGraph image | Should | Steering committee follow-up notes |
 | Cycle step | The step it supports in the participant guide, and its phase (Discover, Define, Develop or Deliver), named in plain words rather than by number. Empty when the module stands on its own. | Should | Nov 21 memo, participant guide |
 | Situation | The moment it helps with, in the words a learner or mentor would use, so people can search by what they face instead of by Cycle week | Should | Nov 21 memo |
-| Form | Workshop, exercises, self-guided learning or a guide, and more than one if the module has several | Should | Pod lead's notes, Nov 24 |
+| Form | What kind of learning it is, so a learner knows what they are signing up for: reading, exercise, recording, live guided workshop, and more than one if the module has several. Where they fit, use names from standard learning-resource vocabularies, such as the Learning Resource Type vocabulary from LRMI (maintained by Dublin Core) and its active, expositive or mixed interactivity types. The exact values are not chosen | Should | Pod maintainer's notes, Nov 24 and Dec 3 |
 
 Beyond the fields:
 
 - Nothing in the card format marks a module as required, because modules are optional by default. [Claude's proposal; follows from #25, where modules are optional]
-- A card can be written from a past workshop in one sitting, so the catalog can start from what already exists. [Pod lead, handoff]
-- A card has a status, such as draft or stable, so readers know how far to trust it. This is borrowed from how The Carpentries run their lessons, which was a suggestion to test, not from the steering committee. [Claude's proposal, from the Carpentries, which the handoff suggested]
-- Cards credit the people behind the material, such as presenters and authors, by name. They link to recordings and slides. [Pod lead, Nov 24]
+- Cards recommend and never gate. Who it's for, recommended experience and a related prerequisite do not stop anyone from attending. A skill level that kept someone out is judged to go too far. Where something is required, a Cycle step says so, not the module (schema `expectation`). [Pod maintainer, Dec 3]
+- The trail is an analogy, not a field name. Trail apps such as AllTrails post a type, a difficulty and what to bring, and the card can do a similar job. Difficulty is an example from those apps only. Nothing yet shows it is the right word for a workshop or a cohort, so the card does not use it. [Pod maintainer, Dec 3]
+- A maintainer sets who it's for and the recommended experience, with organizers or a reviewer confirming. Who exactly is open. Learner feedback can change them after review, as trail ratings change with hikers' reports: "right level" answers go to the review queue (schema proposal 8) and do not edit the card on their own. [Pod maintainer, Dec 3; Schema proposal 8]
+- Recommended content is written for the learner. The person delivering is assumed to have the skills. What a volunteer needs in order to deliver a module is a follow-up with the people bringing on moderators and subject-matter experts. [Pod maintainer, Dec 3]
+- Related content is reusable content in the content model, not a document that goes stale. Each reading or exercise is its own item with its own maintainer and review date, so one fix updates every card that points to it. Items can live in the catalog or be links to outside material, and the link check stays for the outside ones. Scaffolding says which relations are needed. How they are stored is Front Door's lane. This applies the reusable content components Must above. [Pod maintainer, Dec 3; Memo, Nov 21 (stale docs)]
+- A card can be written from a past workshop in one sitting, so the catalog can start from what already exists. [Pod maintainer, handoff]
+- A card has a status, such as draft or stable, so readers know how far to trust it. Draft would mean the material is still being written or not yet reviewed, and stable that it has been reviewed and can be relied on. Claude suggested this from a Carpentries lesson life cycle in the pod maintainer's earlier notes, but the Carpentries case draft in the repo says nothing on a life cycle, so it is an idea to test, not a finding and not from the steering committee. [Claude's proposal]
+- Cards credit the people behind the material, such as presenters and authors, by name. They link to recordings and slides. [Pod maintainer, Nov 24]
 
 - Cards can be found by situation and by learner stage first, not by Cycle week. How the catalog view works is Front Door's lane. [Memo, Nov 21]
 
 ### Review of the learning material
 
-- Each module names who reviewed the material itself, and when. A steering committee member said workshops rely entirely on outside experts and their own content, with no QA. [Steering notes, Nov 14, not in repo]
+- Each module names who reviewed the material itself, and when. A steering committee member said workshops rely entirely on outside experts and their own content, with no QA. [Steering notes, Nov 14]
 - How often to review, and whether the checks below are the right ones, is open. [Open]
 - One idea to test, from a Poderator interview (#29): ask presenters for the audience's needs, "three key points" and at least two in-class exercises. The interview file marks it as parked, not evidence. [Interview #29, parked]
 
@@ -193,24 +201,24 @@ Beyond the fields:
 
 ### Volunteers and mentors
 
-Whatever the learning goals turn out to be, volunteers and mentors need some structure, for three reasons: so quality holds, so participants are supported, and so people don't burn out. The steering committee notes and the interviews don't cover this directly, though the Brigade case file reports volunteer burnout in comparable chapters, and no mentor, workshop leader or Poderator has been asked about their hours. The pod lead relayed two mentions: a volunteer said they are getting busy and will cut back next year, and an organizer worried that several organizers carry a lot of load. The concern also came up at the March 2020 Brigade 2.0 session, which the Code for America case cites. These requirements are candidates drawn from the pod lead's three aims, to test with the people they affect.
+Whatever the learning goals turn out to be, volunteers and mentors need some structure, for three reasons: so quality holds, so participants are supported, and so people don't burn out. The steering committee notes and the interviews don't cover this directly, though the Brigade case file reports a captain working about 90 hours a week unpaid and one volunteer describing people disappearing, and no mentor, workshop leader or Poderator has been asked about their hours. The pod maintainer relayed two mentions: a volunteer said they are getting busy and will cut back next year, and an organizer worried that several organizers carry a lot of load. The concern also came up at the March 2020 Brigade 2.0 session, which the Code for America case cites. These requirements are candidates drawn from the pod maintainer's three aims, to test with the people they affect.
 
 - A short written description for each volunteer role (mentor, Poderator, facilitator, module maintainer, organizer): what it covers, the hours it asks for, who to ask for help, and when to hand off. A description covers the role, not whoever holds it today. [Claude's proposal]
-- Participants can tell who to ask. A card names the role that delivers it, and when a team escalates in OLOS there is a defined route to a mentor. What happens when no mentor accepts is open. [Steering notes, Nov 14, not in repo (escalation route); Claude's proposal]
-- A named person volunteers can go to when the load is too much, and some way to see when a few people carry most of the sessions. [Pod lead (burnout aim); relayed organizer mention]
-- A clear path beyond volunteering, such as the participant to practitioner to contributor to leader path a past participant proposed. The Brigade case reports chapter leaders saying there was no such path, and one chapter later paid former fellows as mentors. [Memo, Nov 21; Case: Brigades]
+- Participants can tell who to ask. A card names the role that delivers it, and when a team escalates in OLOS there is a defined route to a mentor. What happens when no mentor accepts is open. [Steering notes, Nov 14 (escalation route); Claude's proposal]
+- A named person volunteers can go to when the load is too much, and some way to see when a few people carry most of the sessions. [Pod maintainer (burnout aim); relayed organizer mention]
+- A clear path beyond volunteering, such as the participant to practitioner to contributor to leader path a past participant proposed. The Brigade case quotes chapter leaders saying there is no clear path to grow beyond being a volunteer organization, and one chapter later paid former fellows as mentors. [Memo, Nov 21; Case: Brigades]
 - Plan for short tenures and give new volunteers a valuable first task quickly. Several Brigade chapters saw about three months of high commitment from a new volunteer, and Code for Miami's newcomers dropped off when they got little value. [Case: Brigades]
 - Decide which roles count as volunteers. The pod's stakeholder map (players.md) keeps volunteers separate from participants and marks which roles count as volunteers as open, so the list of roles above, including organizer, is provisional. [players.md]
-- Priority (Must), the pod lead's proposal of Nov 24: the catalog can be maintained by a non-technical volunteer. That covers fixing or refreshing a module, adding a situation log, editing a card, and proposing a new module, without Git, GitHub or Markdown skills. The capability is the requirement. The mechanism is Front Door's lane. [Pod lead, Nov 24]
+- Priority (Must), the pod maintainer's proposal of Nov 24: the catalog can be maintained by a non-technical volunteer. That covers fixing or refreshing a module, adding a situation log, editing a card, and proposing a new module, without Git, GitHub or Markdown skills. The capability is the requirement. The mechanism is Front Door's lane. [Pod maintainer, Nov 24]
 - A non-builder's change goes through review before it goes live, so opening up updates doesn't lower quality. Who reviews, how fast, and which roles may publish directly and which only propose are open. [Claude's proposal]
-- A tension to resolve: a steering committee member said GitHub is a requirement for joining the ecosystem (#25), and the same organizer suggested Markdown as the format. But GitHub overwhelmed non-technical participants (#28, heard), and a GitHub gap came up in seven of eight interviews (#16, #23, #26, #28, #29, #39, #42, my count; the eighth, #25, is the steering committee member who called GitHub a requirement). If a non-technical volunteer has to be able to maintain the catalog, the editing route has to sit in front of the repo, such as a form or simple editor, and not depend on it. An option that could fit both (Nov 25, not decided): a content system such as Sanity, which the pod lead says is free for volunteer-led organizations, works with the current tooling, including Claude Code and GitHub. Volunteers would edit in it without GitHub, and the content could still flow to the repo. Another option is a custom content system, which a builder has offered to build. Reusable content components and a flexible content model are requirements either way (see The module). Other options (Decap, Strapi, Directus, Contentful) are compared against the requirements in [content-system-options.md](content-system-options.md). Whether this suits the steering committee, and how it fits OLOS as the source of truth, is open. Front Door's lane. [Claude's proposal; Interviews #25, #28; Pod lead, Nov 25] **The pod lead's view (Nov 25):** GitHub is important and The Labs should keep using it, as the organizer said. Both hold: participants keep learning GitHub in the Cycle (the GitHub modules), and catalog content can be added and kept current without it (schema draft, Decided Nov 25). [Pod lead, Nov 25]
+- A tension to resolve: a steering committee member said GitHub is a requirement for joining the ecosystem (#25), and the same organizer suggested Markdown as the format. But GitHub overwhelmed non-technical participants (#28, heard), and a GitHub gap came up in seven of eight interviews (#16, #23, #26, #28, #29, #39, #42, my count; the eighth, #25, is the steering committee member who called GitHub a requirement). If a non-technical volunteer has to be able to maintain the catalog, the editing route has to sit in front of the repo, such as a form or simple editor, and not depend on it. An option that could fit both (Nov 25, not decided): a content system such as Sanity, which the pod maintainer says is free for volunteer-led organizations, works with the current tooling, including Claude Code and GitHub. Volunteers would edit in it without GitHub, and the content could still flow to the repo. Another option is a custom content system, which a builder has offered to build. Reusable content components and a flexible content model are requirements either way (see The module). Other options (Decap, Strapi, Directus, Contentful) are compared against the requirements in [content-system-options.md](content-system-options.md). Whether this suits the steering committee, and how it fits OLOS as the source of truth, is open. Front Door's lane. [Claude's proposal; Interviews #25, #28; Pod maintainer, Nov 25] **The pod maintainer's view (Nov 25):** GitHub is important and The Labs should keep using it, as the organizer said. Both hold: participants keep learning GitHub in the Cycle (the GitHub modules), and catalog content can be added and kept current without it (schema draft, Decided Nov 25). [Pod maintainer, Nov 25]
 - Keeping the catalog current is a volunteer task that doesn't need a builder, so it can be a valuable first task for a new volunteer. [Claude's proposal]
 
 ### Taxonomy
 
-- Tags and categories emerge from use. Start with a small set and let more appear, without the Labs dictating them. [Steering notes, Nov 14, not in repo]
-- Some things are set from the top, such as GitHub training, which is validated as needed to join the ecosystem. Others are optional, such as Lovable. [Steering notes, Nov 14, not in repo]
-- The taxonomy and data model are shared with Wayfinding and Front Door, as the glue between the three pods. [Pod lead]
+- Tags and categories emerge from use. Let them appear without the Labs dictating them. [Steering notes, Nov 14]
+- Some things are set from the top, such as GitHub training, which is validated as needed to join the ecosystem. Others are optional, such as Lovable. [Steering notes, Nov 14]
+- The taxonomy and data model are shared with Wayfinding and Front Door, as the glue between the three pods. An effective content model and taxonomy will aid in enabling offerings that can stand alone or be offered in conjunction with a Build Cycle. [Pod maintainer]
 
 - Plain words come first. Each term has a plain-language label, then the source term as optional depth, then the names used elsewhere. The participant guide's "Want to go deeper" table does this for the nine framing steps; for example, "Name what's stuck" is Dorst's Paradox, and "problem statement" elsewhere. [Memo, Nov 21; participant guide]
 - Build on what exists before adding terms: Front Door's [participants data dictionary](https://github.com/wash-TheUpskillingLabs/c04-frontdoor/blob/main/research/participant-scope/participants-data-dictionary.md) and its dimensions mind map (activities, participant roles, locations); Scaffolding's glossary, whose entries mostly lack a plain-language definition; and the [confusion log](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/research/record-confusion-log.md), which lists pod and team, sprint, group day, the role of design thinking, "the judgment the Cycle is for," and "scaffolding" itself. [Claude's proposal]
@@ -220,15 +228,16 @@ Whatever the learning goals turn out to be, volunteers and mentors need some str
 
 ## Parked ideas
 
-These have some evidence behind them, but no source has asked for them yet. Each could move into the requirements if the pod wants it.
+These have some evidence behind them, but the steering committee and the pod maintainer have not asked for them. Each could move into the requirements if the pod wants it.
 
-- **Two or more maintainers per module.** The steering committee member said a prototype module needs "a few maintainers" to create and maintain it (#25), with no number. The Brigade case reports a chapter captain working about 90 hours a week unpaid and "revolving door volunteers." The Carpentries case lead (PR #38) describes lessons maintained openly on GitHub by a community, from search summaries. Named volunteer maintainers comes from the handoff and is unverified. The number two is the pod's, not a source's. An alternative, proposed Nov 25: no named maintainers required, and an open upkeep queue that anyone with permission can pick items from, visible to everyone (schema draft, proposal 10).
-- **Training before a volunteer role starts.** #4 found that when teachers probed and gave time, struggle stayed productive, and telling the answer lowered the thinking (middle-school math). #10 says a mismatch between the helper's role and the learner's stage causes resentment or a feeling of being abandoned. In the interviews, Poderators were unsure how much they could suggest (#29) and a mentor told a participant to "ask the AI" (#16). Nothing yet shows whether volunteers at The Labs want training or lack it.
+- **Two or more maintainers per module.** The steering committee member said a prototype module needs "a few maintainers" to create and maintain it (#25), with no number. The Brigade case reports a chapter captain working about 90 hours a week unpaid and "revolving door volunteers." The Carpentries case draft (research/case-carpentries-draft.md, merged Nov 26) says the lessons are kept openly on GitHub by a community and that instructors are volunteers certified through Instructor Training. How its maintainers are chosen and supported is unread, and the draft was written from search summaries, so treat it as unchecked. The number two is the pod's, not a source's. An alternative, proposed Nov 25: no named maintainers required, and an open upkeep queue that anyone with permission can pick items from, visible to everyone (schema draft, proposal 10).
+- **Training before a volunteer role starts.** #4 found that when teachers probed and gave time, struggle stayed productive, and telling the answer lowered the thinking (middle-school math). #10 says a mismatch between the helper's role and the learner's stage causes resentment or a feeling of being abandoned. In the interviews, Poderators were unsure how much they could suggest (#29), one felt discouraged from stepping in (#39), and a mentor told a participant to "ask the AI" (#16). Nothing yet shows whether volunteers at The Labs want training or lack it.
 - **A card that sets up an attempt says how to try it privately and how to get out.** #5 reports criticism, from a secondary guide to the Learning Pit, that planned struggle can read as public failure for some learners, and flags adults who recently lost jobs. It has not been tested at The Labs.
+- **On-demand material and a stated audience for each session.** A participant (#42) wanted recorded sessions, step-by-step videos (GitHub is her example), a written handbook and examples of past work, reachable any time on the website or YouTube and not through an app or portal. She also wanted information about each session before and after it. The interviewer restated her idea as "audience and outcome", and she agreed. A C03 and C04 participant (#23) wanted recordings or slides she could self-learn from, and a Poderator interview (#39) asked for cheat sheets and prerequisites before technical sessions. Only participants have asked for this, not the steering committee or the pod maintainer, and #42 found the schedule and templates clear.
 
 ## Success measures and dates
 
-Three things to test: whether people can pick the right module from its card, whether a logged situation can become a module, and whether the learning material gets reviewed. The first test is to write three or four real past workshops as modules and show their cards to testers. The handoff's idea was a participant, a workshop leader and an employer. Who the testers will be, and how many, is not known yet. The README set Nov 8 to 13 for rapid prototypes, and it isn't known whether that happened. The targets below are proposals for the pod lead to set.
+Three things to test: whether people can pick the right module from its card, whether a logged situation can become a module, and whether the learning material gets reviewed. The first test is to write three or four real past workshops as modules and show their cards to testers. The handoff's idea was a participant, a workshop leader and an employer. Who the testers will be, and how many, is not known yet. The README set Nov 8 to 13 for rapid prototypes, but C04 is an internal Cycle and runs its dates informally, so only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). The targets below are proposals for the pod maintainer to set.
 
 | Measure | How we'd check | Proposed target |
 | --- | --- | --- |
@@ -237,9 +246,9 @@ Three things to test: whether people can pick the right module from its card, wh
 | Cards fit real workshops | How many of the four past workshops are written without changing the format | All four |
 | Fields get used | Which fields testers read, and which they skip | Cut any field nobody used |
 | Cost to write one | Time for a volunteer to write a card, from the first four | Set after the first four |
-| Missing voices heard | Interview issues logged with a mentor, a workshop leader and an employer. Not yet done: #29 covers a Poderator, not these. | At least one of each |
-| First release is used | People who use it by Mon Nov 23 (README requirement) | At least three |
-| Release changes because of feedback | What changed between Nov 23 and Nov 30 | At least one change, traced to a user |
+| Missing voices heard | Interview issues logged with a mentor, a workshop leader and an employer. Not yet done: #29 and #39 cover Poderators, not these. | At least one of each |
+| Release is used | People who use the release before the Dec 7 hand-off. The README set Nov 23 for a first release. Research kept going, and the PRD was updated to match, with most updates ready by Nov 25 and 26. An updated prototype based on this is expected to be reviewed with the PRD at the Dec 3 evening meeting, between 6:30 and 8:00 (the agenda does not name it). A few people have looked at the prototype so far | At least three |
+| Release changes because of feedback | What changed between the version people have seen and the Dec 7 release, and what each change was traced to (a person who used it, or an interview finding). Nothing has changed from user feedback yet; changes so far come from newer research. Interview findings can shape what the pod builds first, and the pod maintainer expects the feedback loop the catalog sets up to become an ongoing source of changes | At least one change, traced to a person or an interview |
 | Hand-off | Final release Mon Dec 7: written account, January maintainer named, pull request to OLOS | All three done |
 | Situations are logged | Situations logged in a few lines (the problem, what worked), by different people | At least three by Dec 7 |
 | A module forms from logs | Modules written from logged situations | At least one by Dec 7 |
@@ -251,16 +260,17 @@ Three things to test: whether people can pick the right module from its card, wh
 | Volunteer load is known | Hours each volunteer role asks for, checked with a mentor, a workshop leader and a Poderator | Set after those interviews |
 | Stuck, finds a module | A participant stuck at a step, and a Poderator with a stuck pod, each find a module without help | Both, on most situations |
 
-Dates from the README, plus one from #12:
+Dates from the README, which C04, an internal Cycle, follows informally, plus one from #12. Only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). Read the rest as a rough guide, not deadlines:
 
 | Date | What |
 | --- | --- |
 | Sat Nov 14 | Project proposals pitched and voted on |
 | Mon Nov 23 | First release, used by at least three people |
-| Thu Nov 26 | Calendar midpoint (Thanksgiving). Gersick's teams changed approach here (#12), so plan a check-in before it. |
+| Thu Nov 26 | Calendar midpoint (Thanksgiving). Gersick's teams changed approach here (#12), so plan a check-in near it. |
 | Mon Nov 30 | Second release, changed by user feedback |
+| Thu Dec 3 | Hard date (pod maintainer, Nov 25). Progress check-in at the evening meeting: the agenda has an update on the internal build cycle (6:30 to 7:00). The PRD and the updated prototype are expected to be reviewed between 6:30 and 8:00, though the agenda does not name them. |
 | Mon Dec 7 | Final release, written account, January maintainer named, pull request to OLOS |
-| Tue Dec 8 | Teach-back and ship |
+| Tue Dec 8 | Teach-back and ship (hard date) |
 
 ## Risks, assumptions and open questions
 
@@ -270,13 +280,13 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 
 - Modules become required reading. Mitigation: no "required" field, and test with a Poderator whether modules get pulled in when a pod is stuck.
 - Writing cards adds work for volunteers whose hours are already limited, and the field list could grow. Mitigation: measure the first four cards and cut unused fields.
-- There are six interviews and four case files, but no interview with a mentor, workshop leader or employer, and nothing direct on volunteer hours. The case files are drafts built mostly from public sources. The card fields still lean on organizers' aims, participants and the literature, and one interviewee read the recruiting message first.
+- There are eight interviews (listed in Sources) and five case files, but no interview with a mentor, workshop leader or employer, and nothing direct on volunteer hours. The case files are built from public sources, and three (Master Gardener, Carpentries and Wikimedia) are marked draft. The card fields still lean on organizers' aims, participants and the literature, and one interviewee read the recruiting message first.
 - Much of the research is secondhand, and several records say they were written from memory. Read the originals before anyone quotes a number.
 - The studies are mostly STEM classrooms and children. They are evidence by analogy for adults upskilling for work.
 - Planned struggle can feel like public failure, and #5 flags adults who recently lost jobs. Any card that sets up an attempt needs a private or low-stakes way in and a clear way out.
 - Assumed: Wayfinding and Front Door want a shared module description. The boundary note was unsent in the handoff.
 - Assumed: group days are asynchronous. Confirm with an organizer, along with whether the Nov 14 vote is too.
-- The midpoint check-in (Nov 26) falls on Thanksgiving.
+- The midpoint check-in (Nov 26, from #12) falls on Thanksgiving, though C04, an internal Cycle, keeps its dates informally.
 
 - A steering committee member wants structure to emerge over time, with modules tagged and categorized without the Labs dictating it. A fixed set of allowed values in the taxonomy would work against that. The taxonomy may need to start small and grow from use.
 
@@ -305,10 +315,10 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] Do contributors at the edge feel like members or like helpers? (#13)
 - [ ] Which organizer aims conflict, such as self-organizing teams and people who need more direction? (#15)
 - [ ] Which meaning of "agentic" does the pod use? (#11)
-- [ ] Beyond a series of workshops, what does The Labs offer between Cycles?
+- [ ] How do people reach The Labs today, and what does it offer between Cycles?
 
-- [ ] Is the problem unclear or shifting structure more than how much structure? (#16, #28, #29)
-- [ ] Is the real question who decides, not how much structure? (#29)
+- [ ] Is the problem unclear or shifting structure more than how much structure? (#16, #28, #29, #39)
+- [ ] Is the real question who decides, not how much structure? (#29, #39)
 - [ ] How do mentors and workshop leaders spend their volunteer hours, and what would make that time go further? (no interview covers it)
 - [ ] Does a plan that is fixed for a Cycle matter more than any card? (#28)
 
@@ -322,7 +332,7 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 
 - [ ] When a mentor helps a team that escalated in OLOS, how is the way they solved it captured so it can seed a module?
 
-- [ ] Is the catalog the Labs' learning offer for everyone, with the Build Cycle as optional practice? The steering committee says the Cycle "shouldn't be always on," and between Cycles it offers a series of workshops. (Nov 21 memo)
+- [ ] Is the catalog the Labs' learning offer for everyone, with the Build Cycle as optional practice? The steering committee says the Cycle "shouldn't be always on," and what The Labs offers between Cycles is still open. (Nov 21 memo)
 - [ ] Do the framing steps become modules, and who writes them? No past workshop matches looking further out.
 - [ ] Who owns agreed terms, and where do they live?
 - [ ] Where does the line fall between this catalog and Wayfinding's "where am I, and what's next" view, now that the participant guide has such a table?
@@ -336,9 +346,17 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] Does The Labs need dedicated capacity, such as a few paid or part-time roles, to keep volunteer-run learning going? One Brigade chapter described its lesson as the need for dedicated capacity.
 - [ ] Which roles count as volunteers: mentors, workshop leaders, facilitators, organizers, maintainers? (players.md marks this open)
 
+- [ ] What is the second field called: "recommended experience", "recommended background" or something else? Does how self-directed the learner is need its own field?
+- [ ] Which standard vocabulary names the kinds of learning, and which values do we use? (LRMI is one candidate.)
+- [ ] Who sets who it's for and the recommended experience, and who confirms them after review? Candidates are the maintainer, organizers and the reviewer.
+- [ ] Is a prerequisite a stronger kind of related-content link (the schema draft's recommendation), or its own field? The pod maintainer is torn.
+- [ ] Does the relation list need an "after" or "next" link, beyond prerequisite, background, go deeper, related and other format?
+- [ ] When a related item is an outside link, who checks it, and what happens when the outside item changes or disappears?
+- [ ] What skills are assumed of the people delivering a module, and how does that connect to onboarding moderators and subject-matter experts?
+
 ## Sources
 
-Read Nov 14, 2026. Issues #2 to #6 were pasted in by the pod lead. #7 to #15 were read from the issue pages through summaries, so wording is paraphrased. Issue #1 was not read.
+Read Nov 14, 2026. Issues #2 to #6 were pasted in by the pod maintainer. #7 to #15 were read from the issue pages through summaries, so wording is paraphrased. Issue #1 was not read.
 
 - [#2, This week (maintainers' checklist)](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/2)
 - [#3, Productive failure meta-analysis](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/3)
@@ -355,20 +373,22 @@ Read Nov 14, 2026. Issues #2 to #6 were pasted in by the pod lead. #7 to #15 wer
 - [#14, Before and after the Cycle](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/14)
 - [#15, What the organizers are striving for](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/15)
 - [Scaffolding repo and README](https://github.com/wash-TheUpskillingLabs/c04-scaffolding)
-- The pod's C04 Scaffolding handoff notes (Project doc), Nov 5 to 6, 2026.
+- The pod maintainer's Personal Claude early research handoff notes (Project doc), Nov 5 to 6, 2026: context moved over from an earlier Claude session on a personal account, not an independent source.
 
-Interview files in the research folder, read Nov 14 through summaries of each file:
+Interview files in the research folder, read Nov 14 through summaries of each file. #39 and #42 were added Nov 25 from their issues:
 
 - [#29, participant turned Poderator](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-past-participant-poderator-2026-11-13.md)
 - [#28, organizer](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-organizer-2026-11-09.md)
 - [#23, mid-cycle joiner and C04 participant](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-c03-c04-participant-2026-11-09.md)
-- [#26, maintainer self-report](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-maintainer-self-report.md)
+- [#26, participant-turned-maintainer's self-report](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-maintainer-self-report.md)
 - [#16, past participant](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-past-participant-2026-11-07.md)
 - [#25, steering committee member](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-steering-committee-member-2026-11-05.md)
+- [#39, Cycle 2 participant and Cycle 3 Poderator](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39), notes merged in PR #38 (write-up: research/interview-cycle2-participant-cycle3-poderator-2026-11-09.md)
+- [#42, C03 participant and project proposer](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42), read from the issue; the write-up is research/interview-c03-project-proposer-2026-11-25.md (PR #43)
 
-The steering committee member's follow-up notes of Nov 14, including the module, bottom-up and quality notes, were typed by the pod lead as the organizer spoke and are not in the repo yet. They are drafted as a record, record-steering-committee-member-followup-2026-11-14.md, for the pod lead to add by pull request. Until it is merged, the PRD is the only place they appear. The [repo glossary](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/glossary.md) was searched for module, card, taxonomy and content model, not read in full.
+The steering committee member's follow-up notes of Nov 14, including the module, bottom-up and quality notes, were typed by the pod maintainer as the organizer spoke. They are in the repo as research/record-steering-committee-member-followup-2026-11-14.md (PR #41). The [repo glossary](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/glossary.md) was searched for module, card, taxonomy and content model, not read in full.
 
-Two Nov 21 documents were read on Nov 24 from copies the pod lead supplied, not from the repo:
+Two Nov 21 documents were read on Nov 24 from copies the pod maintainer supplied, not from the repo:
 
 - Frame Innovation in the Build Cycle: Review and Recommendations, a memo for the program team (Nov 21, 2026).
 - [From Problem to Frame: How the Build Cycle Works](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/participant-guide/README.md), the participant guide, with its double diamond diagram of four phases and nine steps (Nov 21, 2026).
@@ -378,14 +398,18 @@ On licensed schools, read Nov 24:
 - [New York State Education Department, curriculum information for licensed private career schools](https://acces.nysed.gov/bpss/curriculum-information)
 - [DC regulations for postsecondary non-degree schools](https://osse.dc.gov/sites/default/files/dc/sites/osse/publication/attachments/5A81.pdf)
 
-Two mentions of volunteer and organizer load were relayed by the pod lead: a volunteer and an organizer. The March 2020 Brigade 2.0 session is part of the Code for America case, and its auto-captioned quotes should be checked against the audio. Dates aren't given, and no notes are in the repo.
+Two mentions of volunteer and organizer load were relayed by the pod maintainer: a volunteer and an organizer. The March 2020 Brigade 2.0 session is part of the Code for America case, and its auto-captioned quotes should be checked against the audio. Dates aren't given, and no notes are in the repo.
 
 Cases:
 
 - [Code for America's Brigade network](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-code-for-america-brigades.md)
 - [Pursuit](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-pursuit.md) (Queens, NY AI Builder school)
 - [Extension Master Gardeners (draft)](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-master-gardener-draft.md)
+- [The Carpentries (draft)](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-carpentries-draft.md)
+- [Wikimedia (draft)](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-wikimedia-draft.md)
 
 Also considered (possible future cases): [Case leads](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-leads.md)
 
-players.md, a first-draft stakeholder map dated Nov 24, was also read, through the GitHub API. frame-innovation-review.md is new in the folder and was not opened.
+players.md, a first-draft stakeholder map dated Nov 24, was also read, through the GitHub API. frame-innovation-review.md, the repo copy of the memo, is in the research folder. It was re-read on Nov 25 to check what the memo says about the time between Cycles. Otherwise the memo was read from the copy the pod maintainer supplied.
+
+Records #36 (how workers see AI and learning it) and #37 (who The Labs is for, and the format change between the pilot and Cycle 1) were read Nov 25 through summaries of the issues. Neither says how people first reach The Labs, so the entry-points row is unchanged. The Pursuit and Master Gardener case files were also read Nov 25 through summaries. Pursuit's figures are mostly its own reports, and the Master Gardener file calls itself a draft with figures still to check at the source. The Carpentries case draft (research/case-carpentries-draft.md, PR #44, merged Nov 26) was read Nov 26. It was also written from search summaries, and has nothing on a lesson life cycle, stuck signals or review.

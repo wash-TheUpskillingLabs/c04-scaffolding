@@ -40,7 +40,13 @@ Note added when writing this down: the core four tile comes first and says "if y
 
 ## Script
 
-TODO: written with the builder in the next step.
+1. **Set the scene:** "Imagine it's your first week in a Build Cycle. In your pod's call, someone said, '<!-- TODO(human): the sentence -->___.' Everyone nodded, but you didn't know what they meant. Afterwards, you remember this glossary and toolkit that you received a link to when you first started coming to Upskilling events."
+2. **Hand it over:** "Use it however you like. I'm going to stay quiet and just watch. Think out loud if you can." Then say nothing. If they ask you a question, reply: "What would you do if I weren't here?"
+3. **Debrief right away:** "What did you expect when you opened it? What surprised you? If that sentence came up again tomorrow, what would you do next?"
+
+Note: the scene tells them they remember the glossary, so this showing tests whether the definitions help once someone opens it, not whether anyone would find or open it. The Learning Library finds above say that second question is a real risk; it needs its own prototype.
+
+While watching, note: which tile they tap first, which words they open, where they slow down or re-read, and what they answer to "What's most helpful for you?"
 
 ## What we learned
 

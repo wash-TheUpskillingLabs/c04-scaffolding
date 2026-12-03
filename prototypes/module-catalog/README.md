@@ -10,7 +10,7 @@ Open it at `/prototypes/module-catalog/` on the pod site, or open `index.html` s
 
 ## What it tests
 
-1. **Can someone pick the right module from its card?** Give a tester a situation and the catalog, and see which card they open.
+1. **Can someone find a module that helps, and related modules from it?** Give a tester a situation and the catalog. The tester says whether they found a module that helps and whether its related modules help too. There is no right card. How search or browsing works is Front Door's lane.
 2. **Can a help log become a module?** The Help logs view shows tags that recur with no module yet. `team-formation` is one in the sample data.
 3. **Does the learning material get reviewed?** Every card shows "Not yet reviewed" until someone fills in `reviewed_by`, and a module can't be marked `stable` without it.
 

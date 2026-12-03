@@ -160,6 +160,7 @@ The card is the reusable front-end component that presents a module when someone
 | Scale | 1:1, 1:few, or 1:cohort/public | Must | Steering committee interview |
 | Home (working name) | Whether the module belongs to the national catalog or to one regional lab, and where it also shows as a listing. Follows Front Door's National, Regional or Both scoping. Whether learners need to see this on the card, or only the people who maintain it, is open | To discuss | Schema draft (Nov 19, Nov 25), Front Door's scoping |
 | Delivered by | The presenter or role that runs it. A presenter can be credited by name, so the person delivering it again knows who built it | Must | #10 |
+| Submitted by | Who entered the record: the presenter, or someone on the presenter's behalf, by role. Kept separate from Delivered by, so a proxy submission is visible and the presenter can be asked to confirm. Not credited on the card unless the presenter agrees | To discuss | Pod maintainer, Dec 3 |
 | Maintained by | The few people who keep it current | Must | #13, #15 |
 | Timing | Before an attempt, when stuck, or after | Should | #3, #6 |
 | Who it's for | The audience the module suits, in plain words, such as people new to the topic or people who have shipped before. It is advice, never a gate. #10's stage words (dependent, interested, involved, self-directed) are a starting point, not a requirement. Whether how self-directed the learner is gets its own field is open | To discuss | #10, Nov 21 memo, pod maintainer Dec 3 |
@@ -192,7 +193,7 @@ Beyond the fields:
 
 - Each module names who reviewed the material itself, and when. A steering committee member said workshops rely entirely on outside experts and their own content, with no QA. [Steering notes, Nov 14]
 - How often to review, and whether the checks below are the right ones, is open. [Open]
-- One idea to test, from a Poderator interview (#29): ask presenters for the audience's needs, "three key points" and at least two in-class exercises. The interview file marks it as parked, not evidence. [Interview #29, parked]
+- One idea to test, from a Poderator interview (#29), who spoke as the person who takes on mentors and workshop content (the pod maintainer, Dec 3): ask presenters for the audience's needs, "three key points" and at least two in-class exercises. The interview file marks it as parked, not evidence. [Interview #29, parked]
 
 - Evidence that review matters: the memo's check of the two "What to Expect" docs found an example that doesn't match the book it cites, four milestone dates still marked "Exact date TBD" after the Cycle ended, past dates, a cut-off folder name, stray asterisks from a copy-paste, and an out-of-date "what this Cycle is about" section. Most of it is staleness, not wrong ideas. [Memo, Nov 21]
 - Candidate checks, drawn from those findings and to be tested: facts and examples match the source cited, dates and topics are current or kept apart from lasting content, links work, formatting survived a copy-paste, and terms match the shared vocabulary. [Memo, Nov 21]
@@ -362,6 +363,7 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] Is a prerequisite a stronger kind of related-content link (the schema draft's recommendation), or its own field? The pod maintainer is torn.
 - [ ] Does the relation list need an "after" or "next" link, beyond prerequisite, background, go deeper, related and other format?
 - [ ] When a related item is an outside link, who checks it, and what happens when the outside item changes or disappears?
+- [ ] Presenters are credited by name on cards (pod maintainer, Nov 24), but an outside expert's contribution is meant to be anonymized (users table). When someone submits on a presenter's behalf, which is the default: credit by name after the presenter confirms, or anonymize unless the presenter says otherwise?
 - [ ] What skills are assumed of the people delivering a module, and how does that connect to onboarding moderators and subject-matter experts?
 
 ## Sources

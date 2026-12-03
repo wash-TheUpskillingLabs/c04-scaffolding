@@ -47,7 +47,7 @@ What I did not do: map the prototype's sample skills to ESCO or Lightcast entrie
 
 ## Our own fields, no standard found
 
-No mapping is needed unless someone wants one: **Output**, **Stage** (before, during or after a Cycle), **Scale** (1:1, 1:few, 1:cohort), **Home**, **Timing**, **Recommended experience** ("Before you start", working name), **Cycle step**, **Thumbnail**, **help logs a module formed from** (`formed_from`), **private way in** and **way out**, **validated**.
+No mapping is needed unless someone wants one: **Output**, **Stage** (before, during or after a Cycle), **Scale** (1:1, 1:few, 1:cohort), **Home**, **Submitted by** (the presenter or someone on their behalf, proposed Dec 3), **Timing**, **Recommended experience** ("Before you start", working name), **Cycle step**, **Thumbnail**, **help logs a module formed from** (`formed_from`), **private way in** and **way out**, **validated**.
 
 Two of these may sit near a standard field. Timing (before an attempt, when stuck, after) resembles `educationalUse`. Recommended experience resembles "requires" relations in LOM Relation, which I did not read.
 

@@ -18,8 +18,8 @@ Draft of 2026-11-14, updated 2026-12-03. Hypotheses to test, not settled design.
 
 - Research issues #3 to #15, logged Oct 28, mostly published research summarized by the steering committee.
 - Eight interviews in the research folder (#16, #23, #25, #26, #28, #29, #39, #42). These are the first-hand evidence: three participants (one a problem proposer, #42), a maintainer's self-report, two participants turned Poderators (#29, #39), an organizer and a steering committee member. None is from an employer, mentor or workshop leader. They are described by role, since the repo is public.
-- The steering committee member's Nov 14 notes, not in the repo yet.
-- Three case files, with a list of other cases considered.
+- The steering committee member's Nov 14 notes, now in the repo as a record (PR #41).
+- Five case files, three of them drafts, with a list of other cases considered.
 - The Nov 21 memo and the participant guide.
 
 **What this means for the catalog:** Unclear or shifting structure inside the Cycle (#16, #28, #29, #39, and in part #23 and #42) is a Cycle and Wayfinding problem more than a catalog one. The catalog's own part comes from the steering committee member's notes: workshops have no quality check, and help given in specific situations should be logged so it can inform formal content. This is my reading, to test.
@@ -82,7 +82,7 @@ The interviews give first-hand accounts from participants, a Poderator, an organ
 
 ## Goals and non-goals
 
-Each bullet in the goals and requirements ends with its source in brackets. Steering notes are the steering committee member's notes of Nov 5 (#25) and Nov 14 (not in the repo yet). Pod maintainer means the pod maintainer's own message or handoff. Claude's proposal means no source gave it, and it can be struck. Memo is the Nov 21 memo.
+Each bullet in the goals and requirements ends with its source in brackets. Steering notes are the steering committee member's notes of Nov 5 (#25) and Nov 14 (record in the repo, PR #41). Pod maintainer means the pod maintainer's own message or handoff. Claude's proposal means no source gave it, and it can be struck. Memo is the Nov 21 memo.
 
 The goal is that help given in a specific situation can become shared learning material, and that someone can look at a module's card and know what it is, when to use it, who delivers it, and what skill or output it builds.
 
@@ -157,6 +157,7 @@ The card is what someone sees when browsing: a title, summary and thumbnail imag
 | Output | Training (no required output) or workshop (has an output), and what people leave with | Must | Steering committee interview |
 | Stage | Where the learner is: before a Cycle, during one, after one (going deeper, keeping a project going, becoming a mentor), or with no Cycle at all | Must | #14, Nov 21 memo |
 | Scale | 1:1, 1:few, or 1:cohort/public | Must | Steering committee interview |
+| Home (working name) | Whether the module belongs to the national catalog or to one regional lab, and where it also shows as a listing. Follows Front Door's National, Regional or Both scoping. Whether learners need to see this on the card, or only the people who maintain it, is open | To discuss | Schema draft (Nov 19, Nov 25), Front Door's scoping |
 | Delivered by | The presenter or role that runs it. A presenter can be credited by name, so the person delivering it again knows who built it | Must | #10 |
 | Maintained by | The few people who keep it current | Must | #13, #15 |
 | Timing | Before an attempt, when stuck, or after | Should | #3, #6 |
@@ -182,7 +183,7 @@ Beyond the fields:
 - Recommended content is written for the learner. The person delivering is assumed to have the skills. What a volunteer needs in order to deliver a module is a follow-up with the people bringing on moderators and subject-matter experts. [Pod maintainer, Dec 3]
 - Related content is reusable content in the content model, not a document that goes stale. Each reading or exercise is its own item with its own maintainer and review date, so one fix updates every card that points to it. Items can live in the catalog or be links to outside material, and the link check stays for the outside ones. Scaffolding says which relations are needed. How they are stored is Front Door's lane. This applies the reusable content components Must above. [Pod maintainer, Dec 3; Memo, Nov 21 (stale docs)]
 - A card can be written from a past workshop in one sitting, so the catalog can start from what already exists. [Pod maintainer, handoff]
-- A card has a status, such as draft or stable, so readers know how far to trust it. This is borrowed from how The Carpentries run their lessons, which was a suggestion to test, not from the steering committee. [Claude's proposal, from the Carpentries, which the handoff suggested]
+- A card has a status, such as draft or stable, so readers know how far to trust it. Draft would mean the material is still being written or not yet reviewed, and stable that it has been reviewed and can be relied on. Claude suggested this from a Carpentries lesson life cycle in the pod maintainer's earlier notes, but the Carpentries case draft in the repo says nothing on a life cycle, so it is an idea to test, not a finding and not from the steering committee. [Claude's proposal]
 - Cards credit the people behind the material, such as presenters and authors, by name. They link to recordings and slides. [Pod maintainer, Nov 24]
 
 - Cards can be found by situation and by learner stage first, not by Cycle week. How the catalog view works is Front Door's lane. [Memo, Nov 21]
@@ -228,7 +229,7 @@ Whatever the learning goals turn out to be, volunteers and mentors need some str
 
 These have some evidence behind them, but no source has asked for them yet. Each could move into the requirements if the pod wants it.
 
-- **Two or more maintainers per module.** The steering committee member said a prototype module needs "a few maintainers" to create and maintain it (#25), with no number. The Brigade case reports a chapter captain working about 90 hours a week unpaid and "revolving door volunteers." The Carpentries case lead (PR #38) describes lessons maintained openly on GitHub by a community, from search summaries. Named volunteer maintainers comes from the handoff and is unverified. The number two is the pod's, not a source's. An alternative, proposed Nov 25: no named maintainers required, and an open upkeep queue that anyone with permission can pick items from, visible to everyone (schema draft, proposal 10).
+- **Two or more maintainers per module.** The steering committee member said a prototype module needs "a few maintainers" to create and maintain it (#25), with no number. The Brigade case reports a chapter captain working about 90 hours a week unpaid and "revolving door volunteers." The Carpentries case draft (research/case-carpentries-draft.md, merged Nov 26) says the lessons are kept openly on GitHub by a community and that instructors are volunteers certified through Instructor Training. How its maintainers are chosen and supported is unread, and the draft was written from search summaries, so treat it as unchecked. The number two is the pod's, not a source's. An alternative, proposed Nov 25: no named maintainers required, and an open upkeep queue that anyone with permission can pick items from, visible to everyone (schema draft, proposal 10).
 - **Training before a volunteer role starts.** #4 found that when teachers probed and gave time, struggle stayed productive, and telling the answer lowered the thinking (middle-school math). #10 says a mismatch between the helper's role and the learner's stage causes resentment or a feeling of being abandoned. In the interviews, Poderators were unsure how much they could suggest (#29) and a mentor told a participant to "ask the AI" (#16). Nothing yet shows whether volunteers at The Labs want training or lack it.
 - **A card that sets up an attempt says how to try it privately and how to get out.** #5 reports criticism, from a secondary guide to the Learning Pit, that planned struggle can read as public failure for some learners, and flags adults who recently lost jobs. It has not been tested at The Labs.
 
@@ -276,7 +277,7 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 
 - Modules become required reading. Mitigation: no "required" field, and test with a Poderator whether modules get pulled in when a pod is stuck.
 - Writing cards adds work for volunteers whose hours are already limited, and the field list could grow. Mitigation: measure the first four cards and cut unused fields.
-- There are six interviews and four case files, but no interview with a mentor, workshop leader or employer, and nothing direct on volunteer hours. The case files are drafts built mostly from public sources. The card fields still lean on organizers' aims, participants and the literature, and one interviewee read the recruiting message first.
+- There are eight interviews (listed in Sources) and five case files, but no interview with a mentor, workshop leader or employer, and nothing direct on volunteer hours. The case files are built from public sources, and three (Master Gardener, Carpentries and Wikimedia) are marked draft. The card fields still lean on organizers' aims, participants and the literature, and one interviewee read the recruiting message first.
 - Much of the research is secondhand, and several records say they were written from memory. Read the originals before anyone quotes a number.
 - The studies are mostly STEM classrooms and children. They are evidence by analogy for adults upskilling for work.
 - Planned struggle can feel like public failure, and #5 flags adults who recently lost jobs. Any card that sets up an attempt needs a private or low-stakes way in and a clear way out.
@@ -371,7 +372,7 @@ Read Nov 14, 2026. Issues #2 to #6 were pasted in by the pod maintainer. #7 to #
 - [Scaffolding repo and README](https://github.com/wash-TheUpskillingLabs/c04-scaffolding)
 - The pod's C04 Scaffolding handoff notes (Project doc), Nov 5 to 6, 2026.
 
-Interview files in the research folder, read Nov 14 through summaries of each file:
+Interview files in the research folder, read Nov 14 through summaries of each file. #39 and #42 were added Nov 25 from their issues:
 
 - [#29, participant turned Poderator](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-past-participant-poderator-2026-11-13.md)
 - [#28, organizer](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-organizer-2026-11-09.md)
@@ -379,8 +380,10 @@ Interview files in the research folder, read Nov 14 through summaries of each fi
 - [#26, maintainer self-report](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-maintainer-self-report.md)
 - [#16, past participant](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-past-participant-2026-11-07.md)
 - [#25, steering committee member](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/interview-steering-committee-member-2026-11-05.md)
+- [#39, Cycle 2 participant and Cycle 3 Poderator](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39), notes merged in PR #38 (write-up: research/interview-cycle2-participant-cycle3-poderator-2026-11-09.md)
+- [#42, C03 participant and project proposer](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42), read from the issue; the write-up is research/interview-c03-project-proposer-2026-11-25.md (PR #43)
 
-The steering committee member's follow-up notes of Nov 14, including the module, bottom-up and quality notes, were typed by the pod maintainer as the organizer spoke and are not in the repo yet. They are drafted as a record, record-steering-committee-member-followup-2026-11-14.md, for the pod maintainer to add by pull request. Until it is merged, the PRD is the only place they appear. The [repo glossary](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/glossary.md) was searched for module, card, taxonomy and content model, not read in full.
+The steering committee member's follow-up notes of Nov 14, including the module, bottom-up and quality notes, were typed by the pod maintainer as the organizer spoke. They are in the repo as research/record-steering-committee-member-followup-2026-11-14.md (PR #41). The [repo glossary](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/glossary.md) was searched for module, card, taxonomy and content model, not read in full.
 
 Two Nov 21 documents were read on Nov 24 from copies the pod maintainer supplied, not from the repo:
 
@@ -399,7 +402,11 @@ Cases:
 - [Code for America's Brigade network](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-code-for-america-brigades.md)
 - [Pursuit](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-pursuit.md) (Queens, NY AI Builder school)
 - [Extension Master Gardeners (draft)](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-master-gardener-draft.md)
+- [The Carpentries (draft)](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-carpentries-draft.md)
+- [Wikimedia (draft)](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-wikimedia-draft.md)
 
 Also considered (possible future cases): [Case leads](https://raw.githubusercontent.com/wash-TheUpskillingLabs/c04-scaffolding/main/research/case-leads.md)
 
-players.md, a first-draft stakeholder map dated Nov 24, was also read, through the GitHub API. frame-innovation-review.md is new in the folder and was not opened.
+players.md, a first-draft stakeholder map dated Nov 24, was also read, through the GitHub API. frame-innovation-review.md, the repo copy of the memo, is in the research folder. It was re-read on Nov 25 to check what the memo says about the time between Cycles. Otherwise the memo was read from the copy the pod maintainer supplied.
+
+Records #36 (how workers see AI and learning it) and #37 (who The Labs is for, and the format change between the pilot and Cycle 1) were read Nov 25 through summaries of the issues. Neither says how people first reach The Labs, so the entry-points row is unchanged. The Pursuit and Master Gardener case files were also read Nov 25 through summaries. Pursuit's figures are mostly its own reports, and the Master Gardener file calls itself a draft with figures still to check at the source. The Carpentries case draft (research/case-carpentries-draft.md, PR #44, merged Nov 26) was read Nov 26. It was also written from search summaries, and has nothing on a lesson life cycle, stuck signals or review.

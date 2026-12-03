@@ -54,4 +54,6 @@ These are starting points, not a fixed list. `build.mjs` warns, but does not fai
 
 ## Standards for portability (proposed)
 
+The field-by-field mapping, with the skill vocabularies compared, is in [`crosswalk.md`](crosswalk.md). It is a draft for the pod maintainer to trim.
+
 Authors write plain words. The build adds the standard term next to them on each module page, so a maintainer can check the mapping. LRMI (Dublin Core) is proposed for the kind of learning, time and alignment, and O*NET for skills. The O*NET skill names the build accepts are the ones on onetonline.org's skills list as read on Dec 3. Proposed, not decided.

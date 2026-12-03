@@ -92,7 +92,7 @@ The goal is that help given in a specific situation can become shared learning m
 - Modules are seeded from logged cases and share a standard structure: a general-knowledge entry plus resources. The record also raises a learning outcome, exercises, facilitator resources and assumed skills as core questions. [Steering notes, Nov 14]
 - A named person reviews each module's learning material before it is used, so quality doesn't depend on one outside expert. [Steering notes, Nov 14; the named person is Claude's proposal]
 - A card lets a participant, a workshop leader and an employer see what a module is, when to use it, who delivers it, and what skill or output it builds. [Pod maintainer]
-- Structure emerges: tags and categories grow from use, with a small top-down core, such as GitHub training, which is validated as needed to join the ecosystem. [Steering notes, Nov 14]
+- Structure emerges: tags and categories grow from use, with some things set from the top, such as GitHub training, which is validated as needed to join the ecosystem. [Steering notes, Nov 14]
 - Wayfinding and Front Door can use the same taxonomy and data model. The three pods share it as the glue between them, and the card fields here are Scaffolding's input to it, not the final word. [Pod maintainer]
 - A new regional organization or outside host can submit a module or register an event with little setup. Whether it goes live at once or after approval is open. [Steering notes, Nov 14]
 
@@ -122,7 +122,7 @@ The requirements come in six parts: capturing situations, the module itself, the
 - A short log for help given in a specific situation: what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14]
 - A log can name the participants and mentors involved, as the people who solved it. Whether logs are public, and whether someone can ask to be left out, is open. [Pod maintainer, Nov 24]
 - The record asks how the way a mentor solved an escalated team's problem is captured. Putting it in the log, and forming modules from accrued logs, is the pod's proposal. [Steering notes, Nov 14 (question); Claude's proposal]
-- Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14]
+- Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14; Claude's proposal]
 
 - Retros and handoff READMEs written at the end of a cycle are a ready source of situations. The memo proposes a short retro (what turned out wrong about the frame) and a handoff README for each project, and suggests organizers point new cohorts to past project repos. Neither is in place yet. [Memo, Nov 21]
 
@@ -215,7 +215,7 @@ Whatever the learning goals turn out to be, volunteers and mentors need some str
 
 ### Taxonomy
 
-- Tags and categories emerge from use. Start with a small set and let more appear, without the Labs dictating them. [Steering notes, Nov 14]
+- Tags and categories emerge from use. Let them appear without the Labs dictating them. [Steering notes, Nov 14]
 - Some things are set from the top, such as GitHub training, which is validated as needed to join the ecosystem. Others are optional, such as Lovable. [Steering notes, Nov 14]
 - The taxonomy and data model are shared with Wayfinding and Front Door, as the glue between the three pods. [Pod maintainer]
 

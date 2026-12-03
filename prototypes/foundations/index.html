@@ -94,16 +94,12 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
       <textarea id="goal" rows="2"></textarea>
     </div>
     <div class="field">
-      <!-- TODO(human): The "when" choices. This is where you watch the second half of your question
-           ("do they choose to close them before the Cycle?").
-           Weigh: if "before the Cycle" is listed first or sounds like the right answer, people will pick it to please you.
-           Is "not now" or "I'd rather learn it in my team" an option? Your first interviewee said "it depends". -->
-      <label for="when">When?</label>
+      <!-- The "when" question and answers, by the builder (Dec 3). -->
+      <label for="when">Will you work on this before you join a project team?</label>
       <select id="when">
         <option value="">Choose one</option>
-        <option>[Option A]</option>
-        <option>[Option B]</option>
-        <option>[Option C]</option>
+        <option>Yes, excited to start!</option>
+        <option>Nah, I'll figure it out at the same time.</option>
       </select>
     </div>
     <button type="button" id="save">[Done]</button>
@@ -111,6 +107,9 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
   <!-- Screen 4: what the "What's that?" terms mean (at the end, as you asked), plus a note for the observer -->
   <section id="end" hidden>
+    <!-- The builder's tip. Placed here, after they choose, so it doesn't steer the answer (Claude's default).
+         TODO(human): confirm the placement, and pick the wording. -->
+    <p><strong>Tip:</strong> A little time on the foundations before the Cycle, or in your first couple of weeks, means less time stuck and more time building with your team.</p>
     <!-- TODO(human): Show short explanations for the "What's that?" items, or not?
          Weigh: they are at the end, so they no longer change the answers. But do they help this test, or are they a
          second prototype (does a short explanation help?). Fill in EXPLAIN below, or delete this block. -->

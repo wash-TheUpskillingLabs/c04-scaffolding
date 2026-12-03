@@ -13,7 +13,6 @@ reviewed_by:
 reviewed_on:
 learning_outcome: Set Claude up with your repo and README, ask for one change, read the diff, and undo it if it's wrong.
 timing: [when-stuck, after]
-support_fades: After the first change, the helper only asks questions. By the third, the participant works alone.
 maps_to: Pair programming
 time: 45 minutes
 time_minutes: 45
@@ -52,6 +51,8 @@ Made-up example for the prototype, formed from made-up situation logs. Not revie
 ## For facilitators
 
 Sit beside, not in front. If someone asks "what should I ask it," ask them what they're stuck on, and have them type that. Let a big request go wrong once, then show how to get back to the last commit.
+
+**Stepping back.** After the first change, the helper only asks questions. By the third, the participant works alone.
 
 ## Resources
 

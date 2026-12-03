@@ -28,7 +28,6 @@ window.CATALOG = {
       "timing": [
         "before-attempt"
       ],
-      "support_fades": "The facilitator walks through steps one to three with the whole group, the team does four to six with the facilitator watching, and seven onward on their own.",
       "maps_to": "Design thinking and the double diamond; the participant guide lists past Design Thinking workshops for steps 2 and 4",
       "time": "60 minutes",
       "time_minutes": "60",
@@ -128,7 +127,6 @@ window.CATALOG = {
         "before-attempt",
         "when-stuck"
       ],
-      "support_fades": "The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.",
       "maps_to": "Version control and code review (agile)",
       "time": "60 minutes",
       "time_minutes": "60",
@@ -217,7 +215,6 @@ window.CATALOG = {
       "timing": [
         "before-attempt"
       ],
-      "support_fades": "Practised in pairs with role-play, then used for real with a short log afterward.",
       "maps_to": "Coaching, productive struggle",
       "time": "40 minutes",
       "time_minutes": "40",
@@ -299,7 +296,6 @@ window.CATALOG = {
         "when-stuck",
         "after"
       ],
-      "support_fades": "After the first change, the helper only asks questions. By the third, the participant works alone.",
       "maps_to": "Pair programming",
       "time": "45 minutes",
       "time_minutes": "45",
@@ -385,7 +381,6 @@ window.CATALOG = {
       "timing": [
         "before-attempt"
       ],
-      "support_fades": "A worked example is shown once at the start. After that, help only when someone asks.",
       "maps_to": "Prototyping and usability testing (design thinking)",
       "time": "2 hours, plus three short tests",
       "time_minutes": "120",

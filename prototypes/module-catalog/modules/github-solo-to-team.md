@@ -13,7 +13,6 @@ reviewed_by:
 reviewed_on:
 learning_outcome: Open a branch, make a pull request, review a teammate's, and merge it, without help.
 timing: [before-attempt, when-stuck]
-support_fades: The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.
 maps_to: Version control and code review (agile)
 time: 60 minutes
 time_minutes: 60
@@ -58,6 +57,8 @@ Three things trip people up most often:
 ## For facilitators
 
 Ask each person what they expect to happen before each step, then let them do it. Don't take the keyboard. When a push is rejected, ask what the message says before explaining it. Most of the session is waiting while people try, and that's the point.
+
+**Stepping back.** The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.
 
 ## Resources
 

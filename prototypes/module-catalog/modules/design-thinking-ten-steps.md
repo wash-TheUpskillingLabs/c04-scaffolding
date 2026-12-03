@@ -13,7 +13,6 @@ reviewed_by:
 reviewed_on:
 learning_outcome: Take a problem through the ten steps, from defining it to testing a prototype, and say what each step produces.
 timing: [before-attempt]
-support_fades: The facilitator walks through steps one to three with the whole group, the team does four to six with the facilitator watching, and seven onward on their own.
 maps_to: Design thinking and the double diamond; the participant guide lists past Design Thinking workshops for steps 2 and 4
 time: 60 minutes
 time_minutes: 60
@@ -68,6 +67,8 @@ For a newly formed team the guide suggests getting to know the audience through 
 ## For facilitators
 
 The guide's own advice: it is not prescriptive. Ask what the team is trying and what they would drop if it isn't working. Timebox the brainstorm, and keep it light. The later steps (a requirements document, specifications, use cases) can be drafted with an AI assistant and then refined by the team, as the guide suggests.
+
+**Stepping back.** The facilitator walks through steps one to three with the whole group, the team does four to six with the facilitator watching, and seven onward on their own.
 
 ## Resources
 

@@ -13,7 +13,6 @@ reviewed_by:
 reviewed_on:
 learning_outcome: When someone is stuck, ask what they tried and what they expect, give them time, and step in only with the smallest hint.
 timing: [before-attempt]
-support_fades: Practised in pairs with role-play, then used for real with a short log afterward.
 maps_to: Coaching, productive struggle
 time: 40 minutes
 time_minutes: 40
@@ -51,6 +50,8 @@ When teachers probed and gave time, struggle stayed productive. Telling the answ
 ## For facilitators
 
 Model it: when someone in the session asks you a question, ask them one back first. Name the moment when giving the answer is the right call.
+
+**Stepping back.** Practised in pairs with role-play, then used for real with a short log afterward.
 
 ## Resources
 

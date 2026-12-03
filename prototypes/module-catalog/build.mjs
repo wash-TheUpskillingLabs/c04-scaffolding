@@ -405,7 +405,6 @@ function modulePage(m) {
     ${row("Form", esc(labels("form", m.form)))}
     ${row("Skills", m.skill_list.map((k) => `${esc(k.name)} <span class="quiet">(${esc(label("skill_type", k.type))})</span>`).join(", "))}
     ${row("Home <span class=\"quiet\">(working name)</span>", esc(label("home", m.home)))}
-    ${row("How support fades", esc(m.support_fades))}
     ${row("Maps to", esc(m.maps_to))}
     ${row("Time", esc(m.time))}
     ${row("Scope", esc(label("scope", m.scope)))}

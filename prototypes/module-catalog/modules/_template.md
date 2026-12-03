@@ -15,7 +15,6 @@ reviewed_on:
 learning_outcome: What the learner can do afterward. Write this first and work backward to the exercises.
 timing: [when-stuck]
 learner_stage: [interested]
-support_fades: What gets withdrawn, and when.
 maps_to: The design thinking, agile or user research term it corresponds to
 time: 45 minutes
 prerequisites: []
@@ -41,7 +40,7 @@ Worked back from the learning outcome. At least one to do alone and one to do wi
 
 ## For facilitators
 
-How to run it. What to ask instead of telling. Where people usually get stuck, and how long to let them sit with it.
+How to run it. What to ask instead of telling. Where people usually get stuck, and how long to let them sit with it. How you step back as people get more confident.
 
 ## Resources
 

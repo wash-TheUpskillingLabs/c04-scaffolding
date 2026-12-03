@@ -150,10 +150,9 @@ const STATEMENTS = [
 const CHOICES = ["I can", "Not sure", "What's that?"];
 
 // The result is a persona, chosen by the builder (Dec 1). One per gap area: the area with the most "What's that?".
-// TODO(human): each persona's name and one encouraging sentence, and one possible next step.
 // Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
 const PERSONAS = {
-  // Explorer theme, chosen by the builder (Dec 3). Next steps still TODO(human).
+  // Explorer theme. Names, sentences and next steps by the builder (Dec 3).
   A: { name: "The Solo Explorer", line: "You can find your own way and are ready to travel with a crew.", next: "Next step: Use GitHub to help the crew keep its map together." },
   B: { name: "The Scout", line: "Scouts ask questions and bring back what they find.", next: "Next step: practice asking AI one clear question with the context it needs." },
   // Fifth persona, for someone who answers "I can" to every statement (builder's idea, Dec 3).

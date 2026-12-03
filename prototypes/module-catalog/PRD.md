@@ -245,11 +245,12 @@ These have some evidence behind them, but the steering committee and the pod mai
 
 ## Success measures and dates
 
-Three things to test: whether people can pick the right module from its card, whether a help log can become a module, and whether the learning material gets reviewed. The first test is to write three or four real past workshops as modules and show their cards to testers. The handoff's idea was a participant, a workshop leader and an employer. Who the testers will be, and how many, is not known yet. The README set Nov 8 to 13 for rapid prototypes, but C04 is an internal Cycle and runs its dates informally, so only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). The targets below are proposals for the pod maintainer to set.
+Three things to test: whether people can find a module that helps with their situation, and related modules from it, whether a help log can become a module, and whether the learning material gets reviewed. The first test is to write three or four real past workshops as modules and show their cards to testers. The handoff's idea was a participant, a workshop leader and an employer. Who the testers will be, and how many, is not known yet. The README set Nov 8 to 13 for rapid prototypes, but C04 is an internal Cycle and runs its dates informally, so only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). The targets below are proposals for the pod maintainer to set.
 
 | Measure | How we'd check | Proposed target |
 | --- | --- | --- |
-| Right card chosen | Each tester gets a situation and a set of cards | To be set |
+| Finds a module that helps | Each tester gets a situation and looks for a module. The tester says whether they found one that helps, and which one. If none fits, that is logged as a gap in the catalog. The tester is the judge, so there is no answer key. How search or browsing works is Front Door's lane | To be set |
+| Related modules help | From a module they found, a tester follows the related content and says whether any of it helps with their situation | To be set |
 | Can say what it builds | Tester says in their own words what skill or output the module builds | To be set |
 | Cards fit real workshops | How many of the four past workshops are written without changing the format | All four |
 | Fields get used | Which fields testers read, and which they skip | Cut any field nobody used |
@@ -262,11 +263,9 @@ Three things to test: whether people can pick the right module from its card, wh
 | A module forms from logs | Modules written from help logs | At least one by Dec 7 |
 | Material is reviewed | Modules with a named reviewer before first use | All modules in the first release |
 | Someone else can submit | A person who didn't build it submits a module or registers an event from the written steps | To be set |
-| Found without a Cycle | A tester who has never joined a Cycle gets a situation and picks the right module from the cards | Set with the other card targets |
 | Framing steps covered | The nine framing steps checked against the catalog: a module, a past workshop written up, or a named gap | All nine covered or named as a gap by Dec 7 |
 | Participants know who to ask | A tester stuck on a situation names the role to go to, from the card or the role description | To be set |
 | Volunteer load is known | Hours each volunteer role asks for, checked with a mentor, a workshop leader and a Poderator | Set after those interviews |
-| Stuck, finds a module | A participant stuck at a step, and a Poderator with a stuck pod, each find a module without help | Both, on most situations |
 
 Dates from the README, which C04, an internal Cycle, follows informally, plus one from #12. Only Dec 3 and Dec 8 are hard dates (pod maintainer, Nov 25). Read the rest as a rough guide, not deadlines:
 

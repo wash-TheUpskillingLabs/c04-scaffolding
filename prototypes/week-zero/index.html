@@ -82,8 +82,10 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
          Deleting them keeps the result simple and more quiz-like. -->
     <ul class="tally" id="tally"></ul>
 
-    <h2>Pick one thing to work on</h2>
-    <div class="field">
+    <h2 id="pick-h">Pick one thing to work on</h2>
+    <!-- Shown instead of "pick a gap" when every answer is "I can" (builder's words, Dec 3). -->
+    <p id="helper" hidden>Find someone who is working on these foundations and see if you can help share or explain.</p>
+    <div class="field" id="gap-field">
       <label for="gap">Which one?</label>
       <select id="gap"><option value="">Choose a statement</option></select>
     </div>
@@ -212,6 +214,12 @@ $("done").onclick = () => {
   $("line").textContent = p.line;
   $("next").textContent = p.next;
   window.gapArea = allCan ? "ALL" : gapArea;
+
+  // All "I can": swap "pick a gap" for helping someone newer.
+  // TODO(human): the heading for this case. "Help someone newer" is a placeholder.
+  $("pick-h").textContent = allCan ? "[Help someone newer]" : "Pick one thing to work on";
+  $("helper").hidden = !allCan;
+  $("gap-field").hidden = allCan;
 
   // Offer every statement they didn't mark "I can".
   const sel = $("gap");

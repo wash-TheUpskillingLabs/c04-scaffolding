@@ -247,7 +247,7 @@ Three things to test: whether people can pick the right module from its card, wh
 | Fields get used | Which fields testers read, and which they skip | Cut any field nobody used |
 | Cost to write one | Time for a volunteer to write a card, from the first four | Set after the first four |
 | Missing voices heard | Interview issues logged with a mentor, a workshop leader and an employer. Not yet done: #29 and #39 cover Poderators, not these. | At least one of each |
-| Release is used | People who use the release before the Dec 7 hand-off. The README set Nov 23 for a first release. Research kept going, and the PRD was updated to match, with most updates ready by Nov 25 and 26. An updated prototype based on this will be shown at the Dec 3 meeting (tonight, as of Dec 3). A few people have looked at the prototype so far | At least three |
+| Release is used | People who use the release before the Dec 7 hand-off. The README set Nov 23 for a first release. Research kept going, and the PRD was updated to match, with most updates ready by Nov 25 and 26. An updated prototype based on this is expected to be reviewed with the PRD at the Dec 3 evening meeting, between 6:30 and 8:00 (the agenda does not name it). A few people have looked at the prototype so far | At least three |
 | Release changes because of feedback | What changed between the version people have seen and the Dec 7 release, and what each change was traced to (a person who used it, or an interview finding). Nothing has changed from user feedback yet; changes so far come from newer research | At least one change, traced to a person or an interview |
 | Hand-off | Final release Mon Dec 7: written account, January maintainer named, pull request to OLOS | All three done |
 | Situations are logged | Situations logged in a few lines (the problem, what worked), by different people | At least three by Dec 7 |
@@ -268,7 +268,7 @@ Dates from the README, which C04, an internal Cycle, follows informally, plus on
 | Mon Nov 23 | First release, used by at least three people |
 | Thu Nov 26 | Calendar midpoint (Thanksgiving). Gersick's teams changed approach here (#12), so plan a check-in near it. |
 | Mon Nov 30 | Second release, changed by user feedback |
-| Thu Dec 3 | Hard date (pod maintainer, Nov 25). What is due is not yet known. |
+| Thu Dec 3 | Hard date (pod maintainer, Nov 25). Evening meeting: the PRD and the updated prototype are expected to be reviewed between 6:30 and 8:00. The agenda does not name them, so what is due is still not certain. |
 | Mon Dec 7 | Final release, written account, January maintainer named, pull request to OLOS |
 | Tue Dec 8 | Teach-back and ship (hard date) |
 

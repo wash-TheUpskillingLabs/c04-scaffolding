@@ -363,7 +363,7 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] Is a prerequisite a stronger kind of related-content link (the schema draft's recommendation), or its own field? The pod maintainer is torn.
 - [ ] Does the relation list need an "after" or "next" link, beyond prerequisite, background, go deeper, related and other format?
 - [ ] When a related item is an outside link, who checks it, and what happens when the outside item changes or disappears?
-- [ ] Presenters are credited by name on cards (pod maintainer, Nov 24), but an outside expert's contribution is meant to be anonymized (users table). When someone submits on a presenter's behalf, which is the default: credit by name after the presenter confirms, or anonymize unless the presenter says otherwise?
+- [ ] The steering committee follow-up notes say to build a first module with a small or mid-sized business's expert "then anonymize it". They do not say whether that means removing the expert's name, the business's details, or both. Cards credit presenters by name (pod maintainer, Nov 24). What does anonymizing cover? And when someone submits on a presenter's behalf, is the default to credit by name after the presenter confirms, or to leave the name off unless the presenter agrees?
 - [ ] What skills are assumed of the people delivering a module, and how does that connect to onboarding moderators and subject-matter experts?
 
 ## Sources

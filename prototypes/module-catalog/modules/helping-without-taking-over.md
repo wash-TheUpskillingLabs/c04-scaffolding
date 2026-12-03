@@ -13,11 +13,19 @@ reviewed_by:
 reviewed_on:
 learning_outcome: When someone is stuck, ask what they tried and what they expect, give them time, and step in only with the smallest hint.
 timing: [before-attempt]
-learner_stage: [involved]
-support_fades: Practised in pairs with role-play, then used for real with a short log afterward.
 maps_to: Coaching, productive struggle
 time: 40 minutes
-prerequisites: []
+time_minutes: 40
+who_its_for: Mentors and Poderators, including people new to the role.
+recommended_experience: 
+form: [live-workshop, exercise]
+related_content:
+  - background | https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/4 | The research on productive struggle behind asking and waiting
+skills:
+  - Helping without solving it for them | durable | Instructing
+  - Giving time and a small hint | durable | Social Perceptiveness
+home: national
+source: invented
 scope: general
 validated:
 tags: [helping, facilitation]
@@ -27,7 +35,7 @@ way_out: If the person you're helping is getting upset rather than thinking, it'
 thumbnail:
 ---
 
-Made-up example for the prototype, formed from a made-up situation log. Not reviewed.
+Made-up example for the prototype, formed from a made-up help log. Not reviewed.
 
 ## Overview
 
@@ -37,11 +45,13 @@ When teachers probed and gave time, struggle stayed productive. Telling the answ
 
 1. With others: in pairs, one person plays someone stuck on a deployment. The other may only ask questions for five minutes.
 2. Alone: write the three questions you'll ask before giving an answer.
-3. After your next real session: log the situation in a few lines (the problem, what worked).
+3. After your next real session: write a help log in a few lines (the problem, what worked).
 
 ## For facilitators
 
 Model it: when someone in the session asks you a question, ask them one back first. Name the moment when giving the answer is the right call.
+
+**Handing over.** Practised in pairs with role-play, then used for real with a short log afterward.
 
 ## Resources
 

@@ -13,11 +13,20 @@ reviewed_by:
 reviewed_on:
 learning_outcome: Set Claude up with your repo and README, ask for one change, read the diff, and undo it if it's wrong.
 timing: [when-stuck, after]
-learner_stage: [interested, involved]
-support_fades: After the first change, the helper only asks questions. By the third, the participant works alone.
 maps_to: Pair programming
 time: 45 minutes
-prerequisites: [GitHub, from working alone to working as a team]
+time_minutes: 45
+who_its_for: People who have used GitHub and are starting to build with Claude.
+recommended_experience: Being able to open a pull request.
+form: [live-workshop, exercise]
+related_content:
+  - prerequisite | github-solo-to-team | Claude works from your repo, so you need to be able to open a pull request
+  - go-deeper | rapid-prototyping | Put a small change in front of real people
+skills:
+  - Asking an AI for one change at a time | technical | Programming
+  - Checking what the AI did | durable | Judgment and Decision Making
+home: national
+source: invented
 scope: cohort-specific
 validated:
 tags: [claude, prompting]
@@ -27,7 +36,7 @@ way_out:
 thumbnail:
 ---
 
-Made-up example for the prototype, formed from made-up situation logs. Not reviewed. C04 uses Claude. Whether other coding agents are allowed is open.
+Made-up example for the prototype, formed from made-up help logs. Not reviewed. C04 uses Claude. Whether other coding agents are allowed is open.
 
 ## Overview
 
@@ -42,6 +51,8 @@ Made-up example for the prototype, formed from made-up situation logs. Not revie
 ## For facilitators
 
 Sit beside, not in front. If someone asks "what should I ask it," ask them what they're stuck on, and have them type that. Let a big request go wrong once, then show how to get back to the last commit.
+
+**Handing over.** After the first change, the helper only asks questions. By the third, the participant works alone.
 
 ## Resources
 

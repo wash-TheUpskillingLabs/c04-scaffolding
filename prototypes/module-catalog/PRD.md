@@ -1,6 +1,6 @@
 # PRD: A Bottom-Up Module Catalog for The Upskilling Labs (C04 Scaffolding)
 
-Draft of 2026-11-14, updated 2026-11-25. Hypotheses to test, not settled design.
+Draft of 2026-11-14, updated 2026-12-03. Hypotheses to test, not settled design.
 
 ## Overview
 
@@ -50,10 +50,10 @@ The research points to a handful of things a card could say, but each row is my 
 | What the research says | Issues | What a card could do about it |
 | --- | --- | --- |
 | Trying a problem before being taught tends to help learners who already have some knowledge | #3, #4 | Say when it fits: before an attempt, when stuck, or after. A module is most useful as the explanation that follows an attempt. |
-| Novices need some grounding before they struggle | #6 | List prerequisites and the output, so training modules can supply the minimum grounding. |
+| Novices need some grounding before they struggle | #6 | Recommend background content, and say what the module assumes. A prerequisite is used only where an exercise can't be done without it. Training modules can supply the minimum grounding. |
 | How a helper responds matters: asking and giving time works, telling does not | #4, #10 | Give mentors and peers a training module on helping without taking over. |
 | Support is meant to come down | #8, #10 | Say what gets withdrawn and when. |
-| Learners differ in how self-directed they are | #10 | Name the learner stage the card suits. |
+| Learners differ in how self-directed they are | #10 | Recommend a level the card suits, in plain words. Whether self-direction needs its own field is open. |
 | Motivation depends on choice, feeling capable, and belonging | #9, #11 | Optional by default. Output is something finished. Small-group formats count for belonging. |
 | Newcomers move from the edge toward the center | #13, #15 | Keep the contributor to maintainer ladder, with open contribution and named maintainers. |
 | Learning starts before and continues after a Cycle | #14 | Let "stage" include prep, a maintained project after, and no Cycle at all (Nov 21 memo). |
@@ -160,21 +160,26 @@ The card is what someone sees when browsing: a title, summary and thumbnail imag
 | Delivered by | The presenter or role that runs it. A presenter can be credited by name, so the person delivering it again knows who built it | Must | #10 |
 | Maintained by | The few people who keep it current | Must | #13, #15 |
 | Timing | Before an attempt, when stuck, or after | Should | #3, #6 |
-| Learner stage | Where the learner is in how self-directed they are. The stages are not named yet. #10 offers dependent, interested, involved and self-directed as a starting point | To discuss | #10, Nov 21 memo |
+| Recommended level | Who the module suits, by experience with the topic, said in plain words. It is advice, never a gate. The level names are not settled, and #10's words (dependent, interested, involved, self-directed) are a starting point, not a requirement. Whether how self-directed the learner is gets its own field is open | To discuss | #10, Nov 21 memo, pod lead Dec 3 |
 | How support fades | What gets withdrawn, and when | Should | #8 |
 | Maps to | The plain-language step name first, then the source term (such as Dorst's) and the names used elsewhere for similar work, so a learner can say what they did in a job interview | Should | Handoff notes, Nov 21 participant guide |
 | Time | How long it takes | Should | Handoff notes |
-| Prerequisites | What to have done first | Should | #6 |
+| Related content | Recommended reading, training, exercises, recordings and workshops, each linked with a relation (the schema draft's working list: prerequisite, background, go deeper, related, other format) and a short reason. Items are reusable content, either in the catalog or links to outside material. Most cards should have some. A prerequisite is the stronger link, kept for cases where a hands-on step can't be done without it (a GitHub account for a GitHub exercise). It never blocks attendance | Should | #6, pod lead Dec 3, schema proposal 9 |
 | Reviewed by | Who checked the learning material itself, and when, before it was used | Must | Steering committee follow-up, #16, #28, #29 |
 | Learning outcome | What the learner can do afterward, worked back from to decide the exercises | Must | Steering committee follow-up notes |
 | Thumbnail | The image shown on the card, as an OpenGraph image | Should | Steering committee follow-up notes |
 | Cycle step | The step it supports in the participant guide, and its phase (Discover, Define, Develop or Deliver), named in plain words rather than by number. Empty when the module stands on its own. | Should | Nov 21 memo, participant guide |
 | Situation | The moment it helps with, in the words a learner or mentor would use, so people can search by what they face instead of by Cycle week | Should | Nov 21 memo |
-| Form | Workshop, exercises, self-guided learning or a guide, and more than one if the module has several | Should | Pod lead's notes, Nov 24 |
+| Form | What kind of learning it is, so a learner knows what they are signing up for: reading, exercise, recording, live guided workshop, and more than one if the module has several. Where they fit, use names from standard learning-resource vocabularies, such as the Learning Resource Type vocabulary from LRMI (maintained by Dublin Core) and its active, expositive or mixed interactivity types. The exact values are not chosen | Should | Pod lead's notes, Nov 24 and Dec 3 |
 
 Beyond the fields:
 
 - Nothing in the card format marks a module as required, because modules are optional by default. [Claude's proposal; follows from #25, where modules are optional]
+- Cards recommend and never gate. A recommended level or a related prerequisite does not stop anyone from attending. A skill level that kept someone out is judged to go too far. Where something is required, a Cycle step says so, not the module (schema `expectation`). [Pod lead, Dec 3]
+- The trail is an analogy, not a field name. Real trails post a type, a difficulty and what to bring, and the card can do the same job. "Difficulty" is not used because nothing yet shows it is the right word for a workshop or a cohort. The card says recommended level, in plain words. [Pod lead, Dec 3]
+- A maintainer sets the recommended level, with organizers or a reviewer confirming. Who exactly is open. Learner feedback can change it after review, as trail ratings change with hikers' reports: "right level" answers go to the review queue (schema proposal 8) and do not edit the card on their own. [Pod lead, Dec 3; Schema proposal 8]
+- Recommended content is written for the learner. The person delivering is assumed to have the skills. What a volunteer needs in order to deliver a module is a follow-up with the people bringing on moderators and subject-matter experts. [Pod lead, Dec 3]
+- Related content is reusable content in the content model, not a document that goes stale. Each reading or exercise is its own item with its own maintainer and review date, so one fix updates every card that points to it. Items can live in the catalog or be links to outside material, and the link check stays for the outside ones. Scaffolding says which relations are needed. How they are stored is Front Door's lane. This applies the reusable content components Must above. [Pod lead, Dec 3; Memo, Nov 21 (stale docs)]
 - A card can be written from a past workshop in one sitting, so the catalog can start from what already exists. [Pod lead, handoff]
 - A card has a status, such as draft or stable, so readers know how far to trust it. This is borrowed from how The Carpentries run their lessons, which was a suggestion to test, not from the steering committee. [Claude's proposal, from the Carpentries, which the handoff suggested]
 - Cards credit the people behind the material, such as presenters and authors, by name. They link to recordings and slides. [Pod lead, Nov 24]
@@ -335,6 +340,14 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] Which organizer tasks are carried by only a few people, and what could be shared?
 - [ ] Does The Labs need dedicated capacity, such as a few paid or part-time roles, to keep volunteer-run learning going? One Brigade chapter described its lesson as the need for dedicated capacity.
 - [ ] Which roles count as volunteers: mentors, workshop leaders, facilitators, organizers, maintainers? (players.md marks this open)
+
+- [ ] Is the recommended level one field (experience with the topic) or two (with how self-directed the learner is)? What are the level names?
+- [ ] Which standard vocabulary names the kinds of learning, and which values do we use? (LRMI is one candidate.)
+- [ ] Who sets the recommended level, and who confirms it after review? Candidates are the maintainer, organizers and the reviewer.
+- [ ] Is a prerequisite a stronger kind of related-content link (the schema draft's recommendation), or its own field? The pod lead is torn.
+- [ ] Does the relation list need an "after" or "next" link, beyond prerequisite, background, go deeper, related and other format?
+- [ ] When a related item is an outside link, who checks it, and what happens when the outside item changes or disappears?
+- [ ] What skills are assumed of the people delivering a module, and how does that connect to onboarding moderators and subject-matter experts?
 
 ## Sources
 

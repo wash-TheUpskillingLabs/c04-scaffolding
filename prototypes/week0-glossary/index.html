@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 0 Glossary</title>
+<meta name="description" content="A rough prototype: the words an Upskiller hears in the first week of a Build Cycle, grouped into tiles, with plain definitions and everyday comparisons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&display=swap" rel="stylesheet">
+<style>
+/* Tokens and rules copied from the comment at the top of the pod's index.html. */
+:root {
+  --ink:#00141b; --navy:#03232a; --forest:#005f68; --teal:#0094a0; --teal-deep:#007882;
+  --paper:#f6f4ef; --gold:#cfab67;
+  --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
+  --on-dark:rgba(255,255,255,.95); --on-dark-2:rgba(255,255,255,.64);
+  --r:14px; --max:760px; --g:clamp(16px,5vw,48px);
+  --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html, body { background:var(--paper); }
+body { margin:0; font-family:var(--font); font-size:17px; line-height:28px; color:var(--on-paper); -webkit-font-smoothing:antialiased; }
+a { color:var(--teal-deep); text-underline-offset:3px; }
+button:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+.wrap { max-width:var(--max); margin:0 auto; padding:0 var(--g); }
+
+.cover { background:var(--ink); color:var(--on-dark); padding:40px 0 44px; }
+.cover .draft { font-size:15px; line-height:20px; color:var(--on-dark-2); margin:0 0 32px; }
+.cover h1 { font-size:clamp(36px,7vw,56px); line-height:1.05; font-weight:640; letter-spacing:-.03em; font-variation-settings:"SHRP" 100; margin:0 0 20px; }
+.cover p { margin:0 0 12px; max-width:56ch; }
+.cover .quiet { color:var(--on-dark-2); }
+
+h2 { font-size:24px; line-height:32px; font-weight:600; letter-spacing:-.02em; margin:0 0 8px; }
+p { margin:0 0 16px; text-wrap:pretty; }
+.quiet { color:var(--on-paper-2); }
+
+/* Category tiles */
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin:32px 0 8px; padding:0; list-style:none; }
+.tile { width:100%; height:100%; text-align:left; font:inherit; color:inherit; background:transparent; border:1px solid var(--rule); border-radius:var(--r); padding:16px; cursor:pointer; }
+.tile:hover { border-color:var(--teal-deep); }
+.tile[aria-pressed="true"] { background:var(--ink); color:var(--on-dark); border-color:var(--ink); }
+.tile .icon { font-size:28px; line-height:36px; display:block; margin-bottom:4px; }
+.tile .name { font-weight:600; display:block; }
+.tile .count { font-size:15px; line-height:20px; color:var(--on-paper-2); }
+.tile[aria-pressed="true"] .count { color:var(--on-dark-2); }
+
+/* Terms under the chosen category */
+#panel { padding:24px 0 48px; }
+#panel:empty { display:none; }
+.terms { list-style:none; margin:16px 0 0; padding:0; }
+.term { padding:20px 0; border-top:1px solid var(--rule); }
+.term:last-child { border-bottom:1px solid var(--rule); }
+.term h3 { font-size:20px; line-height:28px; font-weight:600; margin:0 0 4px; }
+.term .like { margin:0 0 12px; }
+.term .like b { font-weight:600; }
+.term .cycle { font-size:15px; line-height:24px; color:var(--on-paper-2); }
+.pics { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0 0; }
+.pic { border:1px dashed var(--rule); border-radius:var(--r); padding:12px; min-height:96px; font-size:14px; line-height:20px; color:var(--on-paper-2); }
+.pic .label { display:block; font-weight:600; color:var(--on-paper); margin-bottom:4px; }
+.pic .emoji { font-size:40px; line-height:48px; display:block; }
+@media (max-width:520px) { .pics { grid-template-columns:1fr; } }
+
+footer { color:var(--on-paper-2); font-size:15px; line-height:24px; padding:0 0 48px; }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <p class="draft">A rough draft for testing. Made-up examples only.</p>
+    <h1>Week 0 Glossary: Words and Tools to Know</h1>
+    <p>These are the words an Upskiller will hear in the first week of a Build Cycle, explained without assuming any technical background. You don't need to memorize them. Come back to this page whenever a word stops you.</p>
+    <p class="quiet">Each entry gives a plain-language definition and an everyday comparison to something you already use. Pick a group to see its words.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="tiles" id="tiles"></ul>
+  <section id="panel" aria-live="polite"></section>
+</main>
+
+<footer class="wrap">
+  <p>Some of these words are still being defined by the pods, so ask if a word is used differently in your group.</p>
+</footer>
+
+<script>
+// Content written by the builder (Dec 2, 2026). The emoji stand in for analogy
+// images; the dashed boxes stand in for screenshots. Both are deliberately rough.
+const CATEGORIES = [
+  { id:"core", icon:"⭐", name:"The core four", blurb:"If you learn only four words this week, learn these.", terms:[
+    { t:"GitHub", what:"A website where projects are kept in repositories, with every change tracked. People propose changes through pull requests and discuss work in issues. In this Cycle, your findings go in as GitHub issues and longer write-ups go in through pull requests.", like:"Google Drive with souped-up version history, where changes are suggested and approved instead of typed straight in.", img:"🗂️", shot:"A project's front page on GitHub: the list of files, with the README underneath." },
+    { t:"Pull request", what:"A proposed change, waiting for approval. You're saying: \"Here's what I changed. Please review it, and if it looks good, add it in.\"", like:"Suggesting mode in Google Docs, or Track Changes in Word. Your edits show up for others to see, comment on and accept, instead of going straight into the document.", img:"✍️", shot:"The green \"Create pull request\" button, and a pull request page with its conversation." },
+    { t:"Vercel", what:"A service that turns files into a website people can visit. It watches a project on GitHub, and whenever the files change, it rebuilds the site and updates the link. For The Labs, each project gets a preview link real people can try, without anyone setting up a web server.", like:"A web hosting platform (a service that puts your files online as a website), like Squarespace or WordPress without the site builder.", img:"🌐", shot:"Vercel's comment on a pull request, showing the preview link." },
+    { t:"AI agent", what:"An AI that actually does the task for you, instead of telling you what to do in a chat. It can open files, make changes and run steps on its own. Your job is to say what you want and check its work.", like:"The difference between asking a friend for directions and handing them your car keys. Either way, you still check where you ended up.", img:"🔑", shot:"An agent's to-do list as it works: \"Read README… Edited 2 files… Opened pull request.\"" },
+  ]},
+  { id:"github", icon:"🐙", name:"More GitHub words", blurb:"You can take part in a Cycle by reading, posting issues and commenting. These words help when someone shares their screen and the conversation speeds up.", terms:[
+    { t:"Repository (repo)", what:"One project's home on GitHub: all its files, plus the full history of every change.", like:"A shared Google Drive folder that remembers every version of everything in it.", img:"📁", shot:"A repo page: name at the top, files in the middle." },
+    { t:"Issue", what:"A post that starts a discussion: a question, a bug, a task or a finding. In this Cycle, a quick find is a new issue titled Interview:, Case: or Record:.", like:"A sticky note on a shared board that people can reply to.", img:"📝", shot:"The Issues tab, with the green \"New issue\" button." },
+    { t:"Comment", what:"A reply on an issue or pull request. Your first step here is a comment on the pinned Start here issue; a maintainer replies with one thing for you to find out.", like:"A reply in an email thread.", img:"💬", shot:"The comment box at the bottom of an issue." },
+    { t:"README", what:"The front page of a repo, explaining what it is and how to take part. Read it first.", like:"The welcome sign and instructions taped to a shared office door.", img:"🪧", shot:"The README shown below the file list." },
+    { t:"Commit", what:"One saved change, with a short note saying what changed and why.", like:"Clicking Save, plus a sticky note explaining your edit.", img:"💾", shot:"A list of commits, each with a one-line note." },
+    { t:"Branch", what:"Your own working copy of the project, where you can change things without touching the main version.", like:"Making a copy of a Google Doc to try edits before touching the original.", img:"📄", shot:"The branch menu, showing \"main\" and one other branch." },
+    { t:"Merge", what:"Bringing approved changes from a branch into the main version. Merging work from several teammates is where teams often get stuck.", like:"Accepting the suggestions in a Google Doc, or accepting tracked changes in Word.", img:"✅", shot:"The purple \"Merged\" label on a pull request." },
+    { t:"Maintainer", what:"A person who looks after a repo: reviews pull requests, answers issues and decides what gets merged. Every Builder in Residence is a maintainer of their pod.", like:"The editor of a shared document.", img:"✏️", shot:"A review on a pull request: \"Approved these changes.\"" },
+    { t:"Fork", what:"Your own full copy of someone else's repo, under your account.", like:"Making your own copy of a shared Google Doc. It's yours to edit, but it remembers where it came from.", img:"📑", shot:"The \"Fork\" button, and a repo that says \"forked from…\" under its name." },
+  ]},
+  { id:"release", icon:"🚀", name:"Getting it in front of people", blurb:"The Cycle asks teams to \"release weekly to real people,\" so these words come up often.", terms:[
+    { t:"Front end", what:"The part of a website or app people see and use: pages, buttons, forms and text.", like:"The dining room of a restaurant.", img:"🍽️", shot:"A sign-up page, as a visitor sees it." },
+    { t:"Back end", what:"The behind-the-scenes part that stores information and does the work: saving what people type, logging them in, sending emails. Usually includes a database.", like:"The kitchen. Diners never see it, but nothing reaches the table without it.", img:"🍳", shot:"A database table of made-up sign-ups." },
+    { t:"Deploy", what:"Putting the latest version of a project online so people can use it. Vercel does this automatically.", like:"Hitting Publish on a blog post.", img:"📣", shot:"Vercel's \"Ready\" status next to a deployment." },
+    { t:"Preview link", what:"A web address for a test version of your project, made so real people can try it before it's final. The Cycle's first release goes to the preview link and must be used by at least three real people.", like:"A draft you share with a few friends before sending it to everyone.", img:"👀", shot:"A long preview web address, opened in a browser." },
+    { t:"Release", what:"A version you put in front of real people on purpose, then change based on what they do with it.", like:"A new edition of a newsletter.", img:"📰", shot:"A short \"What's new this week\" note." },
+    { t:"OLOS", what:"The Open Labs Operating System: The Labs' open-source software that a lab runs on. Projects are built on the region's copy of it.", like:"The operating system on your phone, which every app runs on.", img:"📱", shot:"The OLOS dashboard's home screen." },
+    { t:"Open source", what:"Software whose files anyone can see, use and improve. Everything a team builds in a Cycle is open source.", like:"A community recipe book anyone can copy and add to.", img:"📖", shot:"A public repo with its license file." },
+    { t:"Upstream", what:"Sending what worked back to the main OLOS project as a pull request, so the next region starts from what this one learned.", like:"Sending your improved recipe back to the cookbook's editors.", img:"📮", shot:"A pull request from a region's copy back to the main OLOS repo." },
+  ]},
+  { id:"ai", icon:"🤖", name:"AI words and tools", blurb:"Past participants switched between AI tools mid-project and rebuilt their work each time. Knowing what each one is for saves that.", terms:[
+    { t:"Chatbot / AI assistant", what:"An AI you talk to in a chat window. It answers, explains and drafts, but you do the doing. Compare AI agent in the core four.", like:"Asking a knowledgeable friend for advice.", img:"🗣️", shot:"A chat window with one question and one answer." },
+    { t:"Prompt", what:"What you type to tell the AI what you want. Clear prompts say the goal, give context and show an example.", like:"A brief you'd give a new coworker.", img:"📋", shot:"A prompt box with a short, clear request typed in." },
+    { t:"Claude", what:"An AI assistant made by Anthropic. It can chat, write, and work as an agent on files and code, including connecting to GitHub.", like:null, img:null, shot:"Claude's chat screen." },
+    { t:"ChatGPT", what:"An AI assistant made by OpenAI, used for many of the same tasks as Claude.", like:null, img:null, shot:"ChatGPT's chat screen." },
+    { t:"Lovable", what:"An AI tool that builds a working website or app from a description, where teammates can comment and make branches. Optional in the Cycle; GitHub is the required one.", like:"A site builder you describe your site to, instead of dragging boxes around.", img:"🏗️", shot:"Lovable with a description on the left and the site it built on the right." },
+    { t:"VS Code", what:"A free program for editing code files on your own computer, made by Microsoft.", like:"A word processor, but for code.", img:"⌨️", shot:"VS Code with a file list on the left and code on the right." },
+    { t:"Vibe-coding", what:"Building software by describing what you want to an AI and steering it, rather than writing the code yourself.", like:"Directing a contractor instead of laying the bricks.", img:"👷", shot:"A prompt like \"make the button bigger,\" and the page after." },
+    { t:"Hallucination", what:"When an AI states something false with confidence. It's why you always check the work.", like:"A confident coworker who's wrong.", img:"🤥", shot:"An AI answer citing a source that doesn't exist (made up for this example)." },
+    { t:"Data privacy", what:"Knowing what you share with an AI tool and where it goes. Don't paste in personal details, client information or anything your employer hasn't cleared.", like:"Thinking twice before forwarding an email outside your company.", img:"🔒", shot:"A chat where personal details have been replaced with [name] and [email]." },
+  ]},
+  { id:"which", icon:"🧭", name:"Which Claude to use", blurb:"Start with a chat. Use a Project when you keep re-explaining the same background, and use Claude Code when the work lives in GitHub. Whichever you use, the pod's rule holds: you do the thinking, Claude does the clerical work.", terms:[
+    { t:"Chat", what:"A one-off question or task: explain a term, draft an email, think through an idea. Nothing carries over to the next chat.", like:"A quick conversation with a helpful coworker.", cycle:"\"What's a pull request?\" or \"Help me plan questions for an interview.\"", img:"☕", shot:"A new chat with an empty message box." },
+    { t:"Project", what:"Repeat work on one topic. You upload files and write instructions once, and every chat in the Project starts with them.", like:"A shared binder the coworker reads before every meeting with you.", cycle:"A Project holding your pod's research files, so every answer draws on them.", img:"📒", shot:"A Project page with its files and instructions." },
+    { t:"Claude Code", what:"Work on the files in a GitHub repo. Claude acts as an agent: it reads the repo, makes changes, files issues and opens pull requests for you to review.", like:"Handing the coworker keys to the shared folder, then checking what they did.", cycle:"The links in the pod's README open Claude Code with the repo selected. Sign in at claude.ai/code and connect GitHub once.", img:"🗝️", shot:"Claude Code with a repo selected and a task typed in." },
+  ]},
+  { id:"labs", icon:"🏠", name:"Labs words and everyday tools", blurb:"Some of these are still being defined by the pods, so ask if a word is used differently in your group.", terms:[
+    { t:"Build Cycle", what:"A season of project-based learning where teams work on a real problem and release to real people.", like:"A semester, but you leave with something built instead of a grade.", img:"🎓", shot:"The Cycle timeline, week by week." },
+    { t:"Upskiller", what:"A person learning through The Labs. That's you.", like:null, img:"🙋", shot:null },
+    { t:"Pod", what:"A small group working on one question together during a Cycle.", like:"A study group with a shared project.", img:"👥", shot:"A pod's home page with its one question at the top." },
+    { t:"Poderator", what:"A volunteer who supports a pod and helps it run.", like:"A team coach.", img:"🧢", shot:null },
+    { t:"Builder in Residence", what:"A volunteer who commits 4 to 6 hours a week, leads one project, recruits a team and maintains their pod.", like:"A project lead.", img:"🛠️", shot:null },
+    { t:"Mentor", what:"Someone who teaches workshops and helps one-on-one, for example setting up GitHub with you.", like:"A tutor you can book.", img:"🧑‍🏫", shot:null },
+    { t:"Learning Log", what:"A weekly entry on your Upskilling App dashboard about what you did and where you're stuck. Who reads it isn't settled yet, so if you're stuck, tell a person too.", like:"A journal.", img:"📓", shot:"The Learning Log form on the dashboard." },
+    { t:"Slack", what:"The chat app The Labs uses for messages and announcements. The Learning Library has a Slack Basics guide.", like:"Group texts organized into topic rooms.", img:"#️⃣", shot:"Slack's channel list on the left, messages on the right." },
+    { t:"Luma", what:"The event calendar where workshops are listed and you sign up.", like:"Eventbrite.", img:"📅", shot:"A workshop's Luma page with its \"Register\" button." },
+  ]},
+];
+
+const tilesEl = document.getElementById("tiles");
+const panel = document.getElementById("panel");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderTiles(activeId) {
+  tilesEl.innerHTML = CATEGORIES.map(c => `
+    <li><button class="tile" data-id="${c.id}" aria-pressed="${c.id === activeId}" aria-controls="panel">
+      <span class="icon" aria-hidden="true">${c.icon}</span>
+      <span class="name">${esc(c.name)}</span>
+      <span class="count">${c.terms.length} words</span>
+    </button></li>`).join("");
+}
+
+function pictures(term) {
+  const analogy = term.img
+    ? `<div class="pic"><span class="label">Picture the comparison</span><span class="emoji" aria-hidden="true">${term.img}</span></div>`
+    : `<div class="pic"><span class="label">Picture the comparison</span>None yet.</div>`;
+  const shot = term.shot
+    ? `<div class="pic"><span class="label">Where you'll see it</span>[Screenshot] ${esc(term.shot)}</div>`
+    : `<div class="pic"><span class="label">Where you'll see it</span>Not something on a screen.</div>`;
+  return `<div class="pics">${analogy}${shot}</div>`;
+}
+
+function renderPanel(id) {
+  const c = CATEGORIES.find(x => x.id === id);
+  if (!c) { panel.innerHTML = ""; return; }
+  panel.innerHTML = `
+    <h2>${esc(c.name)}</h2>
+    <p class="quiet">${esc(c.blurb)}</p>
+    <ul class="terms">${c.terms.map(term => `
+      <li class="term">
+        <h3>${esc(term.t)}</h3>
+        <p>${esc(term.what)}</p>
+        ${term.like ? `<p class="like"><b>It's like…</b> ${esc(term.like)}</p>` : ""}
+        ${term.cycle ? `<p class="cycle">In this Cycle: ${esc(term.cycle)}</p>` : ""}
+        ${pictures(term)}
+        <!-- TODO(human): feedback on each term. Decide whether it's here at all,
+             what it says ("Did this help?" / "Still confused?" / "I get it now"),
+             and what happens on click (a thank-you? reveal a test sentence?). -->
+      </li>`).join("")}
+    </ul>`;
+}
+
+tilesEl.addEventListener("click", e => {
+  const btn = e.target.closest(".tile");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const already = btn.getAttribute("aria-pressed") === "true";
+  renderTiles(already ? null : id);
+  renderPanel(already ? null : id);
+  if (!already) panel.scrollIntoView({ behavior:"smooth", block:"start" });
+});
+
+renderTiles(null);
+</script>
+</body>
+</html>

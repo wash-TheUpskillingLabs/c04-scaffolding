@@ -1,8 +1,8 @@
-# Week 0 check-in (prototype)
+# Foundations check-in (prototype)
 
 A rough probe, not a solution. A first-time upskiller rates themselves on ten "I can" statements, gets a persona for their biggest gap area, then picks one thing to work on and says when. Made-up content only. Nothing is saved or sent.
 
-Open it at `/prototypes/week-zero/` on the pod site, or open `index.html` straight from disk.
+Open it at `/prototypes/foundations/` on the pod site, or open `index.html` straight from disk.
 
 ## The one question
 

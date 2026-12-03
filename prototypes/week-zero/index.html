@@ -152,10 +152,11 @@ const CHOICES = ["I can", "Not sure", "What's that?"];
 // TODO(human): each persona's name and one encouraging sentence, and one possible next step.
 // Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
 const PERSONAS = {
-  A: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
-  B: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
-  C: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
-  D: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+  // Explorer theme, chosen by the builder (Dec 3). Next steps still TODO(human).
+  A: { name: "The Solo Explorer", line: "You can find your own way. You're ready to travel with a crew.", next: "[One possible next step]" },
+  B: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" }, // TODO(human): Working with AI
+  C: { name: "The Packer", line: "Good explorers check their bags before they leave. A few quick setups and you're ready.", next: "[One possible next step]" },
+  D: { name: "The New Arrival", line: "Every new place has its own language. A few words and you'll get around fine.", next: "[One possible next step]" },
 };
 // TODO(human): a one-sentence explanation per statement, or delete screen 4's first block.
 const EXPLAIN = {};

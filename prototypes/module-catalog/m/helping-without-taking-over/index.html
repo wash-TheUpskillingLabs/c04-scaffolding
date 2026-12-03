@@ -25,6 +25,7 @@
 </header>
 <main class="wrap module">
   <img class="thumb-lg" src="../../thumbs/helping-without-taking-over.svg" alt="">
+  <p class="review">Invented for the prototype. Not from a real workshop, and nobody has reviewed it.</p>
   <p class="review">Not yet reviewed. Nobody has checked this learning material yet, so treat it as a draft.</p>
   <h2>About this module</h2>
   <p class="quiet">The module's metadata, from the front matter of <code>modules/helping-without-taking-over.md</code>.</p>
@@ -38,11 +39,14 @@
     <dt>Looking after it now</dt><dd>a mentor, an organizer</dd>
     <dt>Reviewed by</dt><dd>Not yet</dd>
     <dt>Timing</dt><dd>Before an attempt</dd>
-    <dt>Learner stage</dt><dd>involved</dd>
+    <dt>Who it's for</dt><dd>Mentors and Poderators, including people new to the role. <span class="quiet">Advice, not a gate.</span></dd>
+    
+    <dt>Form</dt><dd>Live guided workshop, Exercise</dd>
+    <dt>Skills</dt><dd>Helping without solving it for them <span class="quiet">(Durable)</span>, Giving time and a small hint <span class="quiet">(Durable)</span></dd>
+    <dt>Home <span class="quiet">(working name)</span></dt><dd>National</dd>
     <dt>How support fades</dt><dd>Practised in pairs with role-play, then used for real with a short log afterward.</dd>
     <dt>Maps to</dt><dd>Coaching, productive struggle</dd>
     <dt>Time</dt><dd>40 minutes</dd>
-    <dt>Prerequisites</dt><dd>None</dd>
     <dt>Scope</dt><dd>General</dd>
     <dt>Tags</dt><dd>helping, facilitation</dd>
     <dt>Status</dt><dd>draft</dd>
@@ -50,6 +54,8 @@
     <dt>A private way in</dt><dd>The role-play is in pairs. Nobody performs in front of the group.</dd>
     <dt>A way out</dt><dd>If the person you're helping is getting upset rather than thinking, it's fine to give the answer and explain it.</dd>
   </dl>
+  <h2>Related content</h2><p class="quiet">Recommended, never required. A prerequisite is the strongest link, kept for a hands-on step that can't be done without it. It does not stop anyone from attending.</p><ul class="related"><li><strong>Background.</strong> <a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/4">https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/4</a>. The research on productive struggle behind asking and waiting</li></ul>
+  <h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. The pairings below are a proposal to confirm, not a final mapping.</p><dl class="fields"><dt>LRMI interactivityType</dt><dd>mixed, active</dd><dt>LRMI learningResourceType</dt><dd>Live guided workshop, Exercise <span class="quiet">(the value list is not chosen)</span></dd><dt>LRMI timeRequired</dt><dd>PT40M <span class="quiet">(ISO 8601 duration)</span></dd><dt>O*NET skill for "Helping without solving it for them"</dt><dd>Instructing</dd><dt>O*NET skill for "Giving time and a small hint"</dt><dd>Social Perceptiveness</dd></dl>
   <div class="body">
 <p>Made-up example for the prototype, formed from a made-up situation log. Not reviewed.</p>
 <h3>Overview</h3>
@@ -67,6 +73,23 @@
 <li>Issues #4 and #10 in the Scaffolding repo</li>
 </ul>
   </div>
+  <h2>Was this the right fit?</h2>
+  <p class="quiet">Your answer goes to a review queue. It does not change this module until someone reviews it. This is the feedback loop: over time it shows whether a module needs a different level, more reading or an exercise.</p>
+  <p id="fb-buttons">
+    <button class="btn secondary" type="button" data-fb="Right level">Right level</button>
+    <button class="btn secondary" type="button" data-fb="Too easy">Too easy</button>
+    <button class="btn secondary" type="button" data-fb="Too hard">Too hard</button>
+    <button class="btn secondary" type="button" data-fb="Needs more reading">Needs more reading</button>
+    <button class="btn secondary" type="button" data-fb="Needs a hands-on exercise">Needs a hands-on exercise</button>
+  </p>
+  <p id="fb-out" hidden><a class="btn" id="fb-issue" target="_blank" rel="noopener">Open the review-queue item as a GitHub issue</a></p>
+  <script>
+    document.querySelectorAll("#fb-buttons button").forEach((b) => b.addEventListener("click", () => {
+      const body = "Module: helping-without-taking-over\nAnswer: " + b.dataset.fb + "\nWho you are (a role, never a name):\nWhat would have helped:\n";
+      document.getElementById("fb-issue").href = "https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/new?title=" + encodeURIComponent("Module feedback: Helping without taking over, " + b.dataset.fb) + "&body=" + encodeURIComponent(body);
+      document.getElementById("fb-out").hidden = false;
+    }));
+  </script>
   <h2>Formed from</h2><p class="quiet">The situation logs this module grew from: what the problem was and what worked.</p><ul class="situations"><li><span class="meta">2026-11-11, logged by a mentor, 1:1</span><p><strong>The problem.</strong> I fixed a participant's deployment myself because it was faster. The next week they hit the same error and messaged me again.</p><p><strong>What worked.</strong> The second time, I asked what the error said and what they'd tried, and waited. They found it in about ten minutes. It took longer, but they haven't asked since.</p></li><li><span class="meta">2026-11-25, logged by a participant (a problem proposer), in an interview, 1:1</span><p><strong>The problem.</strong> GitHub was new to me (&quot;what is that?&quot;). Before the hackathon, a mentor set it up for me in person: &quot;I kind of just had [him] just do it for me.&quot; When my team formed, I didn't know how to set it up for the team.</p><p><strong>What worked.</strong> The team met with the same mentor to get GitHub running as a team. I went back to him more than once (&quot;I was a little bit repetitive&quot;).</p></li></ul>
   <p class="quiet edit"><a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/modules/helping-without-taking-over.md">Edit this module on GitHub</a></p>
 </main>

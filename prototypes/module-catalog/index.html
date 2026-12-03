@@ -17,6 +17,7 @@
     <p class="lockup"><a href="/">Scaffolding</a>, a prototype with mostly made-up data</p>
     <h1>Module catalog</h1>
     <p class="q">Help given in one situation gets logged. Modules form around the situations that keep coming back. Every module is optional.</p>
+    <p class="banner"><strong>Current thinking, Dec 3, 2026.</strong> A version to react to, not a finished design. Four of the five modules are invented, and fields marked "working name" can change. See the Thinking tab.</p>
   </div>
 </header>
 
@@ -25,6 +26,7 @@
     <button role="tab" data-view="catalog" aria-selected="true">Catalog</button>
     <button role="tab" data-view="situations" aria-selected="false">Situations</button>
     <button role="tab" data-view="log" aria-selected="false">Log a situation</button>
+    <button role="tab" data-view="thinking" aria-selected="false">Thinking</button>
   </nav>
 
   <section id="view-catalog">
@@ -34,8 +36,12 @@
       <div><label for="f-stage">Stage</label><select id="f-stage"></select></div>
       <div><label for="f-scale">Scale</label><select id="f-scale"></select></div>
       <div><label for="f-timing">Timing</label><select id="f-timing"></select></div>
+      <div><label for="f-form">Form</label><select id="f-form"></select></div>
+      <div><label for="f-skill">Skills</label><select id="f-skill"></select></div>
       <div><label for="f-tag">Tag</label><select id="f-tag"></select></div>
     </div>
+    <fieldset class="shown" id="shown"><legend>Fields shown on the card</legend></fieldset>
+    <p class="quiet">Which fields would you actually use? Turn them on and off. This is how the first modules show which fields earn a place on the card.</p>
     <p class="quiet" id="count"></p>
     <ul class="cards" id="cards"></ul>
   </section>
@@ -45,10 +51,37 @@
     <p class="quiet">Tags that two or more logged situations share, where none of those situations has a module. These are candidates. When repeated help becomes a module, and who decides, is still open.</p>
     <div id="seeds"></div>
     <h2>Tags in use</h2>
-    <p class="quiet">Tags grow from use. A tag not in the starting set is marked new.</p>
+    <p class="quiet">Tags can emerge from use, then an admin approves them as terms. A tag not yet approved is marked emerging, awaiting approval. Who approves, and how someone asks for a new term, is open.</p>
     <ul class="plain" id="tags"></ul>
     <h2>All situations</h2>
     <ul class="situations" id="situations"></ul>
+  </section>
+
+  <section id="view-thinking" hidden>
+    <h2>Current thinking, Dec 3, 2026</h2>
+    <p>This is the Scaffolding pod's current thinking, shown so people can react to it. The first version was a quick first pass and carried little weight. This version follows the <a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/PRD.md">PRD</a> as it stood on Dec 3. The PRD is the record; if this page and the PRD disagree, the PRD wins.</p>
+    <h3>Decided on Dec 3</h3>
+    <ul>
+      <li><strong>Cards recommend and never gate.</strong> "Who it's for" and "Good to know" are advice. Nothing on a card keeps anyone out.</li>
+      <li><strong>Related content replaces prerequisites.</strong> Recommended reading, exercises and workshops, each with a relation and a reason. A prerequisite is the strongest relation, kept for a hands-on step that can't be done without it.</li>
+      <li><strong>Tags can emerge, then get approved.</strong> Otherwise the list overruns, like labels in a ticket tracker. Who approves is a discussion point for the final product.</li>
+      <li><strong>The feedback loop is an ongoing source of updates.</strong> On each module, "Was this the right fit?" goes to a review queue. It shows whether a module needs a different level, more reading or an exercise, and it never edits the module on its own.</li>
+    </ul>
+    <h3>Working names, may change</h3>
+    <ul>
+      <li><strong>Good to know</strong>: the second recommended field. Other candidates are "What to bring" and "Helps to know".</li>
+      <li><strong>Home</strong>: whether a module belongs to the national catalog or one regional lab. Whether learners see it on the card is open. It is off by default here. Turn it on above.</li>
+    </ul>
+    <h3>Proposed, to confirm</h3>
+    <ul>
+      <li><strong>Standard terms.</strong> Authors write plain words and a maintainer maps them. LRMI (Dublin Core) is proposed for the kind of learning, time and alignment, and O*NET for skill terms. Each module page shows its mapping.</li>
+      <li><strong>Skills told apart as technical and durable</strong>, as a test of a suggestion in issue #47. Not decided.</li>
+    </ul>
+    <h3>Not here yet</h3>
+    <ul>
+      <li>Reusable activities with their own outcome and tags, a "you do / AI does" field, and alignment with IEEE LOM are parked ideas in the PRD.</li>
+      <li>Real modules. Four are invented. One was written from a real Cycle 3 guide and says so. We do not have the slides or recordings of the GitHub, Ask Better Questions or sense-making sessions.</li>
+    </ul>
   </section>
 
   <section id="view-log" hidden>
@@ -90,10 +123,10 @@ const list = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 document.querySelectorAll("nav.views button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 function show(view) {
   document.querySelectorAll("nav.views button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
-  for (const v of ["catalog", "situations", "log"]) $("view-" + v).hidden = v !== view;
+  for (const v of ["catalog", "situations", "log", "thinking"]) $("view-" + v).hidden = v !== view;
   try { history.replaceState(null, "", "#" + view); } catch {}
 }
-function fromHash() { const h = location.hash.slice(1); if (["catalog", "situations", "log"].includes(h)) show(h); }
+function fromHash() { const h = location.hash.slice(1); if (["catalog", "situations", "log", "thinking"].includes(h)) show(h); }
 window.addEventListener("hashchange", fromHash);
 fromHash();
 
@@ -105,38 +138,53 @@ fill("f-kind", "kind", C.starting.kind);
 fill("f-stage", "stage", C.starting.stage);
 fill("f-scale", "scale", C.starting.scale);
 fill("f-timing", "timing", C.starting.timing);
+fill("f-form", "form", C.starting.form);
+fill("f-skill", "skill_type", C.starting.skill_type);
 fill("f-tag", "tag", C.tags.filter((t) => t.modules > 0).map((t) => t.tag));
-["f-q", "f-kind", "f-stage", "f-scale", "f-timing", "f-tag"].forEach((id) => $(id).addEventListener("input", render));
+["f-q", "f-kind", "f-stage", "f-scale", "f-timing", "f-form", "f-skill", "f-tag"].forEach((id) => $(id).addEventListener("input", render));
 
-// The card shows a few of the module's metadata fields, the way an event card shows a date and place.
+// The card is a reusable component. Each field is a row that can be switched on and off, to see which ones get used.
+const FIELDS = [
+  { id: "kind", label: "Kind", on: true, html: (m) => esc(label("kind", m.kind)) },
+  { id: "form", label: "Form", on: true, html: (m) => esc(list(m.form).map((v) => label("form", v)).join(", ")) },
+  { id: "who", label: "Who it's for", on: true, html: (m) => esc(m.who_its_for) },
+  { id: "know", label: "Good to know (working name)", on: true, html: (m) => esc(m.recommended_experience) },
+  { id: "when", label: "When", on: true, html: (m) => esc(list(m.stage).map((v) => label("stage", v)).join(", ")) },
+  { id: "time", label: "Time", on: true, html: (m) => esc(m.time) },
+  { id: "output", label: "Output", on: false, html: (m) => esc(label("output_type", m.output_type)) },
+  { id: "scale", label: "Scale", on: false, html: (m) => esc(list(m.scale).join(", ")) },
+  { id: "skills", label: "Skills", on: false, html: (m) => (m.skill_list || []).map((k) => `${esc(k.name)} (${esc(label("skill_type", k.type))})`).join(", ") },
+  { id: "home", label: "Home (working name)", on: false, html: (m) => esc(label("home", m.home)) },
+  { id: "run", label: "Run by", on: true, html: (m) => esc(m.delivered_by) },
+  { id: "quality", label: "Quality", on: true, html: (m) => `${m.reviewed_by ? `Reviewed by ${esc(m.reviewed_by)}` : `<span class="flag">Not yet reviewed</span>`}. Status ${esc(m.status)}.` },
+];
+$("shown").insertAdjacentHTML("beforeend", FIELDS.map((f) => `<label class="chk"><input type="checkbox" data-field="${f.id}" ${f.on ? "checked" : ""}> ${esc(f.label)}</label>`).join(" "));
+$("shown").addEventListener("change", (e) => { const f = FIELDS.find((x) => x.id === e.target.dataset.field); if (f) { f.on = e.target.checked; render(); } });
+
 function card(m) {
-  const reviewed = m.reviewed_by ? `Reviewed by ${esc(m.reviewed_by)}` : `<span class="flag">Not yet reviewed</span>`;
-  const formed = m.formed_from.length ? `Formed from ${m.formed_from.length} logged situation${m.formed_from.length > 1 ? "s" : ""}` : "Written from a past workshop";
+  const formed = m.formed_from.length ? `Formed from ${m.formed_from.length} logged situation${m.formed_from.length > 1 ? "s" : ""}` : (m.source === "written-from" ? "Written from a guide, not from logged situations" : "Not formed from logged situations");
+  const src = m.source === "written-from" ? `<span class="tag-src real">Written from a real guide</span>` : `<span class="tag-src">Invented</span>`;
+  const rows = FIELDS.filter((f) => f.on).map((f) => [f, f.html(m)]).filter(([, v]) => v).map(([f, v]) => `<dt>${esc(f.label)}</dt><dd>${v}</dd>`).join("");
   return `<li><article class="card">
     <a href="m/${m.slug}/" tabindex="-1" aria-hidden="true"><img src="thumbs/${m.slug}.svg" alt=""></a>
     <div>
-      <h3><a href="m/${m.slug}/">${esc(m.title)}</a></h3>
+      <h3><a href="m/${m.slug}/">${esc(m.title)}</a> ${src}</h3>
       <p>${esc(m.summary)}</p>
-      <dl>
-        <dt>Kind</dt><dd>${esc(label("kind", m.kind))}</dd>
-        <dt>Output</dt><dd>${esc(label("output_type", m.output_type))}</dd>
-        <dt>When</dt><dd>${esc(list(m.stage).map((v) => label("stage", v)).join(", "))}</dd>
-        <dt>Scale</dt><dd>${esc(list(m.scale).join(", "))}</dd>
-        <dt>Run by</dt><dd>${esc(m.delivered_by)}</dd>
-        <dt>Quality</dt><dd>${reviewed}. Status ${esc(m.status)}.</dd>
-      </dl>
-      <p class="meta">${formed}</p>
+      <dl>${rows}</dl>
+      <p class="meta">${formed}. Cards recommend and never gate.</p>
     </div>
   </article></li>`;
 }
 
 function render() {
   const q = $("f-q").value.trim().toLowerCase();
-  const f = { kind: $("f-kind").value, stage: $("f-stage").value, scale: $("f-scale").value, timing: $("f-timing").value, tags: $("f-tag").value };
+  const f = { kind: $("f-kind").value, stage: $("f-stage").value, scale: $("f-scale").value, timing: $("f-timing").value, form: $("f-form").value, tags: $("f-tag").value };
+  const skill = $("f-skill").value;
   const shown = C.modules.filter((m) => {
     for (const [k, v] of Object.entries(f)) if (v && !list(m[k]).includes(v)) return false;
+    if (skill && !(m.skill_list || []).some((k) => k.type === skill)) return false;
     if (q) {
-      const hay = [m.title, m.summary, m.overview, m.learning_outcome, m.delivered_by, ...list(m.tags), ...list(m.prerequisites)].join(" ").toLowerCase();
+      const hay = [m.title, m.summary, m.overview, m.learning_outcome, m.delivered_by, m.who_its_for, m.recommended_experience, ...list(m.tags), ...(m.skill_list || []).map((k) => k.name), ...(m.related || []).map((r) => r.target)].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -162,7 +210,7 @@ $("seeds").innerHTML = seeds.length
         <a href="${REPO}/blob/main/prototypes/module-catalog/modules/_template.md">Start a module from the template</a></div>`;
     }).join("")
   : `<p class="quiet">Nothing recurring without a module right now.</p>`;
-$("tags").innerHTML = C.tags.map((t) => `<li>${esc(t.tag)}${t.known ? "" : " (new)"}<span class="meta">${t.modules} module${t.modules === 1 ? "" : "s"}, ${t.situations} situation${t.situations === 1 ? "" : "s"}</span></li>`).join("");
+$("tags").innerHTML = C.tags.map((t) => `<li>${esc(t.tag)}${t.known ? "" : " (emerging, awaiting approval)"}<span class="meta">${t.modules} module${t.modules === 1 ? "" : "s"}, ${t.situations} situation${t.situations === 1 ? "" : "s"}</span></li>`).join("");
 
 // Log a situation
 $("l-module").innerHTML = `<option value="">None, or not sure</option>` + C.modules.map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}</option>`).join("");

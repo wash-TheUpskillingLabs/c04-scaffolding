@@ -25,6 +25,7 @@
 </header>
 <main class="wrap module">
   <img class="thumb-lg" src="../../thumbs/github-solo-to-team.svg" alt="">
+  <p class="review">Invented for the prototype. Not from a real workshop, and nobody has reviewed it.</p>
   <p class="review">Not yet reviewed. Nobody has checked this learning material yet, so treat it as a draft.</p>
   <h2>About this module</h2>
   <p class="quiet">The module's metadata, from the front matter of <code>modules/github-solo-to-team.md</code>.</p>
@@ -38,11 +39,14 @@
     <dt>Looking after it now</dt><dd>a C04 maintainer, a Poderator</dd>
     <dt>Reviewed by</dt><dd>Not yet</dd>
     <dt>Timing</dt><dd>Before an attempt, When stuck</dd>
-    <dt>Learner stage</dt><dd>dependent, interested</dd>
+    <dt>Who it's for</dt><dd>People new to GitHub, or who have only used it alone. <span class="quiet">Advice, not a gate.</span></dd>
+    <dt>Good to know <span class="quiet">(working name)</span></dt><dd>A GitHub account, and Claude connected to GitHub once. <span class="quiet">Advice, not a gate.</span></dd>
+    <dt>Form</dt><dd>Live guided workshop, Exercise</dd>
+    <dt>Skills</dt><dd>Working in a shared repo <span class="quiet">(Technical)</span>, Reviewing a teammate's work <span class="quiet">(Durable)</span></dd>
+    <dt>Home <span class="quiet">(working name)</span></dt><dd>National</dd>
     <dt>How support fades</dt><dd>The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.</dd>
     <dt>Maps to</dt><dd>Version control and code review (agile)</dd>
     <dt>Time</dt><dd>60 minutes</dd>
-    <dt>Prerequisites</dt><dd>A GitHub account, Connected Claude to GitHub once</dd>
     <dt>Scope</dt><dd>General</dd>
     <dt>Tags</dt><dd>github, git, team-setup</dd>
     <dt>Status</dt><dd>draft</dd>
@@ -50,6 +54,8 @@
     <dt>A private way in</dt><dd>Try the first pull request in a practice repo of your own before the session. Nobody sees it.</dd>
     <dt>A way out</dt><dd>If you're stuck for more than fifteen minutes, post in your team channel or pair with the mentor. Being stuck here is normal.</dd>
   </dl>
+  <h2>Related content</h2><p class="quiet">Recommended, never required. A prerequisite is the strongest link, kept for a hands-on step that can't be done without it. It does not stop anyone from attending.</p><ul class="related"><li><strong>Prerequisite.</strong> A GitHub account. The hands-on step can't be done without one</li><li><strong>Related.</strong> <a href="../intro-to-claude-in-context/">Intro to Claude in context</a>. A natural next step once your team has a shared repo</li></ul>
+  <h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. The pairings below are a proposal to confirm, not a final mapping.</p><dl class="fields"><dt>LRMI interactivityType</dt><dd>mixed, active</dd><dt>LRMI learningResourceType</dt><dd>Live guided workshop, Exercise <span class="quiet">(the value list is not chosen)</span></dd><dt>LRMI timeRequired</dt><dd>PT1H <span class="quiet">(ISO 8601 duration)</span></dd><dt>O*NET skill for "Working in a shared repo"</dt><dd>Programming</dd><dt>O*NET skill for "Reviewing a teammate's work"</dt><dd>Coordination</dd></dl>
   <div class="body">
 <p>Made-up example for the prototype, formed from made-up situation logs. Not reviewed.</p>
 <h3>Overview</h3>
@@ -74,6 +80,23 @@
 <li>The team setup notes in your Cycle's dashboard</li>
 </ul>
   </div>
+  <h2>Was this the right fit?</h2>
+  <p class="quiet">Your answer goes to a review queue. It does not change this module until someone reviews it. This is the feedback loop: over time it shows whether a module needs a different level, more reading or an exercise.</p>
+  <p id="fb-buttons">
+    <button class="btn secondary" type="button" data-fb="Right level">Right level</button>
+    <button class="btn secondary" type="button" data-fb="Too easy">Too easy</button>
+    <button class="btn secondary" type="button" data-fb="Too hard">Too hard</button>
+    <button class="btn secondary" type="button" data-fb="Needs more reading">Needs more reading</button>
+    <button class="btn secondary" type="button" data-fb="Needs a hands-on exercise">Needs a hands-on exercise</button>
+  </p>
+  <p id="fb-out" hidden><a class="btn" id="fb-issue" target="_blank" rel="noopener">Open the review-queue item as a GitHub issue</a></p>
+  <script>
+    document.querySelectorAll("#fb-buttons button").forEach((b) => b.addEventListener("click", () => {
+      const body = "Module: github-solo-to-team\nAnswer: " + b.dataset.fb + "\nWho you are (a role, never a name):\nWhat would have helped:\n";
+      document.getElementById("fb-issue").href = "https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/new?title=" + encodeURIComponent("Module feedback: GitHub, from working alone to working as a team, " + b.dataset.fb) + "&body=" + encodeURIComponent(body);
+      document.getElementById("fb-out").hidden = false;
+    }));
+  </script>
   <h2>Formed from</h2><p class="quiet">The situation logs this module grew from: what the problem was and what worked.</p><ul class="situations"><li><span class="meta">2026-11-02, logged by a mentor, 1:1</span><p><strong>The problem.</strong> A participant connected Claude to GitHub, but the team's repo didn't show up in the list. They'd been stuck for most of an evening.</p><p><strong>What worked.</strong> The repo belonged to the team's organization, and the GitHub app hadn't been installed there. We found the install page together and they did the rest.</p></li><li><span class="meta">2026-11-04, logged by a Poderator, 1:few</span><p><strong>The problem.</strong> Two teammates had been working alone in their own copies. When they tried to put their work together, pushes to main were rejected and they thought they'd broken something.</p><p><strong>What worked.</strong> Drawing the branch on a whiteboard, then each of them opening a pull request instead of pushing. I asked what they expected to happen before each step rather than doing it for them.</p></li><li><span class="meta">2026-11-06, logged by a participant, 1:few</span><p><strong>The problem.</strong> Our team had three open pull requests and nobody knew who was allowed to merge them, so nobody did.</p><p><strong>What worked.</strong> We agreed in the team channel that whoever didn't write it reviews and merges it. Took five minutes once someone asked.</p></li></ul>
   <p class="quiet edit"><a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/modules/github-solo-to-team.md">Edit this module on GitHub</a></p>
 </main>

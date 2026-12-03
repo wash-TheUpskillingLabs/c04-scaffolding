@@ -1,6 +1,6 @@
 # Taxonomy (starting set)
 
-A small starting set, per the PRD: tags and categories grow from use, and the Labs doesn't dictate them. Any module or situation can use a tag that isn't listed here. `node build.mjs` counts every tag in use and lists the new ones, so the pod can see which ones keep coming back and decide when a tag becomes a term. Who decides that is an open question (PRD, Open questions).
+A small starting set. Tags can emerge from use, and the Labs doesn't dictate them up front. A tag that isn't listed here is **emerging**: it can be used straight away, and an admin then approves it as a term, merges it into an existing one or declines it (the schema draft's "emerging" tags, and a Dec 3 decision, so the list doesn't overrun with near-duplicates like `github`, `GitHub` and `git-hub`). Who approves, how fast, and how someone asks for a new term are open, and a discussion point for the final product. `node build.mjs` counts every tag in use and lists the emerging ones awaiting approval.
 
 This file is Scaffolding's input to the taxonomy shared with Wayfinding and Front Door, not the final word.
 
@@ -41,5 +41,17 @@ These are starting points, not a fixed list. `build.mjs` warns, but does not fai
 | `stage` | `prep`, `during`, `after` |
 | `scale` | `1:1`, `1:few`, `1:cohort/public` |
 | `timing` | `before-attempt`, `when-stuck`, `after` |
-| `learner_stage` | `dependent`, `interested`, `involved`, `self-directed` |
 | `scope` | `general`, `cohort-specific` |
+| `form` | `reading`, `exercise`, `recording`, `live-workshop` (more than one allowed). Proposed to map to LRMI's interactivityType: expositive, active, mixed |
+| `home` (working name) | `national`, `regional`, `both` |
+| `relation` (for related content) | `prerequisite`, `background`, `go-deeper`, `related`, `other-format` |
+| `skill_type` | `technical`, `durable` (a test of a suggestion in issue #47) |
+| `source` | `invented`, `written-from` (then `source_note` says what from) |
+
+## Plain-words fields
+
+`who_its_for` and `recommended_experience` (shown as "Good to know", a working name) are plain sentences, not coded values. They are advice and never a gate. The old `learner_stage` values (dependent, interested, involved, self-directed) are a starting point for the words, not required.
+
+## Standards for portability (proposed)
+
+Authors write plain words. The build adds the standard term next to them on each module page, so a maintainer can check the mapping. LRMI (Dublin Core) is proposed for the kind of learning, time and alignment, and O*NET for skills. The O*NET skill names the build accepts are the ones on onetonline.org's skills list as read on Dec 3. Proposed, not decided.

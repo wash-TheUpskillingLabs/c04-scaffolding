@@ -25,6 +25,7 @@
 </header>
 <main class="wrap module">
   <img class="thumb-lg" src="../../thumbs/rapid-prototyping.svg" alt="">
+  <p class="review">Invented for the prototype. Not from a real workshop, and nobody has reviewed it.</p>
   <p class="review">Not yet reviewed. Nobody has checked this learning material yet, so treat it as a draft.</p>
   <h2>About this module</h2>
   <p class="quiet">The module's metadata, from the front matter of <code>modules/rapid-prototyping.md</code>.</p>
@@ -38,11 +39,14 @@
     <dt>Looking after it now</dt><dd>a builder in residence, an organizer</dd>
     <dt>Reviewed by</dt><dd>Not yet</dd>
     <dt>Timing</dt><dd>Before an attempt</dd>
-    <dt>Learner stage</dt><dd>involved, self-directed</dd>
+    <dt>Who it's for</dt><dd>People ready to test an idea with real people, who have shipped something before. <span class="quiet">Advice, not a gate.</span></dd>
+    <dt>Good to know <span class="quiet">(working name)</span></dt><dd>Git, Vercel and Supabase. <span class="quiet">Advice, not a gate.</span></dd>
+    <dt>Form</dt><dd>Live guided workshop, Exercise</dd>
+    <dt>Skills</dt><dd>Building a rough prototype <span class="quiet">(Technical)</span>, Watching what people do <span class="quiet">(Durable)</span></dd>
+    <dt>Home <span class="quiet">(working name)</span></dt><dd>National</dd>
     <dt>How support fades</dt><dd>A worked example is shown once at the start. After that, help only when someone asks.</dd>
     <dt>Maps to</dt><dd>Prototyping and usability testing (design thinking)</dd>
     <dt>Time</dt><dd>2 hours, plus three short tests</dd>
-    <dt>Prerequisites</dt><dd>Git, Vercel, Supabase</dd>
     <dt>Scope</dt><dd>General</dd>
     <dt>Tags</dt><dd>prototyping, vercel, supabase, research</dd>
     <dt>Status</dt><dd>draft</dd>
@@ -50,6 +54,8 @@
     <dt>A private way in</dt><dd>Build it on your own branch with made-up data. Nobody sees it until you share the link.</dd>
     <dt>A way out</dt><dd>A prototype that confused all three people is a finding, not a failure. Write down what they did and stop there.</dd>
   </dl>
+  <h2>Related content</h2><p class="quiet">Recommended, never required. A prerequisite is the strongest link, kept for a hands-on step that can't be done without it. It does not stop anyone from attending.</p><ul class="related"><li><strong>Background.</strong> <a href="../github-solo-to-team/">GitHub, from working alone to working as a team</a>. Git and pull requests are assumed</li><li><strong>Related.</strong> <a href="../design-thinking-ten-steps/">Design thinking in ten steps</a>. Where prototyping sits in the wider process</li></ul>
+  <h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. The pairings below are a proposal to confirm, not a final mapping.</p><dl class="fields"><dt>LRMI interactivityType</dt><dd>mixed, active</dd><dt>LRMI learningResourceType</dt><dd>Live guided workshop, Exercise <span class="quiet">(the value list is not chosen)</span></dd><dt>LRMI timeRequired</dt><dd>PT2H <span class="quiet">(ISO 8601 duration)</span></dd><dt>O*NET skill for "Building a rough prototype"</dt><dd>Technology Design</dd><dt>O*NET skill for "Watching what people do"</dt><dd>Social Perceptiveness</dd></dl>
   <div class="body">
 <p>Made-up example for the prototype. Not formed from logged situations, so it shows a module written from a past workshop instead. Not reviewed.</p>
 <h3>Overview</h3>
@@ -68,6 +74,23 @@
 <li>Vercel and Supabase starter guides</li>
 </ul>
   </div>
+  <h2>Was this the right fit?</h2>
+  <p class="quiet">Your answer goes to a review queue. It does not change this module until someone reviews it. This is the feedback loop: over time it shows whether a module needs a different level, more reading or an exercise.</p>
+  <p id="fb-buttons">
+    <button class="btn secondary" type="button" data-fb="Right level">Right level</button>
+    <button class="btn secondary" type="button" data-fb="Too easy">Too easy</button>
+    <button class="btn secondary" type="button" data-fb="Too hard">Too hard</button>
+    <button class="btn secondary" type="button" data-fb="Needs more reading">Needs more reading</button>
+    <button class="btn secondary" type="button" data-fb="Needs a hands-on exercise">Needs a hands-on exercise</button>
+  </p>
+  <p id="fb-out" hidden><a class="btn" id="fb-issue" target="_blank" rel="noopener">Open the review-queue item as a GitHub issue</a></p>
+  <script>
+    document.querySelectorAll("#fb-buttons button").forEach((b) => b.addEventListener("click", () => {
+      const body = "Module: rapid-prototyping\nAnswer: " + b.dataset.fb + "\nWho you are (a role, never a name):\nWhat would have helped:\n";
+      document.getElementById("fb-issue").href = "https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/new?title=" + encodeURIComponent("Module feedback: Rapid prototyping on Vercel and Supabase, " + b.dataset.fb) + "&body=" + encodeURIComponent(body);
+      document.getElementById("fb-out").hidden = false;
+    }));
+  </script>
   <h2>Formed from</h2><p class="quiet">No logged situations yet. This module was written from a past workshop.</p>
   <p class="quiet edit"><a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/modules/rapid-prototyping.md">Edit this module on GitHub</a></p>
 </main>

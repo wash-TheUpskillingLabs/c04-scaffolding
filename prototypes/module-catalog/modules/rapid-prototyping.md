@@ -13,11 +13,21 @@ reviewed_by:
 reviewed_on:
 learning_outcome: Turn a frame into a rough prototype, deploy it to a preview link, and write down what three people did with it.
 timing: [before-attempt]
-learner_stage: [involved, self-directed]
 support_fades: A worked example is shown once at the start. After that, help only when someone asks.
 maps_to: Prototyping and usability testing (design thinking)
 time: 2 hours, plus three short tests
-prerequisites: [Git, Vercel, Supabase]
+time_minutes: 120
+who_its_for: People ready to test an idea with real people, who have shipped something before.
+recommended_experience: Git, Vercel and Supabase.
+form: [live-workshop, exercise]
+related_content:
+  - background | github-solo-to-team | Git and pull requests are assumed
+  - related | design-thinking-ten-steps | Where prototyping sits in the wider process
+skills:
+  - Building a rough prototype | technical | Technology Design
+  - Watching what people do | durable | Social Perceptiveness
+home: national
+source: invented
 scope: general
 validated:
 tags: [prototyping, vercel, supabase, research]

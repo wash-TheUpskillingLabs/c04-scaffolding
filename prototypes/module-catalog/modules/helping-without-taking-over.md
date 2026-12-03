@@ -13,11 +13,20 @@ reviewed_by:
 reviewed_on:
 learning_outcome: When someone is stuck, ask what they tried and what they expect, give them time, and step in only with the smallest hint.
 timing: [before-attempt]
-learner_stage: [involved]
 support_fades: Practised in pairs with role-play, then used for real with a short log afterward.
 maps_to: Coaching, productive struggle
 time: 40 minutes
-prerequisites: []
+time_minutes: 40
+who_its_for: Mentors and Poderators, including people new to the role.
+recommended_experience: 
+form: [live-workshop, exercise]
+related_content:
+  - background | https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/4 | The research on productive struggle behind asking and waiting
+skills:
+  - Helping without solving it for them | durable | Instructing
+  - Giving time and a small hint | durable | Social Perceptiveness
+home: national
+source: invented
 scope: general
 validated:
 tags: [helping, facilitation]

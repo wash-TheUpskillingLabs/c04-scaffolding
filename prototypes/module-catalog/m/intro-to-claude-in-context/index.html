@@ -25,6 +25,7 @@
 </header>
 <main class="wrap module">
   <img class="thumb-lg" src="../../thumbs/intro-to-claude-in-context.svg" alt="">
+  <p class="review">Invented for the prototype. Not from a real workshop, and nobody has reviewed it.</p>
   <p class="review">Not yet reviewed. Nobody has checked this learning material yet, so treat it as a draft.</p>
   <h2>About this module</h2>
   <p class="quiet">The module's metadata, from the front matter of <code>modules/intro-to-claude-in-context.md</code>.</p>
@@ -38,11 +39,14 @@
     <dt>Looking after it now</dt><dd>a C04 maintainer, a builder in residence</dd>
     <dt>Reviewed by</dt><dd>Not yet</dd>
     <dt>Timing</dt><dd>When stuck, After an attempt</dd>
-    <dt>Learner stage</dt><dd>interested, involved</dd>
+    <dt>Who it's for</dt><dd>People who have used GitHub and are starting to build with Claude. <span class="quiet">Advice, not a gate.</span></dd>
+    <dt>Good to know <span class="quiet">(working name)</span></dt><dd>Being able to open a pull request. <span class="quiet">Advice, not a gate.</span></dd>
+    <dt>Form</dt><dd>Live guided workshop, Exercise</dd>
+    <dt>Skills</dt><dd>Asking an AI for one change at a time <span class="quiet">(Technical)</span>, Checking what the AI did <span class="quiet">(Durable)</span></dd>
+    <dt>Home <span class="quiet">(working name)</span></dt><dd>National</dd>
     <dt>How support fades</dt><dd>After the first change, the helper only asks questions. By the third, the participant works alone.</dd>
     <dt>Maps to</dt><dd>Pair programming</dd>
     <dt>Time</dt><dd>45 minutes</dd>
-    <dt>Prerequisites</dt><dd>GitHub, from working alone to working as a team</dd>
     <dt>Scope</dt><dd>Cohort-specific</dd>
     <dt>Tags</dt><dd>claude, prompting</dd>
     <dt>Status</dt><dd>draft</dd>
@@ -50,6 +54,8 @@
     
     
   </dl>
+  <h2>Related content</h2><p class="quiet">Recommended, never required. A prerequisite is the strongest link, kept for a hands-on step that can't be done without it. It does not stop anyone from attending.</p><ul class="related"><li><strong>Prerequisite.</strong> <a href="../github-solo-to-team/">GitHub, from working alone to working as a team</a>. Claude works from your repo, so you need to be able to open a pull request</li><li><strong>Go deeper.</strong> <a href="../rapid-prototyping/">Rapid prototyping on Vercel and Supabase</a>. Put a small change in front of real people</li></ul>
+  <h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. The pairings below are a proposal to confirm, not a final mapping.</p><dl class="fields"><dt>LRMI interactivityType</dt><dd>mixed, active</dd><dt>LRMI learningResourceType</dt><dd>Live guided workshop, Exercise <span class="quiet">(the value list is not chosen)</span></dd><dt>LRMI timeRequired</dt><dd>PT45M <span class="quiet">(ISO 8601 duration)</span></dd><dt>O*NET skill for "Asking an AI for one change at a time"</dt><dd>Programming</dd><dt>O*NET skill for "Checking what the AI did"</dt><dd>Judgment and Decision Making</dd></dl>
   <div class="body">
 <p>Made-up example for the prototype, formed from made-up situation logs. Not reviewed. C04 uses Claude. Whether other coding agents are allowed is open.</p>
 <h3>Overview</h3>
@@ -68,6 +74,23 @@
 <li>Your Cycle's &quot;Work with Claude&quot; links in the pod README</li>
 </ul>
   </div>
+  <h2>Was this the right fit?</h2>
+  <p class="quiet">Your answer goes to a review queue. It does not change this module until someone reviews it. This is the feedback loop: over time it shows whether a module needs a different level, more reading or an exercise.</p>
+  <p id="fb-buttons">
+    <button class="btn secondary" type="button" data-fb="Right level">Right level</button>
+    <button class="btn secondary" type="button" data-fb="Too easy">Too easy</button>
+    <button class="btn secondary" type="button" data-fb="Too hard">Too hard</button>
+    <button class="btn secondary" type="button" data-fb="Needs more reading">Needs more reading</button>
+    <button class="btn secondary" type="button" data-fb="Needs a hands-on exercise">Needs a hands-on exercise</button>
+  </p>
+  <p id="fb-out" hidden><a class="btn" id="fb-issue" target="_blank" rel="noopener">Open the review-queue item as a GitHub issue</a></p>
+  <script>
+    document.querySelectorAll("#fb-buttons button").forEach((b) => b.addEventListener("click", () => {
+      const body = "Module: intro-to-claude-in-context\nAnswer: " + b.dataset.fb + "\nWho you are (a role, never a name):\nWhat would have helped:\n";
+      document.getElementById("fb-issue").href = "https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/new?title=" + encodeURIComponent("Module feedback: Intro to Claude in context, " + b.dataset.fb) + "&body=" + encodeURIComponent(body);
+      document.getElementById("fb-out").hidden = false;
+    }));
+  </script>
   <h2>Formed from</h2><p class="quiet">The situation logs this module grew from: what the problem was and what worked.</p><ul class="situations"><li><span class="meta">2026-11-05, logged by a participant, 1:1</span><p><strong>The problem.</strong> I was told to &quot;ask the AI,&quot; but I didn't know what to ask, and the answers were about a different project than mine.</p><p><strong>What worked.</strong> A teammate showed me how to give Claude the repo and our README first, then ask one question at a time. Working through it together helped more than asking alone.</p></li><li><span class="meta">2026-11-08, logged by a mentor, 1:few</span><p><strong>The problem.</strong> Two participants asked Claude to &quot;fix the page&quot; and it rewrote far more than they wanted. They didn't know how to get back to what they had.</p><p><strong>What worked.</strong> Asking for one small change at a time, and reading the diff before accepting it. We also found their last commit, which got them back.</p></li></ul>
   <p class="quiet edit"><a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/modules/intro-to-claude-in-context.md">Edit this module on GitHub</a></p>
 </main>

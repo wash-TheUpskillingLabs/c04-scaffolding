@@ -13,11 +13,21 @@ reviewed_by:
 reviewed_on:
 learning_outcome: Open a branch, make a pull request, review a teammate's, and merge it, without help.
 timing: [before-attempt, when-stuck]
-learner_stage: [dependent, interested]
 support_fades: The mentor drives the first pull request on screen, the team does the second with the mentor watching, and the third alone.
 maps_to: Version control and code review (agile)
 time: 60 minutes
-prerequisites: [A GitHub account, Connected Claude to GitHub once]
+time_minutes: 60
+who_its_for: People new to GitHub, or who have only used it alone.
+recommended_experience: A GitHub account, and Claude connected to GitHub once.
+form: [live-workshop, exercise]
+related_content:
+  - prerequisite | A GitHub account | The hands-on step can't be done without one
+  - related | intro-to-claude-in-context | A natural next step once your team has a shared repo
+skills:
+  - Working in a shared repo | technical | Programming
+  - Reviewing a teammate's work | durable | Coordination
+home: national
+source: invented
 scope: general
 validated: GitHub training is validated by the Labs as needed to join the ecosystem.
 tags: [github, git, team-setup]

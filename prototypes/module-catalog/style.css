@@ -78,3 +78,12 @@ pre { background:#fff; border:1px solid var(--rule); border-radius:var(--r); pad
 footer { background:var(--navy); color:var(--on-dark-2); font-size:15px; line-height:24px; padding:28px 0 32px; margin-top:56px; }
 footer p { margin:0; }
 [hidden] { display:none !important; }
+.banner { background:rgba(255,255,255,.12); border-radius:var(--r); padding:10px 14px; margin:16px 0 0; max-width:62ch; }
+.shown { border:1px solid rgba(0,0,0,.15); border-radius:var(--r); padding:8px 14px 10px; margin:16px 0 4px; }
+.shown legend { font-size:14px; color:var(--on-paper-2); padding:0 6px; }
+.chk { display:inline-block; margin:2px 14px 2px 0; font-size:15px; }
+.tag-src { display:inline-block; font-size:13px; font-weight:500; line-height:20px; padding:0 8px; border-radius:10px; background:rgba(207,171,103,.25); vertical-align:middle; }
+.tag-src.real { background:rgba(0,148,160,.18); }
+ul.related { padding-left:20px; }
+.chk { display:inline-flex; align-items:center; gap:6px; }
+.chk input { width:auto; margin:0; }

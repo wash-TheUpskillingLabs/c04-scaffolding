@@ -1,8 +1,10 @@
 # Module catalog (prototype)
 
+> **Version 2, current thinking as of Dec 3, 2026.** A version to react to, not a finished design. It follows the PRD as it stood on Dec 3: cards recommend and never gate, related content replaces prerequisites, tags can emerge and then get approved, and each module has a feedback prompt that goes to a review queue. Version 1 was a quick first pass and carried little weight. The Thinking tab in the page lists what is decided, what is a working name, and what is only proposed.
+
 A rough probe of the PRD "[A Bottom-Up Module Catalog for The Upskilling Labs](PRD.md)" (draft of Nov 14, 2026). Help given in one situation gets logged in a few lines. Modules form around the situations that keep coming back. Each module is one Markdown file with a standard structure and a review of the learning material. Keeping it current runs through an open queue that anyone with permission can pick items up from (schema draft, proposal 10), not through named maintainers. The catalog lists each module as a card.
 
-**Mostly made-up data.** Every module and most situation logs here are invented for the prototype, and none has been reviewed. They're shaped like the situations in the PRD (the GitHub connector, "ask the AI," a mentor solving it for someone). Two situation logs (Nov 25) are drawn from a real interview ([#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42)), told by the participant, with names taken out; each says so.
+**Mostly made-up data.** Four of the five modules and most situation logs here are invented for the prototype (each page says so). The fifth, *Design thinking in ten steps*, is written from a real Cycle 3 guide in `research/c03-civics-elections/guides/` and says so; it is not from the Labs' design thinking workshops, whose materials are not in the repo. Every module's source is a Must field (`source`), and none has been reviewed. They're shaped like the situations in the PRD (the GitHub connector, "ask the AI," a mentor solving it for someone). Two situation logs (Nov 25) are drawn from a real interview ([#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42)), told by the participant, with names taken out; each says so.
 
 Open it at `/prototypes/module-catalog/` on the pod site, or open `index.html` straight from disk.
 
@@ -37,7 +39,9 @@ It validates every module and situation, then writes `catalog.js`, a page for ea
 
 The build fails, and writes nothing, when a module:
 
-- leaves a Must metadata field empty (kind, output, stage, scale, delivered by, learning outcome, title, summary, status)
+- leaves a Must metadata field empty (kind, output, stage, scale, delivered by, learning outcome, title, summary, status, source)
+- still uses `learner_stage` or `prerequisites`, which Dec 3 replaced with `who_its_for` and `related_content`
+- says `source: written-from` without a `source_note`
 - uses a metadata field that would make it required or graded (`required`, `mandatory`, `grade`, `score`, `credential`)
 - is marked `stable` with nobody in `reviewed_by`
 - sets up an attempt before the explanation (`timing: before-attempt`) without a `private_way_in` and a `way_out` (#5)
@@ -47,7 +51,11 @@ Values outside the starting set are only warnings, because the taxonomy is meant
 
 ## Choices to check
 
-- **The card is a view, not part of a module.** The metadata belongs to the module. The card shows six metadata fields (kind, output, stage, scale, who runs it, review status), plus the title, summary and thumbnail. Which six is a guess for testers to correct.
+- **The card is a view, not part of a module.** The metadata belongs to the module. The card shows a default set of fields plus the title, summary and thumbnail, and a row of checkboxes above the cards switches each field on or off, so testers can say which ones they would use. The defaults are a guess for testers to correct. Home is off by default because whether learners should see it is open.
+- **Plain words, then standard terms.** Authors write plain words. Each module page shows a proposed mapping to LRMI (kind of learning, time) and O*NET (skills) for a maintainer to check. The pairings are a proposal, not a decision.
+- **Working names.** "Good to know" (the second recommended field) and "Home" can change.
+- **Skills as technical or durable** tests a suggestion from issue #47. It is not decided.
+- **Feedback prompt.** "Was this the right fit?" on each module page opens a prefilled GitHub issue as the review-queue item. It never edits a module.
 - **"Recurring" means two or more situations sharing a tag with no module.** That is a display rule, not a decision. When repeated help becomes a module, and who decides, is still open.
 - **Situation logs as GitHub issues.** The log form opens a prefilled `Situation:` issue. Where logs really live is Front Door's lane.
 - **Thumbnails are SVG.** Most link previews need PNG or JPG for `og:image`, so a real release would render PNGs.

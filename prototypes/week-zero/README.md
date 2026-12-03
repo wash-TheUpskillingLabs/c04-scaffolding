@@ -30,7 +30,7 @@ Most first-timers will answer **"What's that?"** to the pull request statement, 
 
 > TODO(human): three lines, in your words.
 >
-> 1. **Set the scene.** Who they're pretending to be, and what just happened.
+> 1. **Set the scene.** Builder's notes (Dec 3): they pretend they've just signed up. An email says the Cycle starts in a week. *(Still to write as one spoken sentence.)*
 > 2. **Hand it over.** Then say nothing while they use it. Watch where they pause, what they skip, and what they pick.
 > 3. **Debrief right away.** What did you expect? What surprised you? What would you do next?
 

@@ -159,7 +159,7 @@ const FIELDS = [
   { id: "skills", label: "Skills", on: false, html: (m) => (m.skill_list || []).map((k) => `${esc(k.name)} (${esc(label("skill_type", k.type))})`).join(", ") },
   { id: "home", label: "Home (working name)", on: false, html: (m) => esc(label("home", m.home)) },
   { id: "run", label: "Run by", on: true, html: (m) => esc(m.delivered_by) },
-  { id: "quality", label: "Quality", on: true, html: (m) => `${m.reviewed_by ? `Reviewed by ${esc(m.reviewed_by)}` : `<span class="flag">Not yet reviewed</span>`}. Status ${esc(m.status)}.` },
+  { id: "quality", label: "Reviewed", on: true, html: (m) => `${m.reviewed_by ? `Reviewed by ${esc(m.reviewed_by)}` : `<span class="flag">Not yet reviewed</span>`}. Status ${esc(m.status)}.` },
 ];
 $("shown").insertAdjacentHTML("beforeend", FIELDS.map((f) => `<label class="chk"><input type="checkbox" data-field="${f.id}" ${f.on ? "checked" : ""}> ${esc(f.label)}</label>`).join(" "));
 $("shown").addEventListener("change", (e) => { const f = FIELDS.find((x) => x.id === e.target.dataset.field); if (f) { f.on = e.target.checked; render(); } });

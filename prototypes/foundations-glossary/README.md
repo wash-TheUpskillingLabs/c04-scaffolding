@@ -1,6 +1,6 @@
 # Foundations Glossary
 
-A rough probe: the words an Upskiller hears in their first week, grouped into six tiles. Tap a tile to see its words, each with a plain definition, an everyday comparison, an analogy picture and a screenshot slot. Made-up examples only.
+A rough probe: the words an Upskiller hears in their first week, grouped into six tiles. Tap a tile to see its words, then tap a word to open it: a plain definition, an everyday comparison, a line drawing of the comparison, and a mocked-up screen showing where you'll see it. Each word someone opens asks: "What's most helpful for you?" (the definition, the analogy, the visual, or none of the above), and answers "Got it, thanks!" Made-up examples only.
 
 ## The one question
 
@@ -33,7 +33,8 @@ Note added when writing this down: the core four tile comes first and says "if y
 ## Deliberate choices and what's left out
 
 - **All ~45 terms are included.** The builder chose this. Trade-off: if the person seems lost, it may be the amount of content rather than the definitions.
-- **Pictures are placeholders.** Emoji stand in for analogy images, and dashed boxes describe screenshots that aren't taken yet.
+- **Pictures are drawn, not photographed.** Line drawings for each analogy, and mocked-up screens with invented names (`garden-pod`, `sam-k`, `river-j`) instead of real screenshots, so no real names or accounts appear. Screens for tools we haven't seen closely (OLOS, Learning Log) are marked "simplified." Person words (Poderator, Mentor and so on) have no screen.
+- **The question appears only inside words someone opens**, so the words they open are a signal too. It's self-report: people are often wrong about what helped. Pair it with watching. Answers aren't saved; note them as you watch.
 - **Left out:** search, the pre-assessment quiz, the AI tutor and the rest of the Foundations Toolkit. Each of those is a separate prototype with its own question.
 - **Unchecked claim:** "Past participants switched between AI tools mid-project" rests on one person (#42).
 

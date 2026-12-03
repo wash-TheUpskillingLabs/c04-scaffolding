@@ -268,7 +268,7 @@ Dates from the README, which C04, an internal Cycle, follows informally, plus on
 | Mon Nov 23 | First release, used by at least three people |
 | Thu Nov 26 | Calendar midpoint (Thanksgiving). Gersick's teams changed approach here (#12), so plan a check-in near it. |
 | Mon Nov 30 | Second release, changed by user feedback |
-| Thu Dec 3 | Hard date (pod maintainer, Nov 25). Evening meeting: the PRD and the updated prototype are expected to be reviewed between 6:30 and 8:00. The agenda does not name them, so what is due is still not certain. |
+| Thu Dec 3 | Hard date (pod maintainer, Nov 25). Progress check-in at the evening meeting: the agenda has an update on the internal build cycle (6:30 to 7:00). The PRD and the updated prototype are expected to be reviewed between 6:30 and 8:00, though the agenda does not name them. |
 | Mon Dec 7 | Final release, written account, January maintainer named, pull request to OLOS |
 | Tue Dec 8 | Teach-back and ship (hard date) |
 

@@ -15,6 +15,12 @@ From the PRD and the schema draft:
 7. **Approval before publishing**, and the upkeep queue (schema draft, proposal 10).
 8. **Free or sponsored** for a volunteer-led nonprofit.
 
+Suggested in [issue #47](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/47), not decided:
+
+9. **Taxonomy control.** Can the system keep an approved list of terms, so editors choose a term instead of typing their own?
+10. **How small reuse goes.** Can a single activity be reused and tagged, or only a whole module?
+11. **Accessibility,** for volunteers editing and for learners using the content.
+
 ## Options
 
 | Option | How it's free or sponsored (claimed) | How permissions work (claimed) | Against the needs above |

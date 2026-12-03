@@ -1,4 +1,4 @@
-# Week 0 Glossary
+# Foundations Glossary
 
 A rough probe: the words an Upskiller hears in their first week, grouped into six tiles. Tap a tile to see its words, each with a plain definition, an everyday comparison, an analogy picture and a screenshot slot. Made-up examples only.
 

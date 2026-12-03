@@ -153,8 +153,11 @@ const CHOICES = ["I can", "Not sure", "What's that?"];
 // Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
 const PERSONAS = {
   // Explorer theme, chosen by the builder (Dec 3). Next steps still TODO(human).
-  A: { name: "The Solo Explorer", line: "You can find your own way. You're ready to travel with a crew.", next: "[One possible next step]" },
-  B: { name: "[Persona name]", line: "[One encouraging sentence]", next: "[One possible next step]" }, // TODO(human): Working with AI
+  A: { name: "The Solo Explorer", line: "You can find your own way and are ready to travel with a crew.", next: "Next step: Use GitHub to help the crew keep its map together." },
+  B: { name: "Partnering with a New Guide", line: "You've got a guide who knows a lot.", next: "Next: learning what to tell it so it takes you where you want to go." }, // TODO(human): the name had "???" after it. Keep it?
+  // Fifth persona, for someone who answers "I can" to every statement (builder's idea, Dec 3).
+  // TODO(human): the name and sentence. Builder's meaning: "you've mastered all the foundational skills."
+  ALL: { name: "[Persona name]", line: "You've mastered all the foundational skills.", next: "[One possible next step]" },
   C: { name: "The Packer", line: "Good explorers check their bags before they leave. A few quick setups and you're ready.", next: "[One possible next step]" },
   D: { name: "The New Arrival", line: "Every new place has its own language. A few words and you'll get around fine.", next: "[One possible next step]" },
 };
@@ -203,11 +206,12 @@ $("done").onclick = () => {
   // The area with the most "What's that?", then most "Not sure" (ties: the first one).
   const gapArea = Object.keys(AREAS).sort((x, y) =>
     (count[y].whatsThat - count[x].whatsThat) || (count[y].notSure - count[x].notSure))[0];
-  const p = PERSONAS[gapArea];
+  const allCan = Object.values(answers).every((v) => v === "I can");
+  const p = allCan ? PERSONAS.ALL : PERSONAS[gapArea];
   $("persona").textContent = p.name;
   $("line").textContent = p.line;
   $("next").textContent = p.next;
-  window.gapArea = gapArea;
+  window.gapArea = allCan ? "ALL" : gapArea;
 
   // Offer every statement they didn't mark "I can".
   const sel = $("gap");
@@ -228,7 +232,7 @@ $("save").onclick = () => {
     "Answers:",
     ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
     `Totals: ${tally["I can"]} I can, ${tally["Not sure"]} Not sure, ${tally["What's that?"]} What's that?`,
-    `Persona shown: ${AREAS[window.gapArea]}`,
+    `Persona shown: ${window.gapArea === "ALL" ? "all I can" : AREAS[window.gapArea]}`,
     `Picked: ${$("gap").value === "" ? "(none)" : STATEMENTS[$("gap").value].text}`,
     `Goal: ${$("goal").value || "(blank)"}`,
     `When: ${$("when").value || "(none)"}`,

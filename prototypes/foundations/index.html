@@ -121,12 +121,13 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 </main>
 <script>
 // The statements, chosen by the builder (Dec 1).
-// GitHub: from #23, #29, #39 and #42. AI context: from the volunteer organizer's Week 0 doc.
+// GitHub, split into "on your own" (A) and "with a team" (T) by the builder (Dec 4): from #23, #29, #39 and #42. AI context: from the volunteer organizer's Week 0 doc.
 // Luma and Slack: setup, from the Week 0 doc; Luma also from #42 ("I don't think everyone probably knew to [go on] Luma").
 // Tech terms: "what is shipping?" from #23.
 // TODO(human): the area names and which statement goes in which area. The grouping below is a first pass by Claude.
 const AREAS = {
-  A: "GitHub and teamwork",
+  A: "GitHub on your own",
+  T: "GitHub with a team",
   B: "Working with AI",
   C: "Getting set up",
   D: "Tech words",
@@ -135,7 +136,7 @@ const STATEMENTS = [
   { area: "A", text: "I can explain to a friend what a pull request is" },
   { area: "A", text: "I can connect Claude to GitHub" },
   { area: "A", text: "I can create a branch" },
-  { area: "A", text: "I can get my teammates' work into one shared repo" },
+  { area: "T", text: "I can get my teammates' work into one shared repo" },
   { area: "B", text: "I can give an AI tool enough context to get a useful first answer" },
   { area: "C", text: "I can register for an event in Luma" },
   { area: "C", text: "I can join a channel on Slack" },
@@ -151,7 +152,11 @@ const CHOICES = ["I can", "I've heard of it", "What's that?"];
 // Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
 const PERSONAS = {
   // Explorer theme. Names, sentences and next steps by the builder (Dec 3).
-  A: { name: "The Solo Explorer", line: "You can find your own way and are ready to travel with a crew.", next: "Next step: Use GitHub to help the crew keep its map together." },
+  // TODO(human): the persona for someone new to GitHub, even on their own. Name, sentence and next step.
+  A: { name: "[New to GitHub persona]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+  // The Solo Explorer: knows GitHub on their own, not yet with a team (builder's definition, Dec 4).
+  // TODO(human): the builder flagged that this sentence sounds finished. Rewrite with have, gap, step.
+  T: { name: "The Solo Explorer", line: "You can find your own way and are ready to travel with a crew.", next: "Next step: Use GitHub to help the crew keep its map together." },
   B: { name: "The Scout", line: "Scouts ask questions and bring back what they find.", next: "Next step: practice asking AI one clear question with the context it needs." },
   // Fifth persona, for someone who answers "I can" to every statement (builder's idea, Dec 3).
   ALL: { name: "The Trail Guide", line: "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path.", next: "Next step: Offer to explain one thing to someone newer. Teaching it is the best test that you know it." },
@@ -196,9 +201,11 @@ $("done").onclick = () => {
   });
 
   // The area with the biggest share of gaps, so bigger areas don't win just for being bigger.
-  // TODO(human): ties. For now a tie goes to the first area in AREAS (GitHub and teamwork).
+  // TODO(human): ties. For now a tie goes to the first area in AREAS (GitHub on your own).
+  // The Solo Explorer (T) only shows when every "on your own" answer is "I can", so its name is true (follows from the builder's definition).
   const share = (a) => count[a].gaps / count[a].total;
-  const gapArea = Object.keys(AREAS).sort((x, y) => share(y) - share(x))[0];
+  const candidates = Object.keys(AREAS).filter((a) => !(a === "T" && count.A.gaps > 0));
+  const gapArea = candidates.sort((x, y) => share(y) - share(x))[0];
   const allCan = Object.values(answers).every((v) => v === "I can");
   const p = allCan ? PERSONAS.ALL : PERSONAS[gapArea];
   $("persona").textContent = p.name;

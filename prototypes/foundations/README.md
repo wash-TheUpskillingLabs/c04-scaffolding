@@ -34,9 +34,25 @@ Settled Dec 4, before any showing: the middle answer is now "I've heard of it" (
 
 Every answer that isn't "I can" is a gap. "I've heard of it" and "What's that?" count the same. Each area's gaps are divided by its number of statements, and the area with the biggest share gives the persona.
 
+Which statement goes in which area, and which persona each area leads to:
+
+| # | Statement | Area | Persona if this area has the biggest share of gaps |
+|---|---|---|---|
+| 1 | I can explain to a friend what a pull request is | GitHub on your own | The Trailhead Explorer |
+| 2 | I can connect Claude to GitHub | GitHub on your own | The Trailhead Explorer |
+| 3 | I can create a branch | GitHub on your own | The Trailhead Explorer |
+| 4 | I can get my teammates' work into one shared repo | GitHub with a team | The Solo Explorer (only if 1 to 3 are all "I can") |
+| 5 | I can give an AI tool enough context to get a useful first answer | Working with AI | The Scout |
+| 6 | I can register for an event in Luma | Getting set up | The Packer |
+| 7 | I can join a channel on Slack | Getting set up | The Packer |
+| 8 | I can explain to a friend what "to ship something" means | Tech words | The New Arrival |
+| 9 | I can explain to a friend what a repo (repository) is | Tech words | The New Arrival |
+| 10 | I can explain to a friend the difference between front end and back end | Tech words | The New Arrival |
+| | "I can" on all ten | All | The Trail Guide |
+
 | Persona | Area (statements) | Shown when | Sentence | Next step |
 |---|---|---|---|---|
-| The Trailhead Explorer | GitHub on your own (pull request, connect Claude, branch) | GitHub on your own has the biggest share of gaps. Also wins every tie, including "I've heard of it" on all ten. | "You're at the start of the trail, and everyone begins here. First, get your logbook." | "Make a GitHub account and save one small thing to it." |
+| The Trailhead Explorer | GitHub on your own (pull request, connect Claude, branch) | GitHub on your own has the biggest share of gaps. Also wins every tie, including "I've heard of it" on all ten. | "You're at the start of the trail, and everyone begins here. First, get your logbook. (GitHub keeps a record of every change you make, like a logbook.)" | "Make a GitHub account and save one small thing to it." |
 | The Solo Explorer | GitHub with a team (shared repo) | All three "on your own" GitHub answers are "I can", and the team statement is the biggest gap. | "You can find your own way and keep your own log. Traveling with a crew means one logbook for everyone. (GitHub keeps a record of every change you make, like a logbook.)" | "Learn how a crew adds its entries to one shared repo." |
 | The Scout | Working with AI (give AI enough context) | The AI statement is a gap, and no area has a bigger share. With one statement, a single gap makes it 100%. | "Scouts ask questions and bring back what they find." | "Practice asking AI one clear question with the context it needs." |
 | The Packer | Getting set up (Luma, Slack) | Getting set up has the biggest share of gaps. | "Good explorers check their bags before they leave. A few quick setups and you're ready." | "Join one channel on Slack and RSVP to one event on Luma, so you're packed before Week 1." |

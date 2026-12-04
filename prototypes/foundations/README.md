@@ -24,7 +24,9 @@ Three first-time upskillers: people with little or no technical background who h
 
 Most first-timers will answer **"What's that?"** to the pull request statement, and they'll mark **about 5 of 10** statements as not known.
 
-> TODO(human): the list went to 8 statements, then back to 10 (Dec 1), so the number stands. Say whether "not known" counts only "What's that?", or "Not sure" too. Decide before the first showing, not after. Keep the line above as written, so the change is on the record.
+Settled Dec 4, before any showing: the middle answer is now "I've heard of it" (it was "Not sure"). **"Not known" means "I've heard of it" or "What's that?"**, since neither is "I can." The list went to 8 statements and back to 10, so "about 5 of 10" stands.
+
+> TODO(human): out of three people, how many will pick "Yes, before I join a team"?
 
 ## The script
 

@@ -121,12 +121,13 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 </main>
 <script>
 // The statements, chosen by the builder (Dec 1).
-// GitHub: from #23, #29, #39 and #42. AI context: from the volunteer organizer's Week 0 doc.
+// GitHub, split into "on your own" (A) and "with a team" (T) by the builder (Dec 4): from #23, #29, #39 and #42. AI context: from the volunteer organizer's Week 0 doc.
 // Luma and Slack: setup, from the Week 0 doc; Luma also from #42 ("I don't think everyone probably knew to [go on] Luma").
 // Tech terms: "what is shipping?" from #23.
 // TODO(human): the area names and which statement goes in which area. The grouping below is a first pass by Claude.
 const AREAS = {
-  A: "GitHub and teamwork",
+  A: "GitHub on your own",
+  T: "GitHub with a team",
   B: "Working with AI",
   C: "Getting set up",
   D: "Tech words",
@@ -135,7 +136,7 @@ const STATEMENTS = [
   { area: "A", text: "I can explain to a friend what a pull request is" },
   { area: "A", text: "I can connect Claude to GitHub" },
   { area: "A", text: "I can create a branch" },
-  { area: "A", text: "I can get my teammates' work into one shared repo" },
+  { area: "T", text: "I can get my teammates' work into one shared repo" },
   { area: "B", text: "I can give an AI tool enough context to get a useful first answer" },
   { area: "C", text: "I can register for an event in Luma" },
   { area: "C", text: "I can join a channel on Slack" },
@@ -144,13 +145,17 @@ const STATEMENTS = [
   { area: "D", text: "I can explain to a friend what a repo (repository) is" },
   { area: "D", text: "I can explain to a friend the difference between front end and back end" },
 ];
-const CHOICES = ["I can", "Not sure", "What's that?"];
+// Middle answer renamed from "Not sure" (builder, Dec 4).
+const CHOICES = ["I can", "I've heard of it", "What's that?"];
 
 // The result is a persona, chosen by the builder (Dec 1). One per gap area: the area with the most "What's that?".
 // Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
 const PERSONAS = {
   // Explorer theme. Names, sentences and next steps by the builder (Dec 3).
-  A: { name: "The Solo Explorer", line: "You can find your own way and are ready to travel with a crew.", next: "Next step: Use GitHub to help the crew keep its map together." },
+  // New to GitHub, even on their own. Logbook metaphor (builder, Dec 4).
+  A: { name: "The Trailhead Explorer", line: "You're at the start of the trail, and everyone begins here. First, get your logbook.", next: "Next step: Make a GitHub account and save one small thing to it." },
+  // The Solo Explorer: knows GitHub on their own, not yet with a team (builder's definition, Dec 4).
+  T: { name: "The Solo Explorer", line: "You can find your own way and keep your own log. Traveling with a crew means one logbook for everyone. (GitHub keeps a record of every change you make, like a logbook.)", next: "Next step: Learn how a crew adds its entries to one shared repo." },
   B: { name: "The Scout", line: "Scouts ask questions and bring back what they find.", next: "Next step: practice asking AI one clear question with the context it needs." },
   // Fifth persona, for someone who answers "I can" to every statement (builder's idea, Dec 3).
   ALL: { name: "The Trail Guide", line: "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path.", next: "Next step: Offer to explain one thing to someone newer. Teaching it is the best test that you know it." },
@@ -186,18 +191,20 @@ function show(id) {
 $("start").onclick = () => show("quiz");
 
 $("done").onclick = () => {
-  // Count "What's that?" and "Not sure" per area.
+  // Count gaps per area. "I've heard of it" and "What's that?" weigh the same: neither is "I can" (builder, Dec 4).
   const count = {};
-  Object.keys(AREAS).forEach((a) => (count[a] = { total: 0, notSure: 0, whatsThat: 0 }));
+  Object.keys(AREAS).forEach((a) => (count[a] = { total: 0, gaps: 0 }));
   STATEMENTS.forEach((s, i) => {
     count[s.area].total++;
-    if (answers[i] === "Not sure") count[s.area].notSure++;
-    if (answers[i] === "What's that?") count[s.area].whatsThat++;
+    if (answers[i] !== "I can") count[s.area].gaps++;
   });
 
-  // The area with the most "What's that?", then most "Not sure" (ties: the first one).
-  const gapArea = Object.keys(AREAS).sort((x, y) =>
-    (count[y].whatsThat - count[x].whatsThat) || (count[y].notSure - count[x].notSure))[0];
+  // The area with the biggest share of gaps, so bigger areas don't win just for being bigger.
+  // Ties go to the first area in AREAS (GitHub on your own), kept by the builder (Dec 4).
+  // The Solo Explorer (T) only shows when every "on your own" answer is "I can", so its name is true (follows from the builder's definition).
+  const share = (a) => count[a].gaps / count[a].total;
+  const candidates = Object.keys(AREAS).filter((a) => !(a === "T" && count.A.gaps > 0));
+  const gapArea = candidates.sort((x, y) => share(y) - share(x))[0];
   const allCan = Object.values(answers).every((v) => v === "I can");
   const p = allCan ? PERSONAS.ALL : PERSONAS[gapArea];
   $("persona").textContent = p.name;
@@ -207,7 +214,7 @@ $("done").onclick = () => {
 
   // Next steps for the other areas with at least one answer that isn't "I can".
   const others = allCan ? [] : Object.keys(AREAS).filter((a) =>
-    a !== gapArea && (count[a].whatsThat + count[a].notSure) > 0);
+    a !== gapArea && count[a].gaps > 0);
   $("more-list").innerHTML = others.map((a) => `<li>${AREAS[a]}: ${PERSONAS[a].next}</li>`).join("");
   $("more").hidden = others.length === 0;
 
@@ -227,12 +234,12 @@ $("done").onclick = () => {
 };
 
 $("save").onclick = () => {
-  const tally = { "I can": 0, "Not sure": 0, "What's that?": 0 };
+  const tally = { "I can": 0, "I've heard of it": 0, "What's that?": 0 };
   Object.values(answers).forEach((v) => tally[v]++);
   $("log").textContent = [
     "Answers:",
     ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
-    `Totals: ${tally["I can"]} I can, ${tally["Not sure"]} Not sure, ${tally["What's that?"]} What's that?`,
+    `Totals: ${tally["I can"]} I can, ${tally["I've heard of it"]} I've heard of it, ${tally["What's that?"]} What's that?`,
     `Persona shown: ${window.gapArea === "ALL" ? "all I can" : AREAS[window.gapArea]}`,
     `Picked: ${$("gap").value === "" ? "(none)" : STATEMENTS[$("gap").value].text}`,
     `Goal: ${$("goal").value || "(blank)"}`,

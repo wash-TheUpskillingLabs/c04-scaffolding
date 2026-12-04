@@ -200,7 +200,7 @@ $("done").onclick = () => {
   });
 
   // The area with the biggest share of gaps, so bigger areas don't win just for being bigger.
-  // TODO(human): ties. For now a tie goes to the first area in AREAS (GitHub on your own).
+  // Ties go to the first area in AREAS (GitHub on your own), kept by the builder (Dec 4).
   // The Solo Explorer (T) only shows when every "on your own" answer is "I can", so its name is true (follows from the builder's definition).
   const share = (a) => count[a].gaps / count[a].total;
   const candidates = Object.keys(AREAS).filter((a) => !(a === "T" && count.A.gaps > 0));

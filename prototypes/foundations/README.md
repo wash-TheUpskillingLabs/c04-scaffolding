@@ -26,15 +26,32 @@ Most first-timers will answer **"What's that?"** to the pull request statement, 
 
 Settled Dec 4, before any showing: the middle answer is now "I've heard of it" (it was "Not sure"). **"Not known" means "I've heard of it" or "What's that?"**, since neither is "I can." The list went to 8 statements and back to 10, so "about 5 of 10" stands.
 
-> TODO(human): out of three people, how many will pick "Yes, before I join a team"?
+**Before or with the team (added Dec 4, before any showing):** 2 of 3 people will pick "Yes, before I join a team."
+
+> TODO(human): one line on why you expect 2 of 3.
+
+## How the persona is chosen
+
+Every answer that isn't "I can" is a gap. "I've heard of it" and "What's that?" count the same. Each area's gaps are divided by its number of statements, and the area with the biggest share gives the persona.
+
+| Persona | Area (statements) | Shown when | Sentence | Next step |
+|---|---|---|---|---|
+| The Trailhead Explorer | GitHub on your own (pull request, connect Claude, branch) | GitHub on your own has the biggest share of gaps. Also wins every tie, including "I've heard of it" on all ten. | "You're at the start of the trail, and everyone begins here. First, get your logbook." | "Make a GitHub account and save one small thing to it." |
+| The Solo Explorer | GitHub with a team (shared repo) | All three "on your own" GitHub answers are "I can", and the team statement is the biggest gap. | "You can find your own way and keep your own log. Traveling with a crew means one logbook for everyone. (GitHub keeps a record of every change you make, like a logbook.)" | "Learn how a crew adds its entries to one shared repo." |
+| The Scout | Working with AI (give AI enough context) | The AI statement is a gap, and no area has a bigger share. With one statement, a single gap makes it 100%. | "Scouts ask questions and bring back what they find." | "Practice asking AI one clear question with the context it needs." |
+| The Packer | Getting set up (Luma, Slack) | Getting set up has the biggest share of gaps. | "Good explorers check their bags before they leave. A few quick setups and you're ready." | "Join one channel on Slack and RSVP to one event on Luma, so you're packed before Week 1." |
+| The New Arrival | Tech words (shipping, repo, front end and back end) | Tech words has the biggest share of gaps. | "Every new place has its own language. A few words and you'll get around fine." | "Keep an AI tab open as your phrasebook, and ask it the questions you'd feel silly asking out loud. Try: 'Explain [word] like I'm new to tech, with an everyday example, and tell me when I'd hear it.'" |
+| The Trail Guide | All areas | Every answer is "I can." The "pick one thing" box becomes "help someone newer." | "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path." | "Offer to explain one thing to someone newer. Teaching it is the best test that you know it." |
+
+Ties go to the first area in the list, GitHub on your own (kept by the builder, Dec 4). Next steps for any other area with a gap are listed under the persona.
 
 ## The script
 
-> TODO(human): three lines, in your words.
->
-> 1. **Set the scene.** Builder's notes (Dec 3): they pretend they've just signed up. An email says the Cycle starts in a week. *(Still to write as one spoken sentence.)*
-> 2. **Hand it over.** Then say nothing while they use it. Watch where they pause, what they skip, and what they pick.
-> 3. **Debrief right away.** What did you expect? What surprised you? What would you do next?
+> Draft by Claude from the builder's notes (Dec 4). TODO(human): change it into your own words, out loud, before the first showing.
+
+1. **Set the scene.** "Pretend you've just signed up for a Build Cycle at The Upskilling Labs. You got an email this morning: it starts in a week, and you'll join a project team in the first couple of weeks. This page came with it."
+2. **Hand it over.** "Go ahead and use it however you would at home. I'm just going to watch, and I won't help, so do whatever you'd do on your own." Then say nothing. Note where they pause, which answers they change, what they pick, and how long they take on the "before I join a team" question.
+3. **Debrief right away.** "What did you expect it to tell you? What surprised you? What would you do next, this week?" Then: "Did the persona sound like you?"
 
 ## What we learned
 

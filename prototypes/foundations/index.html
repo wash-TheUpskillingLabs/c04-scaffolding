@@ -152,11 +152,10 @@ const CHOICES = ["I can", "I've heard of it", "What's that?"];
 // Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
 const PERSONAS = {
   // Explorer theme. Names, sentences and next steps by the builder (Dec 3).
-  // TODO(human): the persona for someone new to GitHub, even on their own. Name, sentence and next step.
-  A: { name: "[New to GitHub persona]", line: "[One encouraging sentence]", next: "[One possible next step]" },
+  // New to GitHub, even on their own. Logbook metaphor (builder, Dec 4).
+  A: { name: "The Trailhead Explorer", line: "You're at the start of the trail, and everyone begins here. First, get your logbook.", next: "Next step: Make a GitHub account and save one small thing to it." },
   // The Solo Explorer: knows GitHub on their own, not yet with a team (builder's definition, Dec 4).
-  // TODO(human): the builder flagged that this sentence sounds finished. Rewrite with have, gap, step.
-  T: { name: "The Solo Explorer", line: "You can find your own way and are ready to travel with a crew.", next: "Next step: Use GitHub to help the crew keep its map together." },
+  T: { name: "The Solo Explorer", line: "You can find your own way and keep your own log. Traveling with a crew means one logbook for everyone. (GitHub keeps a record of every change you make, like a logbook.)", next: "Next step: Learn how a crew adds its entries to one shared repo." },
   B: { name: "The Scout", line: "Scouts ask questions and bring back what they find.", next: "Next step: practice asking AI one clear question with the context it needs." },
   // Fifth persona, for someone who answers "I can" to every statement (builder's idea, Dec 3).
   ALL: { name: "The Trail Guide", line: "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path.", next: "Next step: Offer to explain one thing to someone newer. Teaching it is the best test that you know it." },

@@ -32,7 +32,6 @@ ol, ul.plan { list-style:none; margin:0; padding:0; }
 ol li, ul.plan li { padding:16px 0; border-top:1px solid var(--rule); }
 ol li:last-child, ul.plan li:last-child { border-bottom:1px solid var(--rule); }
 .stmt { display:block; margin:0 0 8px; }
-.area { display:block; font-size:13px; line-height:20px; color:var(--on-paper-2); text-transform:uppercase; letter-spacing:.06em; }
 .choices { display:flex; flex-wrap:wrap; gap:8px; }
 .choices label { border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; font-size:15px; cursor:pointer; }
 .choices input { margin:0 6px 0 0; accent-color:var(--teal-deep); }
@@ -60,20 +59,15 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
   <section id="intro">
     <!-- Updated Dec 6 for the A/B/C areas (same moment as Orientation). TODO(human): rewrite in your voice, or keep. -->
     <h1>What are your foundations?</h1>
-    <p>Before your Build Cycle starts, see what you already know and what to set up first. Thirteen quick questions and one about your experience. There are no wrong answers.</p>
+    <p>Before your Build Cycle starts, see what you already know and what to set up first. Fourteen quick questions. There are no wrong answers.</p>
     <button type="button" id="start">Start</button>
   </section>
 
   <!-- Screen 2: the statements -->
   <section id="quiz" hidden>
     <p>For each one, pick the answer that fits you today.</p>
-    <ol id="list"></ol>
-
-    <!-- Experience question: research and interviews. Not a gap (builder, Dec 6). -->
-    <h2>One more</h2>
-    <p class="stmt">Have you done something like this before, at work, school or in your community?</p>
-    <p class="quiet">For example: customer or user interviews, surveys, market research, journalism, case work, or looking into a problem before proposing a fix.</p>
-    <div class="choices" id="exp"></div>
+    <!-- One heading per area, then its statements (builder, Dec 6). The experience statement is built at the end of the last area. -->
+    <div id="list"></div>
 
     <button type="button" id="done" disabled>[See my results]</button>
     <p class="quiet" id="left"></p>
@@ -197,9 +191,11 @@ const prompt = (task) => OPENER + "\n\n" + task;
 
 // Experience question: one question for research and interviews (Claude's choice. TODO(human): split it if you'd rather).
 const EXP = {
-  "Yes, often": "You'll be a big help in the early weeks. Tell your pod; others will learn from you.",
-  "A few times": "You'll build on what you know. Here's how the Labs does it: the <a href=\"https://github.com/wash-TheUpskillingLabs/c04/blob/main/prompts/archaeology.md\">C04 interview prompt</a>.",
-  "Not yet": "That's exactly what the early weeks are for. You'll learn it with your pod: see <a href=\"https://c04-scaffolding.vercel.app/prototypes/participant-guide/\">how the Build Cycle works</a>.",
+  // Replies mapped from "Yes, often" / "A few times" / "Not yet" to the new labels (builder, Dec 6).
+  // TODO(human): "Heard of it" was "A few times"; its reply is reworded by Claude to fit. Check it.
+  [CHOICES[0]]: "You'll be a big help in the early weeks. Tell your pod; others will learn from you.",
+  [CHOICES[1]]: "You've got a head start. Here's how the Labs does it: the <a href=\"https://github.com/wash-TheUpskillingLabs/c04/blob/main/prompts/archaeology.md\">C04 interview prompt</a>.",
+  [CHOICES[2]]: "That's exactly what the early weeks are for. You'll learn it with your pod: see <a href=\"https://c04-scaffolding.vercel.app/prototypes/participant-guide/\">how the Build Cycle works</a>.",
 };
 
 // One persona per area: the area with the biggest share of gaps. Explorer theme from the builder (Dec 1 to 4).
@@ -219,11 +215,19 @@ let stars = new Set();
 let suggested = [];
 let gapArea = "";
 
-// Build the list.
+// Build the list: a heading each time the area changes, then that area's statements.
+let shownArea = null, ol = null;
 STATEMENTS.forEach((s, i) => {
+  if (s.area !== shownArea) {
+    shownArea = s.area;
+    const h = document.createElement("h2");
+    h.textContent = AREAS[s.area];
+    ol = document.createElement("ol");
+    $("list").append(h, ol);
+  }
   const li = document.createElement("li");
   const name = "s" + i;
-  li.innerHTML = `<span class="area">${AREAS[s.area]}</span><span class="stmt"></span><div class="choices">` +
+  li.innerHTML = `<span class="stmt"></span><div class="choices">` +
     CHOICES.map((c) => `<label><input type="radio" name="${name}" value="${c}">${c}</label>`).join("") + `</div>`;
   li.querySelector(".stmt").textContent = s.text;
   if (s.example) {
@@ -234,8 +238,16 @@ STATEMENTS.forEach((s, i) => {
     li.appendChild(d);
   }
   li.addEventListener("change", (e) => { if (e.target.name === name) { answers[i] = e.target.value; update(); } });
-  $("list").appendChild(li);
+  ol.appendChild(li);
 });
+// The experience statement: looks like the others, sits last in the last area, but never counts as a gap (v2, Dec 6).
+{
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="stmt">I can find out what people need before building something for them</span>` +
+    `<p class="quiet">For example: customer or user interviews, surveys, market research, journalism, case work, or looking into a problem before proposing a fix.</p>` +
+    `<div class="choices" id="exp"></div>`;
+  ol.appendChild(li);
+}
 $("exp").innerHTML = Object.keys(EXP).map((c) => `<label><input type="radio" name="exp" value="${c}">${c}</label>`).join("");
 $("exp").addEventListener("change", (e) => { exp = e.target.value; update(); });
 

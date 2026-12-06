@@ -38,16 +38,18 @@ Draft wording. The builder decides every statement, area, priority and deadline.
 | 12 | C | I can explain how the Build Cycle works: first we explore the problem (in pods), then we build something grounded in reality (in project teams). | 12 | Before kickoff | So the early research makes sense. | `frame-innovation-review.md` (make it "very clear from the very beginning") |
 | 13 | C | I can spot sensitive information, like people's names, passwords, API keys or my employer's data, and remove it before I share anything with an AI tool. | 13 | Before your first interview | You'll handle other people's words. | #23 (employer didn't want its information "going into algorithms") |
 
-## Experience question (not a gap)
+## Experience statement (not a gap)
 
-**Have you done something like this before, at work, school or in your community?**
+Shown last under "Early work", in the same shape and with the same answers as the other statements, but it never counts as a gap (changed Dec 6 from the question "Have you done something like this before, at work, school or in your community?").
+
+**I can find out what people need before building something for them**
 *For example: customer or user interviews, surveys, market research, journalism, case work, or looking into a problem before proposing a fix.*
 
 | Answer | What the results show |
 | --- | --- |
-| Yes, often | You'll be a big help in the early weeks. Tell your pod; others will learn from you. |
-| A few times | You'll build on what you know. Here's how the Labs does it: the C04 interview prompt. |
-| Not yet | That's exactly what the early weeks are for. You'll learn it with your pod: the participant guide. |
+| Yep, I can | You'll be a big help in the early weeks. Tell your pod; others will learn from you. |
+| Heard of it | You've got a head start. Here's how the Labs does it: the C04 interview prompt. *(was "A few times"; reply reworded by Claude, TODO(human): check)* |
+| No clue, what's that? | That's exactly what the early weeks are for. You'll learn it with your pod: the participant guide. |
 
 One question covers research and interviews together (Claude's choice to keep the check-in short. TODO(human): split it if you'd rather).
 

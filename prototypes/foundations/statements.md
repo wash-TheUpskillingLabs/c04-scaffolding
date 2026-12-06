@@ -43,7 +43,7 @@ Draft wording. The builder decides every statement, area, priority and deadline.
 Shown last under "Early work", in the same shape and with the same answers as the other statements, but it never counts as a gap (changed Dec 6 from the question "Have you done something like this before, at work, school or in your community?").
 
 **I can find out what people need before building something for them**
-*For example: customer or user interviews, surveys, market research, journalism, case work, or looking into a problem before proposing a fix.*
+*For example: customer or user interviews, surveys, market research, journalism, or case work.*
 
 | Answer | What the results show |
 | --- | --- |

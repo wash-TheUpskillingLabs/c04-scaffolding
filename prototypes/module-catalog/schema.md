@@ -7,7 +7,7 @@ Second pass, after the pod lead's decisions of Nov 19: federated data, regional 
 ## What this draws on
 
 - The PRD "A Bottom-Up Module Catalog for The Upskilling Labs" (Nov 14) and the steering committee member's notes in it.
-- This prototype's module metadata (`modules/_template.md`) and situation logs (`situations/_template.md`), now called help logs.
+- This prototype's module metadata (`modules/_template.md`) and help logs (`help-logs/_template.md`), formerly called situation logs.
 - Front Door's scoping of who owns what, National, Regional or Both ([`participants-scoping.md`](https://github.com/wash-TheUpskillingLabs/c04-frontdoor/blob/main/research/participant-scope/participants-scoping.md)), its [`participants` data dictionary](https://github.com/wash-TheUpskillingLabs/c04-frontdoor/blob/main/research/participant-scope/participants-data-dictionary.md), and the OLOS schema diagrams in [`research/olos-schema/`](https://github.com/wash-TheUpskillingLabs/c04-frontdoor/tree/main/research/olos-schema) (OLOS at `ca543cc`).
 - Front Door's [dimensions mind map](https://github.com/wash-TheUpskillingLabs/c04-frontdoor/blob/main/research/Upskilling_Labs_dimensions_mindmap_rough-draft.pdf) (rough draft): its names for activities, participant roles, knowledge capture and location.
 
@@ -174,10 +174,9 @@ Home: national by default (see "Home and listings").
 | `stages` | text[]: `prep`, `during`, `after` | Must | Before, during or after a cycle |
 | `scales` | text[]: `1:1`, `1:few`, `1:cohort/public` | Must | |
 | `delivered_by_role` | text | Must | The role that usually runs it. Who taught each session is in `session_people` |
-| `facilitator_notes` | text | Should | How to run it: what to ask instead of telling |
+| `facilitator_notes` | text | Should | How to run it: what to ask instead of telling, and how to step back as people get more confident |
 | `timings` | text[]: `before-attempt`, `when-stuck`, `after` | Should | |
 | `learner_stages` | text[]: `dependent`, `interested`, `involved`, `self-directed` | Should | |
-| `support_fades` | text | Should | What gets withdrawn, and when |
 | `time_estimate` | text | Should | |
 | `private_way_in`, `way_out` | text | Must if `before-attempt` | Planned struggle can read as public failure (#5) |
 | `validated_note` | text | | For the small top-down core, such as GitHub training. A sentence, not a "required" flag |

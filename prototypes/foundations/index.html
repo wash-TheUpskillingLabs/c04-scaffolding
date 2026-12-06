@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations check-in</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Tokens and rules copied from the comment at the top of index.html's <style>.
+   Paper background, Geologica, one 14px radius, hairline rules. No cards, no arrows, no gradients. */
+:root {
+  --ink:#00141b; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
+  --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
+  --r:14px; --max:640px; --g:16px;
+  --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html, body { background:var(--paper); }
+body { margin:0; font-family:var(--font); font-size:17px; line-height:28px; color:var(--on-paper); -webkit-font-smoothing:antialiased; }
+main { max-width:var(--max); margin:0 auto; padding:40px var(--g) 64px; }
+h1 { font-size:32px; line-height:40px; font-weight:600; letter-spacing:-.02em; margin:0 0 16px; }
+h2 { font-size:22px; line-height:28px; font-weight:600; margin:32px 0 12px; }
+p { margin:0 0 16px; }
+.quiet { color:var(--on-paper-2); font-size:15px; line-height:24px; }
+.draft { color:var(--on-paper-2); font-size:13px; line-height:20px; border:1px dashed var(--rule); border-radius:var(--r); padding:8px 12px; margin:0 0 24px; }
+ol { list-style:none; margin:0; padding:0; }
+ol li { padding:16px 0; border-top:1px solid var(--rule); }
+ol li:last-child { border-bottom:1px solid var(--rule); }
+.stmt { display:block; margin:0 0 8px; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; }
+.choices label { border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; font-size:15px; cursor:pointer; }
+.choices input { margin:0 6px 0 0; accent-color:var(--teal-deep); }
+button { font:inherit; font-weight:600; font-size:16px; background:var(--teal-deep); color:#fff; border:0; border-radius:var(--r); padding:12px 20px; margin:24px 0 0; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+textarea, select { font:inherit; width:100%; border:1px solid var(--rule); border-radius:var(--r); padding:8px 12px; background:#fff; color:var(--on-paper); }
+.field { margin:0 0 16px; }
+.field label { display:block; font-weight:500; margin:0 0 4px; }
+.tally { margin:0 0 16px; padding:0; list-style:none; }
+.tally li { padding:8px 0; border-top:1px solid var(--rule); }
+.tally li:last-child { border-bottom:1px solid var(--rule); }
+[hidden] { display:none !important; }
+pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid var(--rule); border-radius:var(--r); padding:12px; }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="draft">Rough prototype. Made-up content, nothing is saved or sent anywhere.</p>
+
+  <!-- Screen 1: intro -->
+  <section id="intro">
+    <!-- Claude's plain first draft, added at the builder's request (Dec 1).
+         TODO(human): rewrite in your voice, or keep. Weigh: does it feel like a test? Does "before you join a team" push them toward "before"? -->
+    <h1>What are your foundations?</h1>
+    <p>Before you join a project team, see what you already know and what you might want to learn first. Ten quick questions. There are no wrong answers.</p>
+    <button type="button" id="start">Start</button>
+  </section>
+
+  <!-- Screen 2: the statements -->
+  <section id="quiz" hidden>
+    <!-- Claude's draft. TODO(human): check it. -->
+    <p>For each one, pick the answer that fits you today.</p>
+    <ol id="list"></ol>
+    <button type="button" id="done" disabled>[See my results]</button>
+    <p class="quiet" id="left"></p>
+  </section>
+
+  <!-- Screen 3: result, then pick one gap -->
+  <section id="result" hidden>
+    <!-- Result: a persona (builder's choice, Dec 1). Text lives in PERSONAS in the script. -->
+    <p class="quiet">[Result heading, e.g. "You're..."]</p>
+    <h1 id="persona"></h1>
+    <p id="line"></p>
+    <p id="next"></p>
+
+    <!-- Counts deleted (builder, Dec 3). Instead: the next step for every other area where they have a gap.
+         Claude's reading of "show next steps for the core skills": check it.
+         TODO(human): the heading. -->
+    <div id="more" hidden>
+      <h2>[More next steps]</h2>
+      <ul class="tally" id="more-list"></ul>
+    </div>
+
+    <h2 id="pick-h">Pick one thing to work on</h2>
+    <!-- Shown instead of "pick a gap" when every answer is "I can" (builder's words, Dec 3). -->
+    <p id="helper" hidden>Find someone who is working on these foundations and see if you can help share or explain.</p>
+    <div class="field" id="gap-field">
+      <label for="gap">Which one?</label>
+      <select id="gap"><option value="">Choose a statement</option></select>
+    </div>
+    <div class="field">
+      <label for="goal">Your goal, in your own words</label>
+      <textarea id="goal" rows="2"></textarea>
+    </div>
+    <div class="field">
+      <!-- The "when" question and answers, by the builder (Dec 3). -->
+      <label for="when">Will you work on this before you join a project team?</label>
+      <select id="when">
+        <option value="">Choose one</option>
+        <option>Yes, before I join a team</option>
+        <option>I'll learn it as I go, with my team</option>
+      </select>
+    </div>
+    <button type="button" id="save">[Done]</button>
+  </section>
+
+  <!-- Screen 4: the tip, and a note for the observer. Explanations cut (builder, Dec 3). -->
+  <section id="end" hidden>
+    <!-- The builder's tip: version 2, placed after they choose so it doesn't steer the answer (confirmed Dec 3). -->
+    <p><strong>Tip:</strong> A little time on the foundations before the Cycle, or in your first couple of weeks, means less time stuck and more time building with your team.</p>
+
+    <h2>For the observer</h2>
+    <p class="quiet">Copy this into your notes before you close the tab. Nothing is stored.</p>
+    <pre id="log"></pre>
+  </section>
+
+</main>
+<script>
+// The statements, chosen by the builder (Dec 1).
+// GitHub, split into "on your own" (A) and "with a team" (T) by the builder (Dec 4): from #23, #29, #39 and #42. AI context: from the volunteer organizer's Week 0 doc.
+// Luma and Slack: setup, from the Week 0 doc; Luma also from #42 ("I don't think everyone probably knew to [go on] Luma").
+// Tech terms: "what is shipping?" from #23.
+// TODO(human): the area names and which statement goes in which area. The grouping below is a first pass by Claude.
+const AREAS = {
+  A: "GitHub on your own",
+  T: "GitHub with a team",
+  B: "Working with AI",
+  C: "Getting set up",
+  D: "Tech words",
+};
+const STATEMENTS = [
+  { area: "A", text: "I can explain to a friend what a pull request is" },
+  { area: "A", text: "I can connect Claude to GitHub" },
+  { area: "A", text: "I can create a branch" },
+  { area: "T", text: "I can get my teammates' work into one shared repo" },
+  { area: "B", text: "I can give an AI tool enough context to get a useful first answer" },
+  { area: "C", text: "I can register for an event in Luma" },
+  { area: "C", text: "I can join a channel on Slack" },
+  // Split from one bundled line by the builder (Dec 1). Wording uses the "explain to a friend" test, by Claude: check it.
+  { area: "D", text: "I can explain to a friend what \"to ship something\" means" },
+  { area: "D", text: "I can explain to a friend what a repo (repository) is" },
+  { area: "D", text: "I can explain to a friend the difference between front end and back end" },
+];
+// Middle answer renamed from "Not sure" (builder, Dec 4).
+const CHOICES = ["I can", "I've heard of it", "What's that?"];
+
+// The result is a persona, chosen by the builder (Dec 1). One per gap area: the area with the most "What's that?".
+// Weigh: encouraging, not a grade. A first-timer who gets a lot of "What's that?" should still want to start.
+const PERSONAS = {
+  // Explorer theme. Names, sentences and next steps by the builder (Dec 3).
+  // New to GitHub, even on their own. Logbook metaphor (builder, Dec 4).
+  A: { name: "The Trailhead Explorer", line: "You're at the start of the trail, and everyone begins here. First, get your logbook.", next: "Next step: Make a GitHub account and save one small thing to it." },
+  // The Solo Explorer: knows GitHub on their own, not yet with a team (builder's definition, Dec 4).
+  T: { name: "The Solo Explorer", line: "You can find your own way and keep your own log. Traveling with a crew means one logbook for everyone. (GitHub keeps a record of every change you make, like a logbook.)", next: "Next step: Learn how a crew adds its entries to one shared repo." },
+  B: { name: "The Scout", line: "Scouts ask questions and bring back what they find.", next: "Next step: practice asking AI one clear question with the context it needs." },
+  // Fifth persona, for someone who answers "I can" to every statement (builder's idea, Dec 3).
+  ALL: { name: "The Trail Guide", line: "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path.", next: "Next step: Offer to explain one thing to someone newer. Teaching it is the best test that you know it." },
+  C: { name: "The Packer", line: "Good explorers check their bags before they leave. A few quick setups and you're ready.", next: "Next step: Join one channel on Slack and RSVP to one event on Luma, so you're packed before Week 1." },
+  D: { name: "The New Arrival", line: "Every new place has its own language. A few words and you'll get around fine.", next: "Next step: Keep an AI tab open as your phrasebook, and ask it the questions you'd feel silly asking out loud. Try: \"Explain [word] like I'm new to tech, with an everyday example, and tell me when I'd hear it.\"" },
+};
+
+const $ = (id) => document.getElementById(id);
+const answers = {};
+
+// Build the list.
+STATEMENTS.forEach((s, i) => {
+  const li = document.createElement("li");
+  const name = "s" + i;
+  li.innerHTML = `<span class="stmt">${s.text}</span><div class="choices">` +
+    CHOICES.map((c) => `<label><input type="radio" name="${name}" value="${c}">${c}</label>`).join("") + `</div>`;
+  li.addEventListener("change", (e) => { answers[i] = e.target.value; update(); });
+  $("list").appendChild(li);
+});
+
+function update() {
+  const n = Object.keys(answers).length;
+  $("done").disabled = n < STATEMENTS.length;
+  $("left").textContent = n < STATEMENTS.length ? `${STATEMENTS.length - n} to go` : "";
+}
+update();
+
+function show(id) {
+  ["intro", "quiz", "result", "end"].forEach((s) => ($(s).hidden = s !== id));
+  window.scrollTo(0, 0);
+}
+
+$("start").onclick = () => show("quiz");
+
+$("done").onclick = () => {
+  // Count gaps per area. "I've heard of it" and "What's that?" weigh the same: neither is "I can" (builder, Dec 4).
+  const count = {};
+  Object.keys(AREAS).forEach((a) => (count[a] = { total: 0, gaps: 0 }));
+  STATEMENTS.forEach((s, i) => {
+    count[s.area].total++;
+    if (answers[i] !== "I can") count[s.area].gaps++;
+  });
+
+  // The area with the biggest share of gaps, so bigger areas don't win just for being bigger.
+  // Ties go to the first area in AREAS (GitHub on your own), kept by the builder (Dec 4).
+  // The Solo Explorer (T) only shows when every "on your own" answer is "I can", so its name is true (follows from the builder's definition).
+  const share = (a) => count[a].gaps / count[a].total;
+  const candidates = Object.keys(AREAS).filter((a) => !(a === "T" && count.A.gaps > 0));
+  const gapArea = candidates.sort((x, y) => share(y) - share(x))[0];
+  const allCan = Object.values(answers).every((v) => v === "I can");
+  const p = allCan ? PERSONAS.ALL : PERSONAS[gapArea];
+  $("persona").textContent = p.name;
+  $("line").textContent = p.line;
+  $("next").textContent = p.next;
+  window.gapArea = allCan ? "ALL" : gapArea;
+
+  // Next steps for the other areas with at least one answer that isn't "I can".
+  const others = allCan ? [] : Object.keys(AREAS).filter((a) =>
+    a !== gapArea && count[a].gaps > 0);
+  $("more-list").innerHTML = others.map((a) => `<li>${AREAS[a]}: ${PERSONAS[a].next}</li>`).join("");
+  $("more").hidden = others.length === 0;
+
+  // All "I can": swap "pick a gap" for helping someone newer.
+  // TODO(human): the heading for this case. "Help someone newer" is a placeholder.
+  $("pick-h").textContent = allCan ? "[Help someone newer]" : "Pick one thing to work on";
+  $("helper").hidden = !allCan;
+  $("gap-field").hidden = allCan;
+
+  // Offer every statement they didn't mark "I can".
+  const sel = $("gap");
+  sel.length = 1;
+  STATEMENTS.forEach((s, i) => {
+    if (answers[i] !== "I can") sel.add(new Option(s.text, i));
+  });
+  show("result");
+};
+
+$("save").onclick = () => {
+  const tally = { "I can": 0, "I've heard of it": 0, "What's that?": 0 };
+  Object.values(answers).forEach((v) => tally[v]++);
+  $("log").textContent = [
+    "Answers:",
+    ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
+    `Totals: ${tally["I can"]} I can, ${tally["I've heard of it"]} I've heard of it, ${tally["What's that?"]} What's that?`,
+    `Persona shown: ${window.gapArea === "ALL" ? "all I can" : AREAS[window.gapArea]}`,
+    `Picked: ${$("gap").value === "" ? "(none)" : STATEMENTS[$("gap").value].text}`,
+    `Goal: ${$("goal").value || "(blank)"}`,
+    `When: ${$("when").value || "(none)"}`,
+  ].join("\n");
+  show("end");
+};
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 //   node build.mjs          validate, then write catalog.js, m/<slug>/index.html and thumbs/<slug>.svg
 //   node build.mjs --check  validate only
 //
-// Modules live in modules/<slug>.md, situation logs in situations/<date>-<slug>.md.
+// Modules live in modules/<slug>.md, help logs in help-logs/<date>-<slug>.md.
 // Files starting with "_" are templates and are skipped.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from "node:fs";
@@ -24,11 +24,21 @@ const STARTING = {
   stage: ["prep", "during", "after"],
   scale: ["1:1", "1:few", "1:cohort/public"],
   timing: ["before-attempt", "when-stuck", "after"],
-  learner_stage: ["dependent", "interested", "involved", "self-directed"],
   scope: ["general", "cohort-specific"],
+  form: ["reading", "exercise", "recording", "live-workshop"],
+  home: ["national", "regional", "both"],
+  relation: ["prerequisite", "background", "go-deeper", "related", "other-format"],
+  skill_type: ["technical", "durable"],
+  source: ["invented", "written-from"],
 };
-const LIST_FIELDS = ["stage", "scale", "maintained_by", "timing", "learner_stage", "prerequisites", "tags", "formed_from"];
-const MUST = ["title", "summary", "kind", "status", "output_type", "output", "stage", "scale", "delivered_by", "learning_outcome"];
+// Dec 3 decisions: "Who it's for" and "Before you start" (key: recommended_experience) are plain words, advice never a gate.
+const LIST_FIELDS = ["stage", "scale", "maintained_by", "timing", "form", "related_content", "skills", "tags", "formed_from"];
+const MUST = ["title", "summary", "kind", "status", "output_type", "output", "stage", "scale", "delivered_by", "learning_outcome", "source"];
+// Proposed mapping to published terms (PRD, Taxonomy). Authors write plain words; the build adds the standard term.
+// interactivityType is LRMI's (active, expositive, mixed). These pairings are a proposal for a maintainer to confirm.
+const FORM_STANDARD = { reading: "expositive", recording: "expositive", exercise: "active", "live-workshop": "mixed" };
+// Skill names read on onetonline.org/find/descriptor/browse/Skills on Dec 3. A mapping outside this list is a warning.
+const ONET_SKILLS = ["Complex Problem Solving", "Management of Financial Resources", "Management of Material Resources", "Management of Personnel Resources", "Time Management", "Coordination", "Instructing", "Negotiation", "Persuasion", "Service Orientation", "Social Perceptiveness", "Judgment and Decision Making", "Systems Analysis", "Systems Evaluation", "Equipment Maintenance", "Equipment Selection", "Installation", "Operation and Control", "Operations Analysis", "Operations Monitoring", "Programming", "Quality Control Analysis", "Repairing", "Technology Design", "Troubleshooting"];
 const FORBIDDEN = ["required", "mandatory", "grade", "score", "credential"];
 
 const errors = [];
@@ -69,6 +79,11 @@ function unquote(s) {
   return s;
 }
 
+function isoDuration(min) {
+  const h = Math.floor(min / 60), r = min % 60;
+  return "PT" + (h ? h + "H" : "") + (r || !h ? r + "M" : "");
+}
+
 function asList(v) {
   if (v === undefined || v === null || v === "") return [];
   return Array.isArray(v) ? v : [v];
@@ -76,7 +91,7 @@ function asList(v) {
 
 // Minimal Markdown: headings, paragraphs, lists, blockquotes, fenced code, bold, italic, code, links.
 function esc(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function inline(s) {
   let out = esc(s);
@@ -136,8 +151,8 @@ function readDir(dir) {
 
 // ---------- load ----------
 
-const situations = readDir("situations").map((f) => {
-  const file = `situations/${f}`;
+const situations = readDir("help-logs").map((f) => {
+  const file = `help-logs/${f}`;
   const { data, body } = parseFrontMatter(readFileSync(join(ROOT, file), "utf8"), file);
   const id = basename(f, ".md");
   const s = {
@@ -156,7 +171,7 @@ const situations = readDir("situations").map((f) => {
   if (!s.worked) errors.push(`${file}: needs a "## What worked" section`);
   if (s.scale && !STARTING.scale.includes(s.scale)) warnings.push(`${file}: scale "${s.scale}" is outside the starting values`);
   const words = (s.problem + " " + s.worked).split(/\s+/).length;
-  if (words > 150) warnings.push(`${file}: ${words} words. A situation log is meant to be a few lines.`);
+  if (words > 150) warnings.push(`${file}: ${words} words. A help log is meant to be a few lines.`);
   return s;
 });
 const situationById = Object.fromEntries(situations.map((s) => [s.id, s]));
@@ -177,12 +192,27 @@ const modules = readDir("modules").map((f) => {
   for (const [k, allowed] of Object.entries(STARTING)) {
     for (const v of asList(m[k])) if (v && !allowed.includes(v)) warnings.push(`${file}: ${k} "${v}" is outside the starting values in taxonomy.md`);
   }
+  // related_content: "relation | module slug, title or link | reason". skills: "plain name | technical or durable | O*NET skill (optional)".
+  m.related = m.related_content.map((raw) => { const [relation, target, ...why] = raw.split("|").map((x) => x.trim()); return { relation, target, reason: why.join(" | ") }; });
+  for (const r of m.related) {
+    if (!STARTING.relation.includes(r.relation)) warnings.push(`${file}: relation "${r.relation}" is outside the starting values (${STARTING.relation.join(", ")})`);
+    if (!r.target) errors.push(`${file}: a related_content entry has no target ("relation | target | reason")`);
+    if (!r.reason) warnings.push(`${file}: related content "${r.target}" has no reason. A relation without a reason doesn't help a learner.`);
+  }
+  m.skill_list = m.skills.map((raw) => { const [name, type, onet] = raw.split("|").map((x) => x.trim()); return { name, type, onet: onet || "" }; });
+  for (const k of m.skill_list) {
+    if (!STARTING.skill_type.includes(k.type)) warnings.push(`${file}: skill "${k.name}" needs a type: technical or durable`);
+    if (k.onet && !ONET_SKILLS.includes(k.onet)) warnings.push(`${file}: "${k.onet}" isn't on the O*NET skills list the build knows. Check the spelling, or add it after checking onetonline.org.`);
+  }
+  if (m.time_minutes && !/^\d+$/.test(String(m.time_minutes))) warnings.push(`${file}: time_minutes should be a whole number`);
+  m.duration = m.time_minutes && /^\d+$/.test(String(m.time_minutes)) ? isoDuration(Number(m.time_minutes)) : "";
+  if (m.source === "written-from" && !m.source_note) errors.push(`${file}: source is written-from, so source_note must say what it was written from`);
   if (m.status === "stable" && !m.reviewed_by) errors.push(`${file}: status is stable but nobody has reviewed the learning material (reviewed_by)`);
   if (m.reviewed_by && !m.reviewed_on) warnings.push(`${file}: reviewed_by is set but reviewed_on (the date) is empty`);
   if (m.timing.includes("before-attempt") && (!m.private_way_in || !m.way_out)) {
     errors.push(`${file}: sets up an attempt before the explanation, so it needs private_way_in and way_out (planned struggle can read as public failure, #5)`);
   }
-  for (const id of m.formed_from) if (!situationById[id]) errors.push(`${file}: formed_from "${id}" isn't a file in situations/`);
+  for (const id of m.formed_from) if (!situationById[id]) errors.push(`${file}: formed_from "${id}" isn't a file in help-logs/`);
   for (const h of ["Overview", "Exercises", "For facilitators"]) if (!section(body, h)) warnings.push(`${file}: no "## ${h}" section`);
   return m;
 });
@@ -209,11 +239,12 @@ const tags = Object.entries(tagCounts)
   .map(([tag, c]) => ({ tag, ...c, known: knownTags.has(tag) }))
   .sort((a, b) => b.modules + b.situations - (a.modules + a.situations) || a.tag.localeCompare(b.tag));
 const newTags = tags.filter((t) => !t.known).map((t) => t.tag);
+for (const t of tags) t.status = t.known ? "term" : "emerging"; // Dec 3: tags can emerge, then an admin approves them as terms (issue #47, schema draft)
 
 // ---------- report ----------
 
 console.log(`${modules.length} modules, ${situations.length} situations, ${tags.length} tags`);
-if (newTags.length) console.log(`New tags, not yet in taxonomy.md: ${newTags.join(", ")}`);
+if (newTags.length) console.log(`Emerging tags, awaiting approval (not yet terms in taxonomy.md): ${newTags.join(", ")}`);
 const seeds = tags.filter((t) => t.unmoduled >= 2);
 if (seeds.length) console.log(`Recurring with no module yet: ${seeds.map((t) => `${t.tag} (${t.unmoduled})`).join(", ")}`);
 for (const m of modules) if (!m.reviewed_by) console.log(`Not yet reviewed: ${m.slug}`);
@@ -230,6 +261,10 @@ const LABELS = {
   stage: { prep: "Prep before a Cycle", during: "During a Cycle", after: "Maintained project after" },
   timing: { "before-attempt": "Before an attempt", "when-stuck": "When stuck", after: "After an attempt" },
   scope: { general: "General", "cohort-specific": "Cohort-specific" },
+  form: { reading: "Reading", exercise: "Exercise", recording: "Recording", "live-workshop": "Live guided workshop" },
+  home: { national: "National", regional: "One regional lab", both: "National and regional" },
+  relation: { prerequisite: "Prerequisite", background: "Background", "go-deeper": "Go deeper", related: "Related", "other-format": "Other format" },
+  skill_type: { technical: "Technical", durable: "Durable" },
 };
 const label = (field, v) => (LABELS[field] && LABELS[field][v]) || v;
 const labels = (field, vs) => asList(vs).map((v) => label(field, v)).join(", ");
@@ -258,9 +293,55 @@ function thumbSvg(m) {
 `;
 }
 
-function prereqHtml(p) {
-  const target = moduleByTitle[String(p).toLowerCase()] || moduleBySlug[p];
-  return target ? `<a href="../${target.slug}/">${esc(p)}</a>` : esc(p);
+function relatedTarget(t) {
+  const target = moduleBySlug[t] || moduleByTitle[String(t).toLowerCase()];
+  if (target) return `<a href="../${target.slug}/">${esc(target.title)}</a>`;
+  if (/^https?:\/\//.test(t)) return `<a href="${esc(t)}">${esc(t)}</a>`;
+  return esc(t);
+}
+
+function relatedHtml(m) {
+  if (!m.related.length) return `<h2>Related content</h2><p class="quiet">None yet. Related content is recommended reading, exercises or workshops, each with a relation and a reason. It recommends and never blocks.</p>`;
+  return `<h2>Related content</h2><p class="quiet">Recommended, never required. A prerequisite is the strongest link, kept for a hands-on step that can't be done without it. It does not stop anyone from attending.</p><ul class="related">${m.related.map((r) => `<li><strong>${esc(label("relation", r.relation))}.</strong> ${relatedTarget(r.target)}${r.reason ? `. ${esc(r.reason)}` : ""}</li>`).join("")}</ul>`;
+}
+
+function standardsHtml(m) {
+  const inter = [...new Set(m.form.map((f) => FORM_STANDARD[f]).filter(Boolean))];
+  const rows = [
+    inter.length ? `<dt>LRMI interactivityType</dt><dd>${esc(inter.join(", "))}</dd>` : "",
+    m.form.length ? `<dt>LRMI learningResourceType</dt><dd>${esc(labels("form", m.form))} <span class="quiet">(the value list is not chosen)</span></dd>` : "",
+    m.duration ? `<dt>LRMI timeRequired</dt><dd>${esc(m.duration)} <span class="quiet">(ISO 8601 duration)</span></dd>` : "",
+    ...m.skill_list.filter((k) => k.onet).map((k) => `<dt>O*NET skill for "${esc(k.name)}"</dt><dd>${esc(k.onet)}</dd>`),
+  ].join("");
+  if (!rows) return "";
+  return `<h2>Standard terms <span class="quiet">(proposed mapping)</span></h2><p class="quiet">Authors write plain words. A maintainer maps them to published terms, so content can move between regions and platforms. Using standard language for Form was agreed on Dec 3. Which vocabulary and values is still open, so the pairings below are a proposal, not a final mapping.</p><dl class="fields">${rows}</dl>`;
+}
+
+function feedbackHtml(m) {
+  const title = esc(m.title);
+  return `<h2>Was this the right fit?</h2>
+  <p class="quiet">Your answer goes to a review queue. It does not change this module until someone reviews it. This is the feedback loop: over time it shows whether a module needs a different level, more reading or an exercise.</p>
+  <p id="fb-buttons">
+    <button class="btn secondary" type="button" data-fb="Right level">Right level</button>
+    <button class="btn secondary" type="button" data-fb="Too easy">Too easy</button>
+    <button class="btn secondary" type="button" data-fb="Too hard">Too hard</button>
+    <button class="btn secondary" type="button" data-fb="Needs more reading">Needs more reading</button>
+    <button class="btn secondary" type="button" data-fb="Needs a hands-on exercise">Needs a hands-on exercise</button>
+  </p>
+  <p id="fb-out" hidden><a class="btn" id="fb-issue" target="_blank" rel="noopener">Open the review-queue item as a GitHub issue</a></p>
+  <script>
+    document.querySelectorAll("#fb-buttons button").forEach((b) => b.addEventListener("click", () => {
+      const body = "Module: ${m.slug}\\nAnswer: " + b.dataset.fb + "\\nWho you are (a role, never a name):\\nWhat would have helped:\\n";
+      document.getElementById("fb-issue").href = "${REPO}/issues/new?title=" + encodeURIComponent("Module feedback: ${title.replace(/"/g, "")}, " + b.dataset.fb) + "&body=" + encodeURIComponent(body);
+      document.getElementById("fb-out").hidden = false;
+    }));
+  </script>`;
+}
+
+function sourceBanner(m) {
+  return m.source === "written-from"
+    ? `<p class="review ok">Written from: ${inline(m.source_note)}</p>`
+    : `<p class="review">Invented for the prototype. Not from a real workshop, and nobody has reviewed it.</p>`;
 }
 
 function modulePage(m) {
@@ -271,10 +352,10 @@ function modulePage(m) {
   const row = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : "");
   const formed = m.formed_from.map((id) => situationById[id]).filter(Boolean);
   const situationsHtml = formed.length
-    ? `<h2>Formed from</h2><p class="quiet">The situation logs this module grew from: what the problem was and what worked.</p><ul class="situations">${formed
+    ? `<h2>Formed from</h2><p class="quiet">The help logs this module grew from: what the problem was and what worked.</p><ul class="situations">${formed
         .map((s) => `<li><span class="meta">${esc(s.date)}, logged by ${esc(s.logged_by)}${s.scale ? `, ${esc(s.scale)}` : ""}</span><p><strong>The problem.</strong> ${inline(s.problem.replace(/\n+/g, " "))}</p><p><strong>What worked.</strong> ${inline(s.worked.replace(/\n+/g, " "))}</p></li>`)
         .join("")}</ul>`
-    : `<h2>Formed from</h2><p class="quiet">No logged situations yet. This module was written from a past workshop.</p>`;
+    : `<h2>Formed from</h2><p class="quiet">No help logs yet. This module was written from a past workshop.</p>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -302,6 +383,7 @@ function modulePage(m) {
 </header>
 <main class="wrap module">
   <img class="thumb-lg" src="../../thumbs/${m.slug}.svg" alt="">
+  ${sourceBanner(m)}
   ${reviewed}
   <h2>About this module</h2>
   <p class="quiet">The module's metadata, from the front matter of <code>${esc(m.file)}</code>.</p>
@@ -315,11 +397,13 @@ function modulePage(m) {
     ${row("Looking after it now", esc(m.maintained_by.join(", ")))}
     ${row("Reviewed by", m.reviewed_by ? esc(m.reviewed_by + (m.reviewed_on ? `, ${m.reviewed_on}` : "")) : "Not yet")}
     ${row("Timing", esc(labels("timing", m.timing)))}
-    ${row("Learner stage", esc(m.learner_stage.join(", ")))}
-    ${row("How support fades", esc(m.support_fades))}
+    ${row("Who it's for", esc(m.who_its_for) + (m.who_its_for ? ' <span class="quiet">Advice, not a gate.</span>' : ""))}
+    ${row("Before you start <span class=\"quiet\">(working name)</span>", esc(m.recommended_experience) + (m.recommended_experience ? ' <span class="quiet">Advice, not a gate.</span>' : ""))}
+    ${row("Form", esc(labels("form", m.form)))}
+    ${row("Skills", m.skill_list.map((k) => `${esc(k.name)} <span class="quiet">(${esc(label("skill_type", k.type))})</span>`).join(", "))}
+    ${row("Home <span class=\"quiet\">(working name)</span>", esc(label("home", m.home)))}
     ${row("Maps to", esc(m.maps_to))}
     ${row("Time", esc(m.time))}
-    ${row("Prerequisites", m.prerequisites.length ? m.prerequisites.map(prereqHtml).join(", ") : "None")}
     ${row("Scope", esc(label("scope", m.scope)))}
     ${row("Tags", esc(m.tags.join(", ")))}
     ${row("Status", esc(m.status))}
@@ -327,9 +411,12 @@ function modulePage(m) {
     ${row("A private way in", esc(m.private_way_in))}
     ${row("A way out", esc(m.way_out))}
   </dl>
+  ${relatedHtml(m)}
+  ${standardsHtml(m)}
   <div class="body">
 ${markdown(m.body)}
   </div>
+  ${feedbackHtml(m)}
   ${situationsHtml}
   <p class="quiet edit"><a href="${REPO}/blob/main/prototypes/module-catalog/${m.file}">Edit this module on GitHub</a></p>
 </main>
@@ -356,5 +443,5 @@ const catalog = {
   starting: STARTING,
   labels: LABELS,
 };
-writeFileSync(join(ROOT, "catalog.js"), `// Generated by build.mjs. Don't edit by hand: edit modules/ and situations/, then run node build.mjs.\nwindow.CATALOG = ${JSON.stringify(catalog, null, 2)};\n`);
+writeFileSync(join(ROOT, "catalog.js"), `// Generated by build.mjs. Don't edit by hand: edit modules/ and help-logs/, then run node build.mjs.\nwindow.CATALOG = ${JSON.stringify(catalog, null, 2)};\n`);
 console.log(`Wrote catalog.js, ${modules.length} module pages and thumbnails.`);

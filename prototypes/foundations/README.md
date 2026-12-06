@@ -1,6 +1,8 @@
 # Foundations check-in (prototype)
 
-A rough probe, not a solution. A first-time upskiller rates themselves on ten "I can" statements, gets a persona for their biggest gap area, then picks one thing to work on and says when. Made-up content only. Nothing is saved or sent.
+A rough probe, not a solution. A first-time upskiller rates themselves on thirteen "I can" statements in three areas (Help, Platforms, Early work), answers one question about their research and interview experience, gets a persona for their biggest gap area, and gets a plan: their unchecked items with up to three pre-starred, a relative deadline for each, an AI tutor prompt, and where to ask for help. Made-up content only. Nothing is saved or sent.
+
+**Version 2 (Dec 6).** The statements now come from [`statements.md`](statements.md), the shared list also used by the working doc *Orientation: core skills (draft)* and meant for the module catalog. Foundations and Orientation are the same moment: before the Cycle starts. Team GitHub skills moved to the [GitHub with a team module](../module-catalog/modules/github-solo-to-team.md). Tech words were cut in favour of an AI tutor prompt and the builder's glossary. The version 1 sections below are kept for the record.
 
 Open it at `/prototypes/foundations/` on the pod site, or open `index.html` straight from disk.
 
@@ -20,7 +22,11 @@ Open it at `/prototypes/foundations/` on the pod site, or open `index.html` stra
 
 Three first-time upskillers: people with little or no technical background who haven't done a Build Cycle.
 
-## Prediction (written Dec 1, 2026, before building or showing)
+## Prediction for version 2 (write before showing)
+
+> TODO(human): the version 1 prediction ("about 5 of 10," pull request as "What's that?") doesn't fit the new list. Write a new one before anyone sees version 2. For example: how many of 13 will be gaps, which area most people's persona comes from, and whether people change the pre-starred items.
+
+## Prediction for version 1 (written Dec 1, 2026, before building or showing)
 
 Most first-timers will answer **"What's that?"** to the pull request statement, and they'll mark **about 5 of 10** statements as not known.
 
@@ -30,7 +36,20 @@ Settled Dec 4, before any showing: the middle answer is now "I've heard of it" (
 
 > TODO(human): one line on why you expect 2 of 3.
 
-## How the persona is chosen
+## How the persona and plan are chosen (version 2)
+
+Every answer that isn't "I can" is a gap. Each area's gaps are divided by its number of statements; the area with the biggest share gives the persona. Ties go to the first area, Help (TODO(human): check the tie rule). The experience question never counts as a gap.
+
+| Persona | Area | Sentence |
+|---|---|---|
+| [The Trail Buddy] (placeholder by Claude, TODO(human)) | A. Help | [Nobody explores alone. Find your trail buddy and the help channel, and every path gets easier.] |
+| The Packer | B. Platforms | "Good explorers check their bags before they leave. A few quick setups and you're ready." |
+| The Scout | C. Early work | "Scouts ask questions and bring back what they find." |
+| The Trail Guide | All "I can" | "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path." |
+
+The plan lists every unchecked item by priority (in `statements.md`). The top three are pre-starred; the learner can change them. Each item shows its relative deadline, why it matters, and "Stuck?": the AI tutor prompt first, then the Cycle's help channel or their buddy, then a workshop on Luma. The observer log records the suggested stars, the final stars, and whether they changed.
+
+## How the persona was chosen (version 1)
 
 Every answer that isn't "I can" is a gap. "I've heard of it" and "What's that?" count the same. Each area's gaps are divided by its number of statements, and the area with the biggest share gives the persona.
 

@@ -185,7 +185,10 @@ const STATEMENTS = [
     text: "I can spot sensitive information, like people's names, passwords, API keys or my employer's data, and remove it before I share anything with an AI tool",
     task: "Teach me what counts as sensitive information when I use AI tools: people's names, contact details, passwords, API keys and an employer's data. Then give me a short practice paragraph of made-up interview notes and let me find what to remove." },
 ];
-const CHOICES = ["I can", "I've heard of it", "What's that?"];
+// Answer labels (builder, Dec 6). Earlier: "I can" / "I've heard of it" / "What's that?".
+// Scoring uses CAN (the first label), so the words can change without breaking it.
+const CHOICES = ["Yep, I can", "Heard of it", "No clue, what's that?"];
+const CAN = CHOICES[0];
 
 // Every AI prompt starts with this (builder, Dec 6). The sentence about not knowing a website was added by Claude. TODO(human): keep or cut.
 const OPENER = "You are a patient tutor helping an adult who is new to tech and getting ready for a Build Cycle at The Upskilling Labs. Use plain, non-technical language. Explain any technical word the first time you use it, and give an everyday analogy. If I get stuck or see an error, ask me what's on my screen. If you don't know a specific website well, say so and guide me from what I describe. Never ask me to paste passwords, API keys or anyone's personal information.";
@@ -261,7 +264,7 @@ function fallback(text, done) {
   t.remove();
 }
 
-const gaps = () => STATEMENTS.map((s, i) => i).filter((i) => answers[i] !== "I can")
+const gaps = () => STATEMENTS.map((s, i) => i).filter((i) => answers[i] !== CAN)
   .sort((x, y) => STATEMENTS[x].priority - STATEMENTS[y].priority);
 
 function renderPlan() {
@@ -308,18 +311,18 @@ function planText() {
 $("start").onclick = () => show("quiz");
 
 $("done").onclick = () => {
-  // Count gaps per area. "I've heard of it" and "What's that?" weigh the same: neither is "I can" (builder, Dec 4).
+  // Count gaps per area. "Heard of it" and "No clue, what's that?" weigh the same: neither is "Yep, I can" (builder, Dec 4).
   const count = {};
   Object.keys(AREAS).forEach((a) => (count[a] = { total: 0, gaps: 0 }));
   STATEMENTS.forEach((s, i) => {
     count[s.area].total++;
-    if (answers[i] !== "I can") count[s.area].gaps++;
+    if (answers[i] !== CAN) count[s.area].gaps++;
   });
   // The area with the biggest share of gaps. Ties go to the first area in AREAS (now Help).
   // TODO(human): is that the tie rule you want? The old rule sent ties to GitHub on your own.
   const share = (a) => count[a].gaps / count[a].total;
   const top = Object.keys(AREAS).sort((x, y) => share(y) - share(x))[0];
-  const allCan = STATEMENTS.every((s, i) => answers[i] === "I can");
+  const allCan = STATEMENTS.every((s, i) => answers[i] === CAN);
   gapArea = allCan ? "ALL" : top;
   const p = PERSONAS[gapArea];
   $("persona").textContent = p.name;
@@ -341,7 +344,7 @@ document.querySelectorAll("[data-copy]").forEach((b) => {
 $("copy-plan").onclick = () => copy(planText(), () => ($("copied").textContent = "Copied. Paste it into your Google Doc."));
 
 $("save").onclick = () => {
-  const tally = { "I can": 0, "I've heard of it": 0, "What's that?": 0 };
+  const tally = Object.fromEntries(CHOICES.map((c) => [c, 0]));
   Object.values(answers).forEach((v) => tally[v]++);
   const name = (i) => STATEMENTS[i].text;
   const final = [...stars];
@@ -349,7 +352,7 @@ $("save").onclick = () => {
   $("log").textContent = [
     "Answers:",
     ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
-    `Totals: ${tally["I can"]} I can, ${tally["I've heard of it"]} I've heard of it, ${tally["What's that?"]} What's that?`,
+    `Totals: ${CHOICES.map((c) => `${tally[c]} ${c}`).join(", ")}`,
     `Experience (research and interviews): ${exp}`,
     `Persona shown: ${gapArea === "ALL" ? "all I can" : AREAS[gapArea]}`,
     `Stars suggested: ${suggested.map(name).join(" | ") || "(none)"}`,

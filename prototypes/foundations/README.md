@@ -38,7 +38,9 @@ Settled Dec 4, before any showing: the middle answer is now "I've heard of it" (
 
 ## How the persona and plan are chosen (version 2)
 
-Every answer that isn't "I can" is a gap. Each area's gaps are divided by its number of statements; the area with the biggest share gives the persona. Ties go to the first area, Help (TODO(human): check the tie rule). The experience question never counts as a gap.
+Answer labels changed Dec 6, before any showing: "Yep, I can," "Heard of it" and "No clue, what's that?" (were "I can," "I've heard of it," "What's that?"). Same meanings.
+
+Every answer that isn't "Yep, I can" is a gap. Each area's gaps are divided by its number of statements; the area with the biggest share gives the persona. Ties go to the first area, Help (TODO(human): check the tie rule). The experience question never counts as a gap.
 
 | Persona | Area | Sentence |
 |---|---|---|

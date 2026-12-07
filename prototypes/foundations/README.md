@@ -1,8 +1,8 @@
-# Foundations check-in (prototype)
+# Foundations Self-Check (Find Your Starting Point) (prototype)
 
-A rough probe, not a solution. A first-time upskiller rates themselves on thirteen "I can" statements in three areas (Help, Platforms, Early work), answers one question about their research and interview experience, gets a persona for their biggest gap area, and gets a plan: their unchecked items with up to three pre-starred, a relative deadline for each, an AI tutor prompt, and where to ask for help. Made-up content only. Nothing is saved or sent.
+A rough probe, not a solution. A first-time upskiller rates themselves on thirteen "I can" statements, grouped under three headings (Help, Platforms, Early work), plus a fourteenth statement about finding out what people need (asked the same way, never counted as a gap), gets a persona for their biggest gap area, and gets a plan: their unchecked items with up to three pre-starred, a relative deadline for each, an AI tutor prompt, and where to ask for help. Made-up content only. Nothing is saved or sent.
 
-**Version 2 (Dec 6).** The statements now come from [`statements.md`](statements.md), the shared list also used by the working doc *Orientation: core skills (draft)* and meant for the module catalog. Foundations and Orientation are the same moment: before the Cycle starts. Team GitHub skills moved to the [GitHub with a team module](../module-catalog/modules/github-solo-to-team.md). Tech words were cut in favour of an AI tutor prompt and the builder's glossary. The version 1 sections below are kept for the record.
+**Version 2 (Dec 6).** The statements now come from [`statements.md`](statements.md), the one place for the Orientation statements, their evidence, the expectations and the open questions (it replaces the working doc *Orientation: core skills (draft)*), and meant for the module catalog. Foundations and Orientation are the same moment: before the Cycle starts. Team GitHub skills moved to the [GitHub with a team module](../module-catalog/modules/github-solo-to-team.md). Tech words were cut in favour of an AI tutor prompt and the builder's glossary. The version 1 sections below are kept for the record.
 
 Open it at `/prototypes/foundations/` on the pod site, or open `index.html` straight from disk.
 
@@ -50,6 +50,12 @@ Every answer that isn't "Yep, I can" is a gap. Each area's gaps are divided by i
 | The Trail Guide | All "I can" | "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path." |
 
 The plan lists every unchecked item by priority (in `statements.md`). The top three are pre-starred; the learner can change them. Each item shows its relative deadline, why it matters, and "Stuck?": the AI tutor prompt first, then the Cycle's help channel or their buddy, then a workshop on Luma. The observer log records the suggested stars, the final stars, and whether they changed.
+
+### Results page (changed Dec 7, before any showing)
+
+In order: a simple line drawing for the persona (two walkers for Help, a backpack for the Packer, binoculars for the Scout, a signpost for the Trail Guide; drawings by Claude), the persona, then the experience statement's one-line reply, then **"Your plan before working on a project"**. The plan has no stars. It lists every item not marked "Yep, I can" as one list in priority order, each showing its "By" deadline (changed Dec 7 from groups by deadline). It's labeled "Recommended, not required." Each item has a tick box (in-page only), "Why", and "Stuck?" (AI tutor prompt, then the help channel or buddy, then Luma). A closed line, "You can already do [n] things", lists the rest. Then the AI tutor prompt for words you don't know (glossary link dropped), a closed "What to expect" (have ready, where sessions happen, time, what you'll make and when, with placeholders for hours, length and dates), and "Save your plan". The observer log records ticked items, and whether "What to expect" was opened and included in the copied plan.
+
+Removed: the stars and pre-starring, "The early weeks" heading, the glossary link, and "Coming once teams form" (TODO(human): where its GitHub team module link goes, if anywhere).
 
 ## How the persona was chosen (version 1)
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foundations check-in</title>
+<title>Foundations Self-Check (Find Your Starting Point)</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 /* Tokens and rules copied from the comment at the top of index.html's <style>.
    Paper background, Geologica, one 14px radius, hairline rules. No cards, no arrows, no gradients. */
 :root {
-  --ink:#00141b; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
+  --ink:#00141b; --forest:#005f68; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
   --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
   --r:14px; --max:640px; --g:16px;
   --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -32,14 +32,21 @@ ol, ul.plan { list-style:none; margin:0; padding:0; }
 ol li, ul.plan li { padding:16px 0; border-top:1px solid var(--rule); }
 ol li:last-child, ul.plan li:last-child { border-bottom:1px solid var(--rule); }
 .stmt { display:block; margin:0 0 8px; }
-.area { display:block; font-size:13px; line-height:20px; color:var(--on-paper-2); text-transform:uppercase; letter-spacing:.06em; }
 .choices { display:flex; flex-wrap:wrap; gap:8px; }
 .choices label { border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; font-size:15px; cursor:pointer; }
 .choices input { margin:0 6px 0 0; accent-color:var(--teal-deep); }
 button { font:inherit; font-weight:600; font-size:16px; background:var(--teal-deep); color:#fff; border:0; border-radius:var(--r); padding:12px 20px; margin:24px 0 0; cursor:pointer; }
 button.small { font-size:14px; padding:4px 12px; margin:8px 0 0; background:transparent; color:var(--teal-deep); border:1px solid var(--rule); }
-button.star { font-size:20px; line-height:24px; padding:0 8px 0 0; margin:0; background:transparent; color:var(--on-paper-2); }
-button.star[aria-pressed="true"] { color:var(--gold); }
+#drawing svg { display:block; width:120px; height:120px; margin:8px 0 8px; }
+#drawing svg * { fill:none; stroke:var(--forest); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+#drawing svg .accent { stroke:var(--gold); }
+input.tick { width:20px; height:20px; margin:2px 8px 0 0; flex:none; accent-color:var(--teal-deep); }
+li.done .stmt { color:var(--on-paper-2); text-decoration:line-through; }
+h3 { font-size:17px; line-height:24px; font-weight:600; margin:24px 0 8px; }
+h3 .meta { display:inline; font-weight:400; margin:0 0 0 8px; }
+.expect h3 { margin:16px 0 4px; }
+.expect ul { margin:0; padding-left:20px; list-style:disc; }
+.expect ul li { border:0; padding:2px 0; }
 button:disabled { opacity:.4; cursor:default; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
 .row { display:flex; align-items:flex-start; gap:4px; }
@@ -60,20 +67,15 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
   <section id="intro">
     <!-- Updated Dec 6 for the A/B/C areas (same moment as Orientation). TODO(human): rewrite in your voice, or keep. -->
     <h1>What are your foundations?</h1>
-    <p>Before your Build Cycle starts, see what you already know and what to set up first. Thirteen quick questions and one about your experience. There are no wrong answers.</p>
+    <p>Before your Build Cycle starts, see what you already know and what to set up first. Fourteen quick questions. There are no wrong answers.</p>
     <button type="button" id="start">Start</button>
   </section>
 
   <!-- Screen 2: the statements -->
   <section id="quiz" hidden>
     <p>For each one, pick the answer that fits you today.</p>
-    <ol id="list"></ol>
-
-    <!-- Experience question: research and interviews. Not a gap (builder, Dec 6). -->
-    <h2>One more</h2>
-    <p class="stmt">Have you done something like this before, at work, school or in your community?</p>
-    <p class="quiet">For example: customer or user interviews, surveys, market research, journalism, case work, or looking into a problem before proposing a fix.</p>
-    <div class="choices" id="exp"></div>
+    <!-- One heading per area, then its statements (builder, Dec 6). The experience statement is built at the end of the last area. -->
+    <div id="list"></div>
 
     <button type="button" id="done" disabled>[See my results]</button>
     <p class="quiet" id="left"></p>
@@ -82,22 +84,30 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
   <!-- Screen 3: result and plan -->
   <section id="result" hidden>
     <p class="quiet">[Result heading, e.g. "You're..."]</p>
+    <!-- A simple line drawing per persona (builder asked, Dec 7; drawings by Claude). TODO(human): check each fits. -->
+    <div id="drawing" aria-hidden="true"></div>
     <h1 id="persona"></h1>
     <p id="line"></p>
 
-    <div id="plan-wrap">
-      <h2>Your plan before kickoff</h2>
-      <!-- Pre-starred: the top 3 unchecked by priority. The learner can change the stars (builder, Dec 6). -->
-      <p class="quiet">We starred up to three to start with. Change the stars to what matters most to you.</p>
-      <ul class="plan" id="plan"></ul>
-    </div>
-
-    <!-- All "I can" (Trail Guide). -->
-    <p id="helper" hidden>Find someone who is working on these foundations and see if you can help share or explain.</p>
-
-    <h2>The early weeks</h2>
+    <!-- Experience statement reply: kept, no heading (builder: keep the experience statement, Dec 7). -->
     <p id="exp-line"></p>
 
+    <!-- Plan: one list in priority order, no stars, no deadline groups (builder, Dec 7). Tick boxes are in-page only; nothing is saved. -->
+    <div id="plan-wrap">
+      <h2>Your plan before working on a project</h2>
+      <p id="plan-summary"></p>
+      <p class="quiet">Recommended, not required.</p>
+      <div id="plan"></div>
+      <details id="can-wrap">
+        <summary id="can-summary"></summary>
+        <ul class="plan" id="can-list"></ul>
+      </details>
+    </div>
+
+    <!-- All "Yep, I can" (Trail Guide). -->
+    <p id="helper" hidden>Find someone who is working on these foundations and see if you can help share or explain.</p>
+
+    <!-- AI tutor prompt for words: kept; glossary link dropped (Claude's reading of "show AI statement", Dec 7). TODO(human): confirm. -->
     <h2>Words you don't know?</h2>
     <p>Ask an AI tutor the questions you'd feel silly asking out loud. Try words like ship, repo, branch, pull request, front end and back end, or API key.</p>
     <details>
@@ -105,11 +115,34 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
       <pre id="words-prompt"></pre>
       <button type="button" class="small" data-copy="words-prompt">Copy prompt</button>
     </details>
-    <!-- TODO(human): the URL of your interactive glossary. -->
-    <p class="meta">Or look it up in the <a href="#" id="glossary">[glossary: add link]</a>.</p>
 
-    <h2>Coming once teams form</h2>
-    <p>Branches, pull requests and merging your team's work are covered in <a href="https://c04-scaffolding.vercel.app/prototypes/module-catalog/m/github-solo-to-team/">GitHub, from working alone to working as a team</a>.</p>
+    <!-- "Coming once teams form" removed (Dec 7). It linked the module "GitHub, from working alone to working as a team":
+         https://c04-scaffolding.vercel.app/prototypes/module-catalog/m/github-solo-to-team/
+         TODO(human): where should that link go, if anywhere? -->
+
+    <!-- What to expect: from "Expectations" in statements.md. Placeholders, not numbers, for hours, length and dates. -->
+    <details id="expect" class="expect">
+      <summary>What to expect</summary>
+      <h3>Have ready</h3>
+      <ul>
+        <li>An up-to-date computer and browser, with some free storage.</li>
+        <li>A laptop charger, headphones with a mic, decent Wi-Fi, and a hotspot as backup.</li>
+      </ul>
+      <h3>Where sessions happen</h3>
+      <ul>
+        <li>Some sessions are in person and some are online.</li>
+        <li>Know the venue, parking or transit, and what to bring (laptop, charger, ID).</li>
+      </ul>
+      <h3>Time</h3>
+      <ul>
+        <li>About [hours] a week for [length] weeks. Block the time on your calendar now.</li>
+      </ul>
+      <h3>What you'll make, and when</h3>
+      <ul>
+        <li>[What you'll make] by [date], shown at [demo day or showcase].</li>
+      </ul>
+      <label><input type="checkbox" id="expect-include" checked> Include this in my copied plan</label>
+    </details>
 
     <h2>Save your plan</h2>
     <ol class="quiet" style="list-style:decimal; padding-left:20px;">
@@ -142,7 +175,7 @@ const AREAS = {
   C: "Early work",
 };
 
-// priority: the order in the plan; the top 3 unchecked are pre-starred. First pass by Claude. TODO(human): check the order.
+// priority: the order of the plan. First pass by Claude. TODO(human): check the order.
 // by: relative deadline (builder, Dec 6).
 const STATEMENTS = [
   { area: "A", priority: 2, by: "Before kickoff", why: "Questions, help and announcements happen in Slack.",
@@ -179,7 +212,7 @@ const STATEMENTS = [
     text: "I can connect Claude (or my preferred AI tool) to GitHub",
     task: "I want to connect Claude (or another AI tool I use) to my GitHub account. Explain what connecting does and what access I'm giving, then walk me through it one step at a time. Wait for me to say \"done\" before the next step." },
   { area: "C", priority: 12, by: "Before kickoff", why: "So the early research makes sense.",
-    text: "I can explain how the Build Cycle works: first we explore the problem (in pods), then we build something grounded in reality (in project teams)",
+    text: "I can explain how the Build Cycle works: my pod explores the problem first, then splits into project teams that build",
     task: "I'm joining a Build Cycle: first we explore a problem as a group, then we build something in a small team. Explain why you'd explore a problem before building, with an everyday analogy, then ask me two questions to check I understood." },
   { area: "C", priority: 13, by: "Before your first interview", why: "You'll handle other people's words.",
     text: "I can spot sensitive information, like people's names, passwords, API keys or my employer's data, and remove it before I share anything with an AI tool",
@@ -197,9 +230,11 @@ const prompt = (task) => OPENER + "\n\n" + task;
 
 // Experience question: one question for research and interviews (Claude's choice. TODO(human): split it if you'd rather).
 const EXP = {
-  "Yes, often": "You'll be a big help in the early weeks. Tell your pod; others will learn from you.",
-  "A few times": "You'll build on what you know. Here's how the Labs does it: the <a href=\"https://github.com/wash-TheUpskillingLabs/c04/blob/main/prompts/archaeology.md\">C04 interview prompt</a>.",
-  "Not yet": "That's exactly what the early weeks are for. You'll learn it with your pod: see <a href=\"https://c04-scaffolding.vercel.app/prototypes/participant-guide/\">how the Build Cycle works</a>.",
+  // Replies mapped from "Yes, often" / "A few times" / "Not yet" to the new labels (builder, Dec 6).
+  // TODO(human): "Heard of it" was "A few times"; its reply is reworded by Claude to fit. Check it.
+  [CHOICES[0]]: "You'll be a big help in the early weeks. Tell your pod; others will learn from you.",
+  [CHOICES[1]]: "You've got a head start. Here's how the Labs does it: the <a href=\"https://github.com/wash-TheUpskillingLabs/c04/blob/main/prompts/archaeology.md\">C04 interview prompt</a>.",
+  [CHOICES[2]]: "That's exactly what the early weeks are for. You'll learn it with your pod: see <a href=\"https://c04-scaffolding.vercel.app/prototypes/participant-guide/\">how the Build Cycle works</a>.",
 };
 
 // One persona per area: the area with the biggest share of gaps. Explorer theme from the builder (Dec 1 to 4).
@@ -212,18 +247,38 @@ const PERSONAS = {
   ALL: { name: "The Trail Guide", line: "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path." },
 };
 
+// Simple line drawings, one per persona. Stroke colours come from the CSS (forest, with gold for one accent).
+const DRAWINGS = {
+  // Help, the Trail Buddy: two walkers side by side on a path.
+  A: `<svg viewBox="0 0 120 120"><circle cx="42" cy="30" r="9"/><path d="M42 39v30M42 50l-12 10M42 50l12 8M42 69l-10 24M42 69l10 24"/><circle cx="78" cy="30" r="9"/><path d="M78 39v30M78 50l-12 8M78 50l12 10M78 69l-10 24M78 69l10 24"/><path class="accent" d="M10 108q50-14 100 0"/></svg>`,
+  // Platforms, the Packer: a backpack.
+  B: `<svg viewBox="0 0 120 120"><path d="M46 30q14-14 28 0"/><rect x="32" y="30" width="56" height="70" rx="14"/><path d="M32 56h56"/><rect class="accent" x="46" y="66" width="28" height="18" rx="4"/></svg>`,
+  // Early work, the Scout: binoculars.
+  C: `<svg viewBox="0 0 120 120"><circle cx="38" cy="74" r="18"/><circle cx="82" cy="74" r="18"/><path d="M30 58l8-24h12l6 24M90 58l-8-24H70l-6 24M56 50h8"/><circle class="accent" cx="38" cy="74" r="7"/><circle class="accent" cx="82" cy="74" r="7"/></svg>`,
+  // All "Yep, I can", the Trail Guide: a signpost.
+  ALL: `<svg viewBox="0 0 120 120"><path d="M60 16v92M40 108h40"/><path d="M60 30h34l10 10-10 10H60"/><path class="accent" d="M60 58H26L16 68l10 10h34"/></svg>`,
+};
+
 const $ = (id) => document.getElementById(id);
 const answers = {};
 let exp = "";
-let stars = new Set();
-let suggested = [];
+let ticked = new Set();
+let expectOpened = false;
 let gapArea = "";
 
-// Build the list.
+// Build the list: a heading each time the area changes, then that area's statements.
+let shownArea = null, ol = null;
 STATEMENTS.forEach((s, i) => {
+  if (s.area !== shownArea) {
+    shownArea = s.area;
+    const h = document.createElement("h2");
+    h.textContent = AREAS[s.area];
+    ol = document.createElement("ol");
+    $("list").append(h, ol);
+  }
   const li = document.createElement("li");
   const name = "s" + i;
-  li.innerHTML = `<span class="area">${AREAS[s.area]}</span><span class="stmt"></span><div class="choices">` +
+  li.innerHTML = `<span class="stmt"></span><div class="choices">` +
     CHOICES.map((c) => `<label><input type="radio" name="${name}" value="${c}">${c}</label>`).join("") + `</div>`;
   li.querySelector(".stmt").textContent = s.text;
   if (s.example) {
@@ -234,8 +289,16 @@ STATEMENTS.forEach((s, i) => {
     li.appendChild(d);
   }
   li.addEventListener("change", (e) => { if (e.target.name === name) { answers[i] = e.target.value; update(); } });
-  $("list").appendChild(li);
+  ol.appendChild(li);
 });
+// The experience statement: looks like the others, sits last in the last area, but never counts as a gap (v2, Dec 6).
+{
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="stmt">I can find out what people need before building something for them</span>` +
+    `<p class="quiet">For example: customer or user interviews, surveys, market research, journalism, or case work.</p>` +
+    `<div class="choices" id="exp"></div>`;
+  ol.appendChild(li);
+}
 $("exp").innerHTML = Object.keys(EXP).map((c) => `<label><input type="radio" name="exp" value="${c}">${c}</label>`).join("");
 $("exp").addEventListener("change", (e) => { exp = e.target.value; update(); });
 
@@ -267,45 +330,63 @@ function fallback(text, done) {
 const gaps = () => STATEMENTS.map((s, i) => i).filter((i) => answers[i] !== CAN)
   .sort((x, y) => STATEMENTS[x].priority - STATEMENTS[y].priority);
 
+function planRow(i) {
+  const s = STATEMENTS[i];
+  const li = document.createElement("li");
+  li.innerHTML =
+    `<div class="row"><input type="checkbox" class="tick" aria-label="Done"><div>` +
+    `<span class="stmt"></span><p class="meta"></p>` +
+    `<details><summary>Stuck?</summary><ol class="help" style="list-style:decimal;">` +
+    `<li style="border:0;padding:4px 0;">Ask an AI tutor. Copy this prompt into the AI tool you use:<pre></pre>` +
+    `<button type="button" class="small">Copy prompt</button></li>` +
+    `<li style="border:0;padding:4px 0;">Ask in the Cycle's help channel on Slack, or ask your buddy.</li>` +
+    `<li style="border:0;padding:4px 0;">Find a workshop on Luma.</li>` +
+    `</ol></details></div></div>`;
+  const tick = li.querySelector(".tick");
+  tick.checked = ticked.has(i);
+  li.classList.toggle("done", tick.checked);
+  tick.onchange = () => { tick.checked ? ticked.add(i) : ticked.delete(i); li.classList.toggle("done", tick.checked); };
+  li.querySelector(".stmt").textContent = s.text;
+  li.querySelector(".meta").textContent = `By: ${s.by}. Why: ${s.why}`;
+  const pre = li.querySelector("pre");
+  pre.textContent = prompt(s.task);
+  const btn = li.querySelector("button.small");
+  btn.onclick = () => copy(pre.textContent, () => (btn.textContent = "Copied"));
+  return li;
+}
+
+// One list in priority order, no deadline groups (builder, Dec 7).
 function renderPlan() {
-  const list = $("plan");
-  list.innerHTML = "";
-  gaps().forEach((i) => {
-    const s = STATEMENTS[i];
-    const li = document.createElement("li");
-    li.innerHTML =
-      `<div class="row"><button type="button" class="star" aria-label="Star this"></button><div>` +
-      `<span class="stmt"></span><p class="meta"></p>` +
-      `<details><summary>Stuck?</summary><ol class="help" style="list-style:decimal;">` +
-      `<li style="border:0;padding:4px 0;">Ask an AI tutor. Copy this prompt into the AI tool you use:<pre></pre>` +
-      `<button type="button" class="small">Copy prompt</button></li>` +
-      `<li style="border:0;padding:4px 0;">Ask in the Cycle's help channel on Slack, or ask your buddy.</li>` +
-      `<li style="border:0;padding:4px 0;">Find a workshop on Luma.</li>` +
-      `</ol></details></div></div>`;
-    const star = li.querySelector(".star");
-    const on = stars.has(i);
-    star.textContent = on ? "★" : "☆";
-    star.setAttribute("aria-pressed", on ? "true" : "false");
-    star.onclick = () => { stars.has(i) ? stars.delete(i) : stars.add(i); renderPlan(); };
-    li.querySelector(".stmt").textContent = s.text;
-    li.querySelector(".meta").textContent = `By: ${s.by}. Why: ${s.why}`;
-    const pre = li.querySelector("pre");
-    pre.textContent = prompt(s.task);
-    const btn = li.querySelector("button.small");
-    btn.onclick = () => copy(pre.textContent, () => (btn.textContent = "Copied"));
-    list.appendChild(li);
+  const wrap = $("plan");
+  wrap.innerHTML = "";
+  const n = gaps().length;
+  $("plan-summary").textContent = `${n} ${n === 1 ? "thing" : "things"} to do. Start at the top.`;
+  const ul = document.createElement("ul");
+  ul.className = "plan";
+  gaps().forEach((i) => ul.appendChild(planRow(i)));
+  wrap.appendChild(ul);
+  const can = STATEMENTS.map((s, i) => i).filter((i) => answers[i] === CAN);
+  $("can-summary").textContent = `You can already do ${can.length} ${can.length === 1 ? "thing" : "things"} ✓`;
+  $("can-list").innerHTML = "";
+  can.forEach((i) => { const li = document.createElement("li"); li.textContent = STATEMENTS[i].text; $("can-list").appendChild(li); });
+  $("can-wrap").hidden = can.length === 0;
+}
+
+function expectText() {
+  const out = ["", "What to expect"];
+  $("expect").querySelectorAll("h3").forEach((h) => {
+    out.push(h.textContent);
+    h.nextElementSibling.querySelectorAll("li").forEach((li) => out.push(`- ${li.textContent}`));
   });
+  return out;
 }
 
 function planText() {
-  const order = gaps().sort((x, y) => (stars.has(y) - stars.has(x)) || (STATEMENTS[x].priority - STATEMENTS[y].priority));
-  return [
-    "My Build Cycle plan",
-    "",
-    ...order.map((i) => `${stars.has(i) ? "★" : "☐"} ${STATEMENTS[i].text} (by: ${STATEMENTS[i].by})`),
-    "",
-    "Stuck? 1. Ask an AI tutor. 2. Ask in the Cycle's help channel on Slack, or ask my buddy. 3. Find a workshop on Luma.",
-  ].join("\n");
+  const lines = ["My Build Cycle plan", ""];
+  gaps().forEach((i) => lines.push(`${ticked.has(i) ? "[x] done:" : "[ ]"} ${STATEMENTS[i].text} (by: ${STATEMENTS[i].by})`));
+  lines.push("", "Stuck? 1. Ask an AI tutor. 2. Ask in the Cycle's help channel on Slack, or ask my buddy. 3. Find a workshop on Luma.");
+  if ($("expect-include").checked) lines.push(...expectText());
+  return lines.join("\n");
 }
 
 $("start").onclick = () => show("quiz");
@@ -326,10 +407,10 @@ $("done").onclick = () => {
   gapArea = allCan ? "ALL" : top;
   const p = PERSONAS[gapArea];
   $("persona").textContent = p.name;
+  $("drawing").innerHTML = DRAWINGS[gapArea] || "";
   $("line").textContent = p.line;
 
-  suggested = gaps().slice(0, 3);
-  stars = new Set(suggested);
+  ticked = new Set();
   renderPlan();
   $("plan-wrap").hidden = allCan;
   $("helper").hidden = !allCan;
@@ -337,6 +418,7 @@ $("done").onclick = () => {
   show("result");
 };
 
+$("expect").addEventListener("toggle", () => { if ($("expect").open) expectOpened = true; });
 $("words-prompt").textContent = prompt(WORDS_TASK);
 document.querySelectorAll("[data-copy]").forEach((b) => {
   b.onclick = () => copy($(b.dataset.copy).textContent, () => (b.textContent = "Copied"));
@@ -347,17 +429,15 @@ $("save").onclick = () => {
   const tally = Object.fromEntries(CHOICES.map((c) => [c, 0]));
   Object.values(answers).forEach((v) => tally[v]++);
   const name = (i) => STATEMENTS[i].text;
-  const final = [...stars];
-  const changed = final.length !== suggested.length || final.some((i) => !suggested.includes(i));
   $("log").textContent = [
     "Answers:",
     ...STATEMENTS.map((s, i) => `  ${answers[i]}: ${s.text}`),
     `Totals: ${CHOICES.map((c) => `${tally[c]} ${c}`).join(", ")}`,
     `Experience (research and interviews): ${exp}`,
     `Persona shown: ${gapArea === "ALL" ? "all I can" : AREAS[gapArea]}`,
-    `Stars suggested: ${suggested.map(name).join(" | ") || "(none)"}`,
-    `Stars at the end: ${final.map(name).join(" | ") || "(none)"}`,
-    `Changed the stars: ${changed ? "yes" : "no"}`,
+    `Ticked as done: ${[...ticked].map(name).join(" | ") || "(none)"}`,
+    `Opened "What to expect": ${expectOpened ? "yes" : "no"}`,
+    `"What to expect" included in copied plan: ${$("expect-include").checked ? "yes" : "no"}`,
   ].join("\n");
   show("end");
 };

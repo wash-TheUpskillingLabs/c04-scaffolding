@@ -51,6 +51,12 @@ Every answer that isn't "Yep, I can" is a gap. Each area's gaps are divided by i
 
 The plan lists every unchecked item by priority (in `statements.md`). The top three are pre-starred; the learner can change them. Each item shows its relative deadline, why it matters, and "Stuck?": the AI tutor prompt first, then the Cycle's help channel or their buddy, then a workshop on Luma. The observer log records the suggested stars, the final stars, and whether they changed.
 
+### Results page (changed Dec 7, before any showing)
+
+In order: the persona, then the experience statement's one-line reply, then **"Your plan before kickoff"**. The plan has no stars. It lists every item not marked "Yep, I can", grouped by deadline (Before kickoff, First week, Before the first assignment, Before the hackathon, Before your first interview), with priority order inside each group, empty groups hidden. It's labeled "Recommended, not required." Each item has a tick box (in-page only), "Why", and "Stuck?" (AI tutor prompt, then the help channel or buddy, then Luma). A closed line, "You can already do [n] things", lists the rest. Then the AI tutor prompt for words you don't know (glossary link dropped), a closed "What to expect" (have ready, where sessions happen, time, what you'll make and when, with placeholders for hours, length and dates), and "Save your plan". The observer log records ticked items, and whether "What to expect" was opened and included in the copied plan.
+
+Removed: the stars and pre-starring, "The early weeks" heading, the glossary link, and "Coming once teams form" (TODO(human): where its GitHub team module link goes, if anywhere).
+
 ## How the persona was chosen (version 1)
 
 Every answer that isn't "I can" is a gap. "I've heard of it" and "What's that?" count the same. Each area's gaps are divided by its number of statements, and the area with the biggest share gives the persona.

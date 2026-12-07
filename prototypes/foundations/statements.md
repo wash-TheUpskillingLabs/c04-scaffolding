@@ -35,7 +35,7 @@ Draft wording. The builder decides every statement, area, priority and deadline.
 | 9 | B | I can find a folder in a GitHub repo (repository) and open the files in it. | 6 | Before the first assignment | Individual work goes to set folders in the repo. | `c03-civics-elections/guides/what-to-expect-from-pod-to-hackathon.md` |
 | 10 | B | I can add a file to a folder in a GitHub repo. | 7 | Before the first assignment | That's how you turn in individual work. | `emails/06`; `slack-posts.md` (trouble adding files; Google folder workaround) |
 | 11 | B | I can connect Claude (or my preferred AI tool) to GitHub. | 11 | Before the hackathon | Lets AI help you work on the files in your repo. | #42 (wanted to learn "how to connect your things to GitHub"); C04 README |
-| 12 | C | I can explain how the Build Cycle works: first we explore the problem (in pods), then we build something grounded in reality (in project teams). | 12 | Before kickoff | So the early research makes sense. | `frame-innovation-review.md` (make it "very clear from the very beginning") |
+| 12 | C | I can explain how the Build Cycle works: my pod explores the problem first, then splits into project teams that build. | 12 | Before kickoff | So the early research makes sense. | `frame-innovation-review.md` (make it "very clear from the very beginning") |
 | 13 | C | I can spot sensitive information, like people's names, passwords, API keys or my employer's data, and remove it before I share anything with an AI tool. | 13 | Before your first interview | You'll handle other people's words. | #23 (employer didn't want its information "going into algorithms") |
 
 ## Experience statement (not a gap)

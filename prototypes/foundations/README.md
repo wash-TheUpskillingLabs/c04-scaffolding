@@ -1,4 +1,4 @@
-# Foundations check-in (prototype)
+# Foundations Self-Check (Find Your Starting Point) (prototype)
 
 A rough probe, not a solution. A first-time upskiller rates themselves on thirteen "I can" statements, grouped under three headings (Help, Platforms, Early work), plus a fourteenth statement about finding out what people need (asked the same way, never counted as a gap), gets a persona for their biggest gap area, and gets a plan: their unchecked items with up to three pre-starred, a relative deadline for each, an AI tutor prompt, and where to ask for help. Made-up content only. Nothing is saved or sent.
 

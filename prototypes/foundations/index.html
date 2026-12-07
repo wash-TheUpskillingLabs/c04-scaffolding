@@ -12,7 +12,7 @@
 /* Tokens and rules copied from the comment at the top of index.html's <style>.
    Paper background, Geologica, one 14px radius, hairline rules. No cards, no arrows, no gradients. */
 :root {
-  --ink:#00141b; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
+  --ink:#00141b; --forest:#005f68; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
   --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
   --r:14px; --max:640px; --g:16px;
   --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -37,6 +37,9 @@ ol li:last-child, ul.plan li:last-child { border-bottom:1px solid var(--rule); }
 .choices input { margin:0 6px 0 0; accent-color:var(--teal-deep); }
 button { font:inherit; font-weight:600; font-size:16px; background:var(--teal-deep); color:#fff; border:0; border-radius:var(--r); padding:12px 20px; margin:24px 0 0; cursor:pointer; }
 button.small { font-size:14px; padding:4px 12px; margin:8px 0 0; background:transparent; color:var(--teal-deep); border:1px solid var(--rule); }
+#drawing svg { display:block; width:120px; height:120px; margin:8px 0 8px; }
+#drawing svg * { fill:none; stroke:var(--forest); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+#drawing svg .accent { stroke:var(--gold); }
 input.tick { width:20px; height:20px; margin:2px 8px 0 0; flex:none; accent-color:var(--teal-deep); }
 li.done .stmt { color:var(--on-paper-2); text-decoration:line-through; }
 h3 { font-size:17px; line-height:24px; font-weight:600; margin:24px 0 8px; }
@@ -81,13 +84,15 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
   <!-- Screen 3: result and plan -->
   <section id="result" hidden>
     <p class="quiet">[Result heading, e.g. "You're..."]</p>
+    <!-- A simple line drawing per persona (builder asked, Dec 7; drawings by Claude). TODO(human): check each fits. -->
+    <div id="drawing" aria-hidden="true"></div>
     <h1 id="persona"></h1>
     <p id="line"></p>
 
     <!-- Experience statement reply: kept, no heading (builder: keep the experience statement, Dec 7). -->
     <p id="exp-line"></p>
 
-    <!-- Plan grouped by deadline, no stars (builder, Dec 7). Tick boxes are in-page only; nothing is saved. -->
+    <!-- Plan: one list in priority order, no stars, no deadline groups (builder, Dec 7). Tick boxes are in-page only; nothing is saved. -->
     <div id="plan-wrap">
       <h2>Your plan before working on a project</h2>
       <p id="plan-summary"></p>
@@ -170,7 +175,7 @@ const AREAS = {
   C: "Early work",
 };
 
-// priority: the order within each deadline group in the plan. First pass by Claude. TODO(human): check the order.
+// priority: the order of the plan. First pass by Claude. TODO(human): check the order.
 // by: relative deadline (builder, Dec 6).
 const STATEMENTS = [
   { area: "A", priority: 2, by: "Before kickoff", why: "Questions, help and announcements happen in Slack.",
@@ -242,13 +247,23 @@ const PERSONAS = {
   ALL: { name: "The Trail Guide", line: "You've got the foundations down and you're ready to join a crew. Now you can help newer explorers find the path." },
 };
 
+// Simple line drawings, one per persona. Stroke colours come from the CSS (forest, with gold for one accent).
+const DRAWINGS = {
+  // Help, the Trail Buddy: two walkers side by side on a path.
+  A: `<svg viewBox="0 0 120 120"><circle cx="42" cy="30" r="9"/><path d="M42 39v30M42 50l-12 10M42 50l12 8M42 69l-10 24M42 69l10 24"/><circle cx="78" cy="30" r="9"/><path d="M78 39v30M78 50l-12 8M78 50l12 10M78 69l-10 24M78 69l10 24"/><path class="accent" d="M10 108q50-14 100 0"/></svg>`,
+  // Platforms, the Packer: a backpack.
+  B: `<svg viewBox="0 0 120 120"><path d="M46 30q14-14 28 0"/><rect x="32" y="30" width="56" height="70" rx="14"/><path d="M32 56h56"/><rect class="accent" x="46" y="66" width="28" height="18" rx="4"/></svg>`,
+  // Early work, the Scout: binoculars.
+  C: `<svg viewBox="0 0 120 120"><circle cx="38" cy="74" r="18"/><circle cx="82" cy="74" r="18"/><path d="M30 58l8-24h12l6 24M90 58l-8-24H70l-6 24M56 50h8"/><circle class="accent" cx="38" cy="74" r="7"/><circle class="accent" cx="82" cy="74" r="7"/></svg>`,
+  // All "Yep, I can", the Trail Guide: a signpost.
+  ALL: `<svg viewBox="0 0 120 120"><path d="M60 16v92M40 108h40"/><path d="M60 30h34l10 10-10 10H60"/><path class="accent" d="M60 58H26L16 68l10 10h34"/></svg>`,
+};
+
 const $ = (id) => document.getElementById(id);
 const answers = {};
 let exp = "";
 let ticked = new Set();
 let expectOpened = false;
-// Plan groups, in this order (builder, Dec 7). Empty groups are hidden.
-const GROUPS = ["Before kickoff", "First week", "Before the first assignment", "Before the hackathon", "Before your first interview"];
 let gapArea = "";
 
 // Build the list: a heading each time the area changes, then that area's statements.
@@ -332,7 +347,7 @@ function planRow(i) {
   li.classList.toggle("done", tick.checked);
   tick.onchange = () => { tick.checked ? ticked.add(i) : ticked.delete(i); li.classList.toggle("done", tick.checked); };
   li.querySelector(".stmt").textContent = s.text;
-  li.querySelector(".meta").textContent = `Why: ${s.why}`;
+  li.querySelector(".meta").textContent = `By: ${s.by}. Why: ${s.why}`;
   const pre = li.querySelector("pre");
   pre.textContent = prompt(s.task);
   const btn = li.querySelector("button.small");
@@ -340,24 +355,16 @@ function planRow(i) {
   return li;
 }
 
-const inGroup = (g) => gaps().filter((i) => STATEMENTS[i].by === g);
-
+// One list in priority order, no deadline groups (builder, Dec 7).
 function renderPlan() {
   const wrap = $("plan");
   wrap.innerHTML = "";
   const n = gaps().length;
-  $("plan-summary").textContent = `${n} ${n === 1 ? "thing" : "things"} to do before your Cycle. Start with the first group.`;
-  GROUPS.forEach((g) => {
-    const items = inGroup(g);
-    if (!items.length) return;
-    const h = document.createElement("h3");
-    h.innerHTML = `<span></span><span class="meta">${items.length} to do</span>`;
-    h.firstChild.textContent = g;
-    const ul = document.createElement("ul");
-    ul.className = "plan";
-    items.forEach((i) => ul.appendChild(planRow(i)));
-    wrap.append(h, ul);
-  });
+  $("plan-summary").textContent = `${n} ${n === 1 ? "thing" : "things"} to do. Start at the top.`;
+  const ul = document.createElement("ul");
+  ul.className = "plan";
+  gaps().forEach((i) => ul.appendChild(planRow(i)));
+  wrap.appendChild(ul);
   const can = STATEMENTS.map((s, i) => i).filter((i) => answers[i] === CAN);
   $("can-summary").textContent = `You can already do ${can.length} ${can.length === 1 ? "thing" : "things"} ✓`;
   $("can-list").innerHTML = "";
@@ -375,13 +382,8 @@ function expectText() {
 }
 
 function planText() {
-  const lines = ["My Build Cycle plan"];
-  GROUPS.forEach((g) => {
-    const items = inGroup(g);
-    if (!items.length) return;
-    lines.push("", g);
-    items.forEach((i) => lines.push(`${ticked.has(i) ? "[x] done:" : "[ ]"} ${STATEMENTS[i].text}`));
-  });
+  const lines = ["My Build Cycle plan", ""];
+  gaps().forEach((i) => lines.push(`${ticked.has(i) ? "[x] done:" : "[ ]"} ${STATEMENTS[i].text} (by: ${STATEMENTS[i].by})`));
   lines.push("", "Stuck? 1. Ask an AI tutor. 2. Ask in the Cycle's help channel on Slack, or ask my buddy. 3. Find a workshop on Luma.");
   if ($("expect-include").checked) lines.push(...expectText());
   return lines.join("\n");
@@ -405,6 +407,7 @@ $("done").onclick = () => {
   gapArea = allCan ? "ALL" : top;
   const p = PERSONAS[gapArea];
   $("persona").textContent = p.name;
+  $("drawing").innerHTML = DRAWINGS[gapArea] || "";
   $("line").textContent = p.line;
 
   ticked = new Set();

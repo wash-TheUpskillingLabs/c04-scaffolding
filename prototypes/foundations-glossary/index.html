@@ -95,7 +95,10 @@ p { margin:0 0 16px; text-wrap:pretty; }
 .ask-thanks { margin:8px 0 0; color:var(--forest); font-weight:600; }
 @media (max-width:520px) { .pics { grid-template-columns:1fr; } }
 
-footer { color:var(--on-paper-2); font-size:15px; line-height:24px; padding:0 0 48px; }
+.note { font-size:15px; line-height:24px; margin:0 auto 0; padding-bottom:8px; }
+footer { background:var(--navy); color:var(--on-dark-2); font-size:15px; line-height:24px; padding:32px 0 40px; margin-top:40px; }
+footer a { color:var(--on-dark); }
+footer p { color:inherit; margin:0 0 8px; }
 </style>
 </head>
 <body>
@@ -113,8 +116,13 @@ footer { color:var(--on-paper-2); font-size:15px; line-height:24px; padding:0 0 
   <section id="panel" aria-live="polite"></section>
 </main>
 
-<footer class="wrap">
-  <p>Some of these words are still being defined by the pods, so ask if a word is used differently in your group.</p>
+<p class="wrap quiet note">Some of these words are still being defined by the pods, so ask if a word is used differently in your group.</p>
+
+<footer>
+  <div class="wrap">
+    <p>A prototype of the <a href="/">Scaffolding pod</a>, <a href="https://github.com/wash-TheUpskillingLabs/c04">Build Cycle C04</a>, The Upskilling Labs of Greater Washington.</p>
+    <p>This site is a prototype we're building as we use it. Licensed CC BY 4.0: share it, adapt it, credit us.</p>
+  </div>
 </footer>
 
 <script src="art.js"></script>

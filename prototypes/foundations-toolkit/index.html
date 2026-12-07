@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations Toolkit</title>
+<meta name="description" content="A rough prototype: one front door for a first-time Upskiller, from signing up through the first weeks of a Build Cycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..800,0..100&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from prototypes/foundations-glossary/index.html (which copies the pod's index.html). */
+:root {
+  --ink:#00141b; --navy:#03232a; --forest:#005f68; --teal:#0094a0; --teal-deep:#007882;
+  --paper:#f6f4ef; --gold:#cfab67;
+  --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
+  --on-dark:rgba(255,255,255,.95); --on-dark-2:rgba(255,255,255,.64);
+  --r:14px; --max:760px; --g:clamp(16px,5vw,48px);
+  --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html, body { background:var(--paper); }
+body { margin:0; font-family:var(--font); font-size:17px; line-height:28px; color:var(--on-paper); -webkit-font-smoothing:antialiased; }
+a { color:var(--teal-deep); text-underline-offset:3px; }
+a:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+.wrap { max-width:var(--max); margin:0 auto; padding:0 var(--g); }
+p { margin:0 0 16px; text-wrap:pretty; }
+h2 { font-size:24px; line-height:32px; font-weight:600; letter-spacing:-.02em; margin:0 0 8px; }
+
+/* Drawings: no fill, currentColor strokes, gold on one detail. */
+.art svg { display:block; width:100%; height:100%; }
+
+/* Header */
+.cover { background:var(--ink); color:var(--on-dark); padding:40px 0 44px; }
+.cover .wrap { display:grid; gap:8px 32px; align-items:center; }
+.cover .art { color:var(--on-dark); width:200px; height:125px; }
+.cover h1 { font-size:clamp(36px,7vw,56px); line-height:1.05; font-weight:640; letter-spacing:-.03em; font-variation-settings:"SHRP" 100; margin:0 0 16px; }
+.cover p { margin:0; max-width:40ch; color:var(--on-dark); }
+@media (min-width:640px) { .cover .wrap { grid-template-columns:1fr 200px; } .cover .art { grid-column:2; grid-row:1; } }
+
+main.wrap { padding-top:40px; padding-bottom:16px; }
+
+/* Main card: the Self-Check */
+.start { display:grid; grid-template-columns:120px 1fr; gap:20px; align-items:center; text-decoration:none; color:inherit; border:1px solid var(--teal-deep); border-radius:var(--r); padding:20px; margin:0 0 40px; }
+.start:hover { background:rgba(0,120,130,.06); }
+.start .art { color:var(--forest); width:120px; height:75px; }
+.start h2 { color:var(--teal-deep); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.start p { margin:0; color:var(--on-paper-2); }
+@media (max-width:480px) { .start { grid-template-columns:1fr; } }
+
+/* Tool cards: same tile style as the glossary's .tile */
+.tools { display:grid; grid-template-columns:1fr 1fr; gap:12px; list-style:none; margin:16px 0 0; padding:0; }
+@media (max-width:600px) { .tools { grid-template-columns:1fr; } }
+.tile { display:block; height:100%; color:inherit; text-decoration:none; border:1px solid var(--rule); border-radius:var(--r); padding:16px; }
+a.tile:hover { border-color:var(--teal-deep); }
+.tile .art { color:var(--forest); height:88px; margin:0 0 8px; }
+.tile h3 { font-size:19px; line-height:28px; font-weight:600; margin:0 0 4px; }
+a.tile h3 { color:var(--teal-deep); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.tile p { margin:0 0 12px; }
+.status { font-size:14px; line-height:20px; font-weight:600; margin:0; }
+.ready { color:var(--forest); }
+/* Coming soon: dashed border, drawing quieter, not a link. */
+.soon { border-style:dashed; }
+.soon .art { color:var(--on-paper-2); opacity:.7; }
+.soon .status { color:var(--on-paper-2); }
+
+footer.wrap { color:var(--on-paper-2); font-size:15px; line-height:24px; padding-top:24px; padding-bottom:48px; }
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <div class="art" role="img" aria-label="Drawing of an open toolbox with a wrench, a screwdriver and a pencil peeking out">
+      <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 52l12-20h76l12 20"/>
+        <path d="M48 52V22"/><path d="M41 14a8 8 0 1 0 14 0l-3 6h-8z"/>
+        <path d="M80 52V30"/><rect x="74" y="12" width="12" height="18" rx="3" fill="#cfab67"/>
+        <path d="M106 52l8-34 6 1.5-8 34"/><path d="M114 18l2-6 4 7"/>
+        <rect x="24" y="52" width="112" height="38" rx="4"/>
+        <path d="M24 64h112"/><rect x="72" y="60" width="16" height="9" rx="2"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Foundations Toolkit</h1>
+      <p>Everything you need for your first weeks at The Labs. Start anywhere.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="start" href="../foundations/">
+    <div class="art" role="img" aria-label="Drawing of a compass">
+      <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="80" cy="50" r="42"/><circle cx="80" cy="50" r="34"/>
+        <path d="M80 8v6M80 86v6M38 50h6M116 50h6"/>
+        <path d="M80 20l9 30H71z" fill="#cfab67"/><path d="M71 50h18l-9 30z"/>
+        <circle cx="80" cy="50" r="3" fill="currentColor"/>
+      </svg>
+    </div>
+    <div>
+      <h2>New here? Find your starting point.</h2>
+      <p>Takes about 5 minutes. You'll get a plan for what to learn first.</p>
+    </div>
+  </a>
+
+  <section aria-labelledby="tools-h">
+    <h2 id="tools-h">Your tools</h2>
+    <ul class="tools">
+      <li>
+        <a class="tile" href="../foundations-glossary/">
+          <div class="art" role="img" aria-label="Drawing of an open dictionary">
+            <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M46 26c12-6 24-6 34 0v52c-10-6-22-6-34 0zM114 26c-12-6-24-6-34 0v52c10-6 22-6 34 0z"/>
+              <path d="M52 38h20M52 46h20M52 54h12M88 38h20M88 46h20M88 54h12"/>
+              <path d="M96 22v24l4-5 4 5V22" fill="#cfab67"/>
+            </svg>
+          </div>
+          <h3>Glossary</h3>
+          <p>Heard a word you don't know?</p>
+          <p class="status ready">Ready</p>
+        </a>
+      </li>
+      <li>
+        <div class="tile soon">
+          <div class="art" role="img" aria-label="Drawing of a wrench turning a nut">
+            <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(-30 86 50)">
+                <rect x="30" y="44" width="78" height="12" rx="6"/>
+                <path d="M106 44C110 30 132 28 140 38L130 44V56L140 62C132 72 110 70 106 56"/>
+                <path d="M142 50l-3 5.2h-6L130 50l3-5.2h6z" fill="#cfab67"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Core Skills</h3>
+          <p>Learn the basics, one five-minute try at a time.</p>
+          <p class="status">Coming soon</p>
+        </div>
+      </li>
+      <li>
+        <div class="tile soon">
+          <div class="art" role="img" aria-label="Drawing of a speech bubble with a spark">
+            <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M34 24h76a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H58l-14 12v-12H34a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/>
+              <path d="M40 40h52M40 50h60M40 60h32"/>
+              <path d="M128 8q2 10 12 12q-10 2-12 12q-2-10-12-12q10-2 12-12z" fill="#cfab67"/>
+            </svg>
+          </div>
+          <h3>AI Prompts</h3>
+          <p>Copy a prompt and ask an AI the questions you'd feel silly asking out loud.</p>
+          <p class="status">Coming soon</p>
+        </div>
+      </li>
+      <li>
+        <div class="tile soon">
+          <div class="art" role="img" aria-label="Drawing of a folded trail map">
+            <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M28 24l32-8 32 8 32-8v60l-32 8-32-8-32 8z"/>
+              <path d="M60 16v60M92 24v60"/>
+              <path d="M38 72c12-10 18-20 32-18s18-12 30-10 12-10 14-14" stroke-dasharray="3 5"/>
+              <circle cx="38" cy="72" r="2" fill="currentColor"/>
+              <circle cx="114" cy="30" r="6" fill="#cfab67"/>
+            </svg>
+          </div>
+          <h3>What to Expect</h3>
+          <p>What happens each week, and what's expected.</p>
+          <p class="status">Coming soon</p>
+        </div>
+      </li>
+      <li>
+        <div class="tile soon">
+          <div class="art" role="img" aria-label="Drawing of two people walking side by side on a path">
+            <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="translate(26 -8) scale(.9)" stroke-width="2.8">
+                <circle cx="42" cy="30" r="9"/><path d="M42 39v30M42 50l-12 10M42 50l12 8M42 69l-10 24M42 69l10 24"/>
+                <circle cx="78" cy="30" r="9"/><path d="M78 39v30M78 50l-12 8M78 50l12 10M78 69l-10 24M78 69l10 24"/>
+                <path d="M10 108q50-14 100 0" stroke="#cfab67"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Get Help</h3>
+          <p>Who to ask, and in what order.</p>
+          <p class="status">Coming soon</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>A rough prototype. Made-up content only. Nothing is saved.</p>
+</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 A rough probe, not a solution. A first-time upskiller rates themselves on thirteen "I can" statements, grouped under three headings (Help, Platforms, Early work), plus a fourteenth statement about finding out what people need (asked the same way, never counted as a gap), gets a persona for their biggest gap area, and gets a plan: their unchecked items with up to three pre-starred, a relative deadline for each, an AI tutor prompt, and where to ask for help. Made-up content only. Nothing is saved or sent.
 
-**Version 2 (Dec 6).** The statements now come from [`statements.md`](statements.md), the shared list also used by the working doc *Orientation: core skills (draft)* and meant for the module catalog. Foundations and Orientation are the same moment: before the Cycle starts. Team GitHub skills moved to the [GitHub with a team module](../module-catalog/modules/github-solo-to-team.md). Tech words were cut in favour of an AI tutor prompt and the builder's glossary. The version 1 sections below are kept for the record.
+**Version 2 (Dec 6).** The statements now come from [`statements.md`](statements.md), the one place for the Orientation statements, their evidence, the expectations and the open questions (it replaces the working doc *Orientation: core skills (draft)*), and meant for the module catalog. Foundations and Orientation are the same moment: before the Cycle starts. Team GitHub skills moved to the [GitHub with a team module](../module-catalog/modules/github-solo-to-team.md). Tech words were cut in favour of an AI tutor prompt and the builder's glossary. The version 1 sections below are kept for the record.
 
 Open it at `/prototypes/foundations/` on the pod site, or open `index.html` straight from disk.
 

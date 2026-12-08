@@ -1,8 +1,8 @@
 # Workshop Facilitator Self-Check (Find Your Starting Point) (prototype)
 
-A rough probe, not a solution. A prospective mentor rates themselves on ten "I can" statements about facilitating a workshop, in five groups (Plan for the learner, Make my expertise teachable, Design the practice, Facilitate, Reflect and grow after), answering I can, Maybe or Not yet. Anything but "I can" is a gap. The results page lists the gaps, lets them copy the list, and links each gap to a module title that opens a short outline. Nothing is saved or sent. Made-up content only. The modules don't exist yet.
+A rough probe, not a solution. A prospective mentor rates themselves on ten "I can" statements about facilitating a workshop, in five groups (Plan for the learner, Make my expertise teachable, Design the practice, Facilitate, Reflect and grow after), answering I can, Maybe or Not yet. Anything but "I can" is a gap. The results page lists the gaps, links each gap to a module that opens a short draft (why it matters, interactive methods, a "Try this," and sources), asks for a short reflection, and lets them copy the list. Nothing is saved or sent. Made-up content only. The modules don't exist yet.
 
-Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each answer, the copy, and each module opened, with seconds since the page opened.
+Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each answer, each module opened, the reflection, and the copy, with seconds since the page opened.
 
 ## The one question
 
@@ -28,8 +28,12 @@ In the builder's words:
 
 What counts, so it can be checked afterwards (the builder, Dec 8):
 - **"Take the test":** they answer all ten and reach the results.
-- **"Identify gaps":** the results page names their gaps and offers "Copy my starting point." The page always shows the gaps, so the copy (in the observer log) is the part you can see them choose.
+- **"Identify gaps":** they write something in the short reflection: "Based on this quiz, was there anything that surprised you, or that you'd like to learn more about?" (the builder, Dec 8). It's in the observer log, and in the copied text. The page always lists the gaps; the reflection is what they write themselves. Copying is logged too.
 - **"Look into training trainer modules":** they open at least one module outline (in the observer log).
+
+## Module drafts
+
+[`modules.md`](modules.md) has the draft content for all ten modules, focused on interactive methods, with numbered sources for each. Drafted by Claude (Dec 8) for the builder, a former teacher trainer, to review. The sources were cited from Claude's knowledge, not checked against the originals yet; "Common practice" marks methods with no source. Where a pod research record fits (#3, #4, #6, #8, #13), it's cited. The page shows the same text, from `index.html`.
 
 ## Facilitator notes template
 

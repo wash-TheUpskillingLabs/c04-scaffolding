@@ -14,7 +14,7 @@ Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index
 - [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42), `research/interview-c03-project-proposer-2026-11-25.md`. A C03 participant still uses a problem-solving workshop "in most of the things that I do," and singled out a storytelling session. She asked for who a session is for, recordings, and a record of what worked when people were stuck.
 - `research/players.md`, Workshop leaders: participants valued many sessions, but timing, level and access got in the way for others ([#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23), [#26](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/26)).
 
-**Where the statements come from.** The builder's first five (Dec 8) were replaced the same day, before any showing, by ten in five groups. Later the same day, statement 5 changed from "at least half the time doing" to "about two thirds," and statement 9 from updating facilitator notes to debriefing with others (the builder). Drafted by Claude and checked by the builder, a former teacher and teacher trainer, against their own practice. That makes them expert judgment, not evidence the pod has gathered. None comes straight from an interview.
+**Where the statements come from.** The builder's first five (Dec 8) were replaced the same day, before any showing, by ten in five groups. Later the same day, statement 5 changed from "at least half the time doing" to "about two thirds" and back to "at least half," and statement 9 from updating facilitator notes to debriefing with others (the builder). Drafted by Claude and checked by the builder, a former teacher and teacher trainer, against their own practice. That makes them expert judgment, not evidence the pod has gathered. None comes straight from an interview.
 
 ## Who will see it
 
@@ -45,7 +45,7 @@ What counts, so it can be checked afterwards (the builder, Dec 8):
 
 ## The script
 
-> Lines 1 and 2 drafted by Claude (Dec 8); the debrief questions are the builder's choice of the defaults. TODO(human): say it out loud once in your own words before the first showing.
+> Lines 1 and 2 drafted by Claude (Dec 8); the debrief questions are the builder's choice of the defaults. The builder approved it, Dec 8.
 
 1. **Set the scene.** "Pretend you've just told The Labs you'd like to lead a workshop on something you know well. They sent you this link to find your starting point."
 2. **Hand it over and say nothing.** "Use it however you would on your own. I'll just watch, and I won't help." Then stay quiet. Note where they pause, which answers they change, whether they copy, and which modules they open.

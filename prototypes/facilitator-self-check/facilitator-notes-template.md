@@ -36,7 +36,7 @@ Moved to resources: [links, guides, further reading]
 ## Design the practice
 
 **Run of show** *(statement 5)*
-Total time: [ ] · Time spent doing: [ ] (about two thirds)
+Total time: [ ] · Time spent doing: [ ] (at least half)
 
 | Time | Phase | What happens |
 |---|---|---|

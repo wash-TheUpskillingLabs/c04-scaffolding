@@ -87,7 +87,7 @@ Hand over responsibility step by step, from you doing it to them doing it. [1] [
 - **We do.** Learners follow along on their own screens, step by step, at your pace. [2] [4]
 - **You do it together (optional).** Before working alone, learners try it in pairs or small groups, and help each other. [2]
 - **You do.** A task on their own while you walk the room. Help only as much as needed, then step back. [2] [5]
-- **Plan talking time in minutes.** Aim for about a third of the session. Learners spend the rest doing. Teachers have traditionally done two thirds or more of the talking in class [6] [7] [8]; communicative teaching frameworks advise flipping that, so the teacher talks for about a third [9] [10]. (From the builder's literature review and practice as a teacher trainer.)
+- **Plan talking time in minutes.** Aim for half the session or less, so learners spend at least half of it doing. Teachers have traditionally done two thirds or more of the talking in class [6] [7] [8]; communicative language-teaching frameworks advise flipping that, so the teacher talks for about a third [9] [10]. (The half is the builder's choice for hands-on workshops.)
 
 **Try this:** Mark each block of your run of show as I do, we do or you do, and add up the minutes.
 
@@ -98,11 +98,11 @@ Hand over responsibility step by step, from you doing it to them doing it. [1] [
 3. Freeman, S. et al. (2014). Active learning increases student performance in science, engineering, and mathematics. *PNAS*, 111(23), 8410–8415.
 4. The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/
 5. Pod Record #8: Where "scaffolding" comes from (Wood, Bruner & Ross, 1976). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/8
-6. Flanders, N. A. (1970). *Analyzing Teaching Behavior*. Addison-Wesley. (From the builder's literature review; not yet checked.)
-7. Chaudron, C. (1988). *Second Language Classrooms: Research on Teaching and Learning*. Cambridge University Press. (From the builder's literature review; not yet checked.)
-8. Hattie, J. (2012). *Visible Learning for Teachers*. Routledge. (From the builder's literature review; not yet checked.)
-9. Harmer, J. (2007). *The Practice of English Language Teaching* (4th ed.). Pearson Longman. (From the builder's literature review; not yet checked.)
-10. Nunan, D. (2003). *Practical English Language Teaching*. McGraw-Hill. (From the builder's literature review; not yet checked.)
+6. Flanders, N. A. (1970). *Analyzing Teaching Behavior*. Addison-Wesley. (From an AI summary in the builder's literature review; not yet checked.)
+7. Chaudron, C. (1988). *Second Language Classrooms: Research on Teaching and Learning*. Cambridge University Press. (From an AI summary in the builder's literature review; not yet checked.)
+8. Hattie, J. (2012). *Visible Learning for Teachers*. Routledge. (From an AI summary in the builder's literature review; not yet checked.)
+9. Harmer, J. (2007). *The Practice of English Language Teaching* (4th ed.). Pearson Longman. (From an AI summary in the builder's literature review; not yet checked.)
+10. Nunan, D. (2003). *Practical English Language Teaching*. McGraw-Hill. (From an AI summary in the builder's literature review; not yet checked.)
 
 ## 6. Designing practice: alone and together
 

@@ -81,14 +81,14 @@ People can only work with a few new things at once. Extra material competes for 
 
 ## 5. I do, we do, you do
 
-Hand over responsibility step by step, from you doing it to them doing it. Across 225 studies, students in active learning did better, and failed less often, than students in lectures. [1] [2] [3]
+Hand over responsibility step by step, from you doing it to them doing it. Studies show that students in active learning did better, and failed less often, than students in lectures. [1] [2] [3]
 
 **Ways to make it interactive**
 
 - **I do.** A short demo, narrating what you're thinking. [2]
 - **We do.** Learners follow along on their own screens, step by step, at your pace. [2] [4]
 - **You do.** A task on their own or in pairs while you walk the room. Help only as much as needed, then step back. [2] [5]
-- **Plan talking time in minutes.** Keep it to half the session or less. (The builder's statement.)
+- **Plan talking time in minutes.** Aim for about a third of the session. Learners spend the rest doing. (The builder's practice as a teacher trainer.)
 
 **Try this:** Mark each block of your run of show as I do, we do or you do, and add up the minutes.
 
@@ -150,9 +150,9 @@ Checking understanding during the session, and changing what you do based on it,
 **Ways to make it interactive**
 
 - **Sticky notes.** Each learner has two colors: one up for "done," the other for "stuck." You can see the room at a glance. [4] [5]
-- **Hinge question.** A multiple-choice question where each wrong answer points to a specific misunderstanding. Everyone shows their answer at once, with fingers. [2]
+- **Hinge question with a finger poll.** Ask a multiple-choice question where each wrong answer points to a specific misunderstanding. Everyone votes at once by holding up fingers: two fingers for option 2. You see the whole room in a second. [2]
 - **Peer instruction.** Everyone answers, then talks with a neighbor and answers again. [3]
-- **A plan B.** Decide ahead of time what you'll do if more than a third of the room is stuck. (Common practice.)
+- **Have a Plan B.** Decide ahead of time what you'll do if more than a third of the room is stuck. (Common practice.)
 
 **Try this:** Add two checks to your run of show, and write what you'll do if each one shows the room is stuck.
 
@@ -164,17 +164,18 @@ Checking understanding during the session, and changing what you do based on it,
 4. The Carpentries, Instructor Training curriculum. https://carpentries.github.io/instructor-training/
 5. Wilson, G. (2019). *Teaching Tech Together*. CRC Press. Free at https://teachtogether.tech.
 
-## 9. After the session: updating your notes
+## 9. Reflect and grow: debriefing after the session
 
-Looking back at what happened, and why, is how practice improves. Write it down while it's fresh, so the next facilitator gets it too. [1] [2]
+Looking back at what happened, and why, is how facilitators grow. Do it while it's fresh, together if you can. [1] [2]
 
 **Ways to make it interactive**
 
 - **Minute cards.** At the end, learners write one thing that worked and one thing to change. [3] [4]
-- **After-action review.** Ten minutes: what was supposed to happen, what happened, why they differed, what to do next time. [2]
-- **Edit the notes the same day.** Date the version, and note where people got stuck and what helped. (The builder's statement.)
+- **Event debrief.** Right after the session, the facilitators, helpers and organizer meet for ten minutes: what was supposed to happen, what happened, why they differed, what to do next time. [2]
+- **One thing to grow.** Each facilitator names one thing they'll try differently next time, and asks someone to watch for it. (Common practice.)
+- **Update the notes the same day.** Write down where people got stuck and what helped, so the next facilitator gets it too. (The builder's statement.)
 
-**Try this:** Run a ten-minute review after your next session: planned, happened, why, next time.
+**Try this:** Hold a ten-minute debrief after your next session: planned, happened, why, next time. End with one thing each of you will try.
 
 **Sources**
 

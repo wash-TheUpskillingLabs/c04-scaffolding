@@ -46,6 +46,15 @@ li { padding:16px 0; border-top:1px solid var(--rule); }
 li:last-child { border-bottom:1px solid var(--rule); }
 .stmt { display:block; }
 .practice { display:block; font-size:15px; line-height:24px; color:var(--on-paper-2); }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0; }
+.choice { font:inherit; font-size:15px; line-height:20px; background:none; color:var(--on-paper); border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; cursor:pointer; }
+.choice[aria-pressed="true"] { border-color:var(--teal-deep); background:var(--teal-deep); color:#fff; }
+#write { margin:32px 0 0; }
+#write label { display:block; font-weight:600; margin:0 0 4px; }
+#write ol { margin:8px 0 12px; padding-left:20px; list-style:disc; }
+#write ol li { border:0; padding:2px 0; font-size:15px; line-height:24px; color:var(--on-paper-2); }
+textarea { font:inherit; width:100%; min-height:112px; border:1px solid var(--rule); border-radius:var(--r); padding:12px; background:#fff; color:var(--on-paper); }
+textarea:focus-visible, .choice:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
 .act { font:inherit; font-size:15px; font-weight:600; background:none; color:var(--teal-deep); border:1px solid var(--teal-deep); border-radius:var(--r); padding:4px 12px; margin:8px 0 0; cursor:pointer; }
 
 button:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
@@ -150,8 +159,23 @@ const WEEKS = {
 // Weigh: your prediction says "they find their week". If you open it for them, you can't see whether they find it.
 const START_WEEK = null;
 
-// The one thing they can do with a statement. Label chosen by the builder (Dec 8).
-const ACTION_LABEL = "I'll work on this";
+// Version 2 (Dec 8): the learner marks where they stand on each statement ("sorting").
+// "I'm working on this" is the builder's label.
+// TODO(human): the other choices. How many, and exactly what they say?
+// Weigh: two choices force a side; three allow a middle; a choice like "Not yet" invites honesty, but
+// "I can already" may be what everyone picks if it sounds like the right answer. Your question is whether
+// they mark where they stand, so the words decide how easy it is to be honest.
+const CHOICES = ["[Choice A]", "I'm working on this", "[Choice B]"];
+
+// The writing step, shown under the statements once a week is open.
+// TODO(human): the prompt above the text box. Your idea: "at the end they write how they're working on this."
+// Decide: does it ask about every statement they marked "I'm working on this", or just one? Does it ask
+// what they're doing, what's in the way, or what help they want? Each gives you a different kind of answer.
+const WRITE_PROMPT = "[Prompt: how are you working on this?]";
+
+// LATER, NOT IN THIS PROTOTYPE: connect this to the existing weekly Learning Log
+// (where participants already rate progress and write "one thing I learned"). Builder's note, Dec 8.
+// Kept out so this probe answers one question: will they mark where they stand?
 
 // Routine: the observer log. Seconds since the page opened, then what they did.
 const t0 = Date.now();
@@ -193,17 +217,49 @@ function show(w) {
   wk.items.forEach(([stmt, practice], i) => {
     const li = document.createElement("li");
     li.innerHTML = `<span class="stmt">I can ${stmt}</span><span class="practice">${practice}</span>`;
-    const act = document.createElement("button");
-    act.type = "button";
-    act.className = "act";
-    act.textContent = ACTION_LABEL;
-    // TODO(human): what happens when they click it. Right now it only writes to the observer log.
-    // Options: nothing visible; the button changes ("Added"); a short list of picks builds up at the top.
-    // Weigh: something visible confirms the action, but a running list starts to look like a planner, which is a second prototype.
-    act.addEventListener("click", () => log(`week ${w}, statement ${i + 1}: clicked "${ACTION_LABEL}" (${practice})`));
-    li.appendChild(act);
+    const row = document.createElement("div");
+    row.className = "choices";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Where I stand");
+    const key = `${w}-${i}`;
+    for (const c of CHOICES) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      b.textContent = c;
+      b.setAttribute("aria-pressed", String(marks[key] === c));
+      b.addEventListener("click", () => {
+        marks[key] = c;
+        row.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        log(`week ${w}, statement ${i + 1} (${practice}): marked "${c}"`);
+        renderWrite(w);
+      });
+      row.appendChild(b);
+    }
+    li.appendChild(row);
     ul.appendChild(li);
   });
+  const write = document.createElement("div");
+  write.id = "write";
+  panel.appendChild(write);
+  renderWrite(w);
+}
+
+// Marks persist while the page is open, so switching weeks and back keeps them. Nothing is saved.
+const marks = {};
+const notes = {};
+
+function renderWrite(w) {
+  const write = document.getElementById("write");
+  if (!write) return;
+  const working = WEEKS[w].items.filter((_, i) => marks[`${w}-${i}`] === "I'm working on this");
+  write.innerHTML = `<label for="note">${WRITE_PROMPT}</label>` +
+    (working.length ? `<ol>${working.map(([stmt]) => `<li>I can ${stmt}</li>`).join("")}</ol>` : "") +
+    `<textarea id="note"></textarea>`;
+  const ta = write.querySelector("textarea");
+  ta.value = notes[w] || "";
+  ta.addEventListener("input", () => { notes[w] = ta.value; });
+  ta.addEventListener("change", () => log(`week ${w}: wrote ${ta.value.trim().split(/\s+/).filter(Boolean).length} words: "${ta.value.trim()}"`));
 }
 
 if (START_WEEK !== null) show(START_WEEK);

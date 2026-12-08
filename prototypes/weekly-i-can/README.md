@@ -1,14 +1,21 @@
 # Week by week: I can (prototype)
 
-A rough probe, not a solution. The 12 weeks of the Build Cycle, grouped into its three months. Pick a week to see its "I can" statements, each with a practice name, and one button per statement. Made-up draft content only. Nothing is saved or sent.
+A rough probe, not a solution. The 12 weeks of the Build Cycle, grouped into its three months. Pick a week to see its "I can" statements, each with a practice name. Mark where you stand on each one ("I'm working on this" is one of the choices), then write how you're working on it. Made-up draft content only. Nothing is saved or sent.
 
-Open it at `/prototypes/weekly-i-can/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each week opened and each button clicked, with seconds since the page opened.
+Open it at `/prototypes/weekly-i-can/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each week opened, each mark, and what they wrote, with seconds since the page opened.
+
+**Later, not in this prototype:** connect it to the existing weekly Learning Log, where participants already rate their progress and write "one thing I learned." Kept out so this probe answers one question. (Builder's note, Dec 8.)
 
 The full draft (frameworks table, Dorst steps, "Shows it", after the Cycle, threads) is in [`statements.md`](statements.md), kept for a later prototype.
 
 ## The one question
 
-**Can a past participant use it to decide what to work on?**
+**Version 2 (Dec 8), current:** When a learner sees this week's "I can" statements, will they mark where they stand on each statement? Then, at the end, they write how they're working on it.
+
+> TODO(human): is the writing step part of the question, or something you just watch? If you'd judge the probe by whether they write, it's a second question.
+
+**Version 1 (Dec 8), replaced before any showing:** Can a past participant use it to decide what to work on? The page had one button per statement, "I'll work on this."
+
 
 ## Which finds it came from
 
@@ -24,7 +31,15 @@ The full draft (frameworks table, Dorst steps, "Shows it", after the Cycle, thre
 
 Past participants of a Build Cycle.
 
-## Prediction (written before building, Dec 8)
+> TODO(human): still right for version 2? A past participant isn't in a week now, so the scene has to put them in one.
+
+## Prediction
+
+**Version 2 (Dec 8):**
+
+> TODO(human): write it before the first showing. What will they do with the marks, and with the box at the end?
+
+**Version 1 (written before building, Dec 8), kept as written:**
 
 > they find their week's statements and connect it to action items
 

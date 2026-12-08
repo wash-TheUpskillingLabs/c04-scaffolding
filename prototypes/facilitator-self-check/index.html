@@ -41,6 +41,11 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 details { margin:48px 0 0; font-size:13px; line-height:20px; color:var(--on-paper-2); }
 summary { cursor:pointer; }
 pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid var(--rule); border-radius:var(--r); padding:12px; margin:8px 0 0; }
+button.small { font-size:14px; padding:4px 12px; margin:8px 0 0; background:transparent; color:var(--teal-deep); border:1px solid var(--rule); }
+.outline { margin:8px 0 0; font-size:15px; line-height:24px; }
+.outline ul { list-style:disc; padding-left:20px; margin:4px 0 8px; }
+.outline ul li { border:0; padding:2px 0; }
+.outline p { margin:0 0 8px; }
 [hidden] { display:none !important; }
 </style>
 </head>
@@ -49,13 +54,12 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
   <p class="draft">Rough prototype. Made-up content, nothing is saved or sent anywhere.</p>
 
-  <!-- Screen 1: what a prospective mentor sees first.
-       TODO(human): write the heading and one or two sentences. Decide: is this framed as a test, a self-check,
-       or an invitation to mentor? Does it say why you're asking? Does it promise anything (training, a role)?
-       Whatever it promises shapes whether they go on to look at modules, so it bears on your prediction. -->
+  <!-- Screen 1: what a prospective mentor sees first. Draft by Claude (Dec 8). TODO(human): review the wording. -->
   <section id="intro">
-    <h1>[Heading]</h1>
-    <p>[One or two sentences: who this is for and what they'll get.]</p>
+    <h1>Workshop Facilitator Self-Check</h1>
+    <p class="quiet">Find your starting point</p>
+    <p>Thinking about leading a workshop at The Labs? Rate yourself on ten things facilitators do, from planning for your learners to improving after the session. You'll see where to start, with a short module for each gap.</p>
+    <p class="quiet">About five minutes. Your answers stay on this page.</p>
     <button type="button" id="start">Start</button>
   </section>
 
@@ -63,18 +67,21 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
   <section id="quiz" hidden>
     <p>For each one, pick the answer that fits you today.</p>
     <div id="list"></div>
-    <button type="button" id="done" disabled>[See my results]</button>
+    <button type="button" id="done" disabled>See my starting point</button>
   </section>
 
-  <!-- Screen 3: gaps, each with a placeholder module. -->
+  <!-- Screen 3: gaps, each with a module. Draft by Claude (Dec 8). TODO(human): review the wording. -->
   <section id="result" hidden>
-    <h1>[Results heading]</h1>
-    <p id="summary"></p>
-    <ul id="gaps"></ul>
-    <p id="none" hidden>[What someone who answered "I can" to everything sees.]</p>
+    <h1>Your starting point</h1>
+    <div id="has-gaps">
+      <p id="summary"></p>
+      <button type="button" class="small" id="copy">Copy my starting point</button>
+      <ul id="gaps"></ul>
+    </div>
+    <p id="none" hidden>You said "I can" to all ten. You're ready to lead a workshop. Next step: co-facilitate with someone newer, and give them specific feedback.</p>
   </section>
 
-  <!-- Observer log: for the person running the showing, not the mentor. Records answers and module clicks. -->
+  <!-- Observer log: for the person running the showing, not the mentor. Records answers, copies and module clicks. -->
   <details>
     <summary>Observer log</summary>
     <pre id="log"></pre>
@@ -82,27 +89,84 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
 </main>
 <script>
-// The builder's ten statements in five groups (Dec 8; replaced the first five before any showing).
-// Each has a placeholder module shown when it's a gap.
-// TODO(human): name each placeholder module. These modules don't exist yet: the title is what the
-// mentor decides on, so write it the way a real training module would be named in the catalog.
+// The builder's ten statements in five groups (Dec 8). Drafted by Claude, checked by the builder, a former teacher and teacher trainer.
+// Module titles and outlines: drafts by Claude (Dec 8) from common teaching and trainer-training practice,
+// for the builder to review. TODO(human): check each against your own practice. The modules don't exist yet.
 const STATEMENTS = [
-  { group: "Plan for the learner", id: "outcome",   text: "I can write the learning outcome as something learners will do, and say how I'll know they can do it.", module: "[Module title]" },
-  { group: "Plan for the learner", id: "room",      text: "I can describe who's in the room and what they already know.", module: "[Module title]" },
-  { group: "Make my expertise teachable", id: "steps", text: "I can walk through a task step by step, including the steps I now do without thinking, and name where beginners go wrong.", module: "[Module title]" },
-  { group: "Make my expertise teachable", id: "cut",   text: "I can cut my content to what learners need, and move the rest into resources.", module: "[Module title]" },
-  { group: "Design the practice", id: "doing",      text: "I can plan a session where learners spend at least half the time doing, moving from \"I do\" to \"we do\" to \"you do.\"", module: "[Module title]" },
-  { group: "Design the practice", id: "exercises",  text: "I can design one exercise to do alone and one to do with others.", module: "[Module title]" },
-  { group: "Facilitate", id: "ask",                 text: "I can ask before I tell, wait in silence, and give hints in order without taking over.", module: "[Module title]" },
-  { group: "Facilitate", id: "check",               text: "I can check understanding without asking \"any questions?\" and adjust when the room is stuck.", module: "[Module title]" },
-  { group: "Reflect and grow after", id: "update",  text: "I can use what happened in a session to update its facilitator notes.", module: "[Module title]" },
-  { group: "Reflect and grow after", id: "cofac",   text: "I can co-facilitate with a new trainer and give them specific feedback.", module: "[Module title]" },
+  { group: "Plan for the learner", id: "outcome",
+    text: "I can write the learning outcome as something learners will do, and say how I'll know they can do it.",
+    module: "Start from the end: writing learning outcomes",
+    points: ["Start with what learners will be able to do, then decide how you'll see it, then plan the activities (backward design).",
+             "Use a verb you can watch: build, explain, fix, choose. Not \"understand\" or \"know about\".",
+             "Write the check next to the outcome: what will you see or hear them do?"],
+    tryit: "Rewrite \"Learners will understand GitHub\" as something you could watch them do in the room." },
+  { group: "Plan for the learner", id: "room",
+    text: "I can describe who's in the room and what they already know.",
+    module: "Know your room",
+    points: ["Who's coming, why they came, and what they've already done.",
+             "Ask before or at the start: a short poll, or a show of hands.",
+             "Plan for the spread: one way to catch up and one way to stretch."],
+    tryit: "Sketch three made-up learners who might come, and what each already knows." },
+  { group: "Make my expertise teachable", id: "steps",
+    text: "I can walk through a task step by step, including the steps I now do without thinking, and name where beginners go wrong.",
+    module: "Unpacking what you do without thinking",
+    points: ["Experts skip steps they no longer notice. Beginners get stuck in exactly those gaps (expert blind spot).",
+             "Do the task out loud, or watch a beginner try it, and write down every step.",
+             "Mark the two or three places beginners usually go wrong, and plan for them."],
+    tryit: "Record yourself doing the task while narrating. Count the steps you did but didn't say." },
+  { group: "Make my expertise teachable", id: "cut",
+    text: "I can cut my content to what learners need, and move the rest into resources.",
+    module: "Less is more: cutting to what learners need",
+    points: ["People can only take in a few new things at once (cognitive load).",
+             "Keep what learners need to reach the outcome. Everything else goes on a resource list.",
+             "A resource list isn't a loss: it's where curious people go next."],
+    tryit: "For each slide or section, ask: would they miss the outcome without this?" },
+  { group: "Design the practice", id: "doing",
+    text: "I can plan a session where learners spend at least half the time doing, moving from \"I do\" to \"we do\" to \"you do.\"",
+    module: "I do, we do, you do",
+    points: ["Show it once (I do), do it together (we do), then they do it while you move around the room (you do).",
+             "Plan your talking time in minutes, and keep it to half the session or less.",
+             "Hand over a little more at each step (gradual release)."],
+    tryit: "Mark each block of your run of show as I do, we do or you do, and add up the minutes." },
+  { group: "Design the practice", id: "exercises",
+    text: "I can design one exercise to do alone and one to do with others.",
+    module: "Designing practice: alone and together",
+    points: ["Alone: everyone tries it, so you can see who's stuck.",
+             "Together: pairs or small groups, with clear roles (for example think, pair, share; or one types, one guides).",
+             "Keep the instructions somewhere they can see the whole time."],
+    tryit: "Write one exercise of each kind, with its instructions on a single slide." },
+  { group: "Facilitate", id: "ask",
+    text: "I can ask before I tell, wait in silence, and give hints in order without taking over.",
+    module: "Ask, wait, hint: helping without taking over",
+    points: ["Ask a question before giving an answer.",
+             "After you ask, wait. Silence is thinking time.",
+             "Plan a ladder of hints: a nudge, then a pointer, then nearly the answer. Hands off their keyboard."],
+    tryit: "Write a three-step hint ladder for the place beginners most often get stuck." },
+  { group: "Facilitate", id: "check",
+    text: "I can check understanding without asking \"any questions?\" and adjust when the room is stuck.",
+    module: "Checking understanding without \"any questions?\"",
+    points: ["\"Any questions?\" usually gets silence, even when people are lost.",
+             "Ask everyone to show where they are: a thumbs up or sideways, or a done or stuck note.",
+             "Decide ahead of time what you'll change if most of the room is stuck."],
+    tryit: "Add two checks to your run of show, and write what you'll do if each one shows the room is stuck." },
+  { group: "Reflect and grow after", id: "update",
+    text: "I can use what happened in a session to update its facilitator notes.",
+    module: "After the session: updating your notes",
+    points: ["Same day: what you planned, what happened, and why they were different.",
+             "Ask learners for one thing that worked and one thing to change.",
+             "Change the notes, not just your memory, so the next facilitator gets it too."],
+    tryit: "Run a ten-minute review after your next session: planned, happened, why, next time." },
+  { group: "Reflect and grow after", id: "cofac",
+    text: "I can co-facilitate with a new trainer and give them specific feedback.",
+    module: "Co-facilitating and giving useful feedback",
+    points: ["Agree roles before you start: who leads which part, and who watches the room.",
+             "Ask first: what did you notice?",
+             "Make feedback specific: what they did, what it caused, one thing to try."],
+    tryit: "After a session together, give one observation, one question and one suggestion." },
 ];
 
-// TODO(human): the answer labels. The Foundations Self-Check used "Yep, I can / Heard of it / No clue, what's that?",
-// which fits terms. For skills, weigh whether a middle option ("Sometimes", "Not confident") invites honest
-// self-rating or an easy dodge. Only the first label counts as "not a gap".
-const LABELS = ["[I can]", "[Middle]", "[Not yet]"];
+// The builder's labels (Dec 8). Only "I can" counts as not a gap.
+const LABELS = ["I can", "Maybe", "Not yet"];
 
 const log = [];
 const t0 = Date.now();
@@ -119,11 +183,11 @@ STATEMENTS.forEach(s => {
     h.textContent = lastGroup = s.group;
     list.appendChild(h);
   }
-  const li = document.createElement("div");
-  li.innerHTML = `<span class="stmt">${s.text}</span><div class="choices">${
+  const row = document.createElement("div");
+  row.innerHTML = `<span class="stmt">${s.text}</span><div class="choices">${
     LABELS.map((l, i) => `<label><input type="radio" name="${s.id}" value="${i}">${l}</label>`).join("")
   }</div>`;
-  list.appendChild(li);
+  list.appendChild(row);
 });
 
 const answers = {};
@@ -139,33 +203,49 @@ document.getElementById("start").onclick = () => {
   note("started");
 };
 
+let gaps = [];
 document.getElementById("done").onclick = () => {
   document.getElementById("quiz").hidden = true;
   document.getElementById("result").hidden = false;
-  const gaps = STATEMENTS.filter(s => answers[s.id] !== 0);
+  window.scrollTo(0, 0);
+  gaps = STATEMENTS.filter(s => answers[s.id] !== 0);
   note(`results: ${gaps.length} gap(s) of ${STATEMENTS.length}`);
-  document.getElementById("summary").textContent =
-    gaps.length ? `[Line before the gaps, e.g. how many, and what the modules below are.]` : "";
+  document.getElementById("has-gaps").hidden = gaps.length === 0;
   document.getElementById("none").hidden = gaps.length > 0;
+  document.getElementById("summary").textContent =
+    `You marked ${gaps.length} of ${STATEMENTS.length} as Maybe or Not yet. Start with any of these. Each has a short module.`;
   const ul = document.getElementById("gaps");
   gaps.forEach(s => {
     const li = document.createElement("li");
     li.innerHTML = `<span class="stmt">${s.text}</span>
       <p class="meta">You said: ${LABELS[answers[s.id]]}</p>
-      <a href="#" data-id="${s.id}">${s.module}</a>`;
+      <a href="#" data-id="${s.id}">${s.module}</a>
+      <div class="outline" id="outline-${s.id}" hidden>
+        <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        <p><strong>Try this:</strong> ${s.tryit}</p>
+        <p class="quiet">Module coming soon.</p>
+      </div>`;
     ul.appendChild(li);
   });
 };
 
-// TODO(human): what happens when they click a placeholder module. It doesn't exist, so the click is your signal.
-// Options to weigh: a "Coming soon, want to be told when it's ready?" line (tests intent, adds a step),
-// a short fake outline (tests whether they read on), or nothing visible (just log it; you ask in the debrief).
-// For now it only logs the click.
+// Copy: the builder's sign that they've identified their gaps (Dec 8).
+document.getElementById("copy").onclick = async () => {
+  const text = "My starting point as a workshop facilitator\n\n" +
+    gaps.map(s => `- ${s.text} (${LABELS[answers[s.id]]})\n  Module: ${s.module}`).join("\n");
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+  document.getElementById("copy").textContent = "Copied";
+  note("copied starting point");
+};
+
+// Module click: opens a short outline in place (Claude's reading of the builder's answer to 7, Dec 8). TODO(human): confirm.
 document.getElementById("gaps").addEventListener("click", e => {
   const a = e.target.closest("a[data-id]");
   if (!a) return;
   e.preventDefault();
-  note(`clicked module for: ${a.dataset.id}`);
+  const o = document.getElementById("outline-" + a.dataset.id);
+  o.hidden = !o.hidden;
+  note(`${o.hidden ? "closed" : "opened"} module: ${a.dataset.id}`);
 });
 </script>
 </body>

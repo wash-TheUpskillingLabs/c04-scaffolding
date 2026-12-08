@@ -1,12 +1,12 @@
 # Workshop Facilitator Self-Check (Find Your Starting Point) (prototype)
 
-A rough probe, not a solution. A prospective mentor rates themselves on ten "I can" statements about facilitating a workshop, in five groups (Plan for the learner, Make my expertise teachable, Design the practice, Facilitate, Reflect and grow after), then sees their gaps, each with a placeholder training module. Nothing is saved or sent. Made-up content only. The modules don't exist.
+A rough probe, not a solution. A prospective mentor rates themselves on ten "I can" statements about facilitating a workshop, in five groups (Plan for the learner, Make my expertise teachable, Design the practice, Facilitate, Reflect and grow after), answering I can, Maybe or Not yet. Anything but "I can" is a gap. The results page lists the gaps, lets them copy the list, and links each gap to a module title that opens a short outline. Nothing is saved or sent. Made-up content only. The modules don't exist yet.
 
-Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each answer and each module click, with seconds since the page opened.
+Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each answer, the copy, and each module opened, with seconds since the page opened.
 
 ## The one question
 
-> TODO(human): write it in your own words before the first showing. The builder agreed to placeholder modules next to each gap, which points to something like: *When a prospective mentor sees their gaps, do they go looking for training?* (Still fits with ten statements.)
+**Will a mentor interested in facilitating a workshop fill it out, and then use it to look into resources for an identified gap?** (The builder's words, Dec 8.)
 
 ## Which finds it came from
 
@@ -26,10 +26,10 @@ In the builder's words:
 
 > They will take the test and then use it to identify gaps and look into training trainer modules.
 
-What counts, so it can be checked afterwards (TODO(human): confirm or change):
-- "Take the test": they answer all five.
-- "Identify gaps": TODO(human): how you'll know, since this happens in their head. For example, they say their gaps out loud, or the results page shows at least one.
-- "Look into training trainer modules": they click at least one placeholder module (the observer log records it).
+What counts, so it can be checked afterwards (the builder, Dec 8):
+- **"Take the test":** they answer all ten and reach the results.
+- **"Identify gaps":** the results page names their gaps and offers "Copy my starting point." The page always shows the gaps, so the copy (in the observer log) is the part you can see them choose.
+- **"Look into training trainer modules":** they open at least one module outline (in the observer log).
 
 ## Facilitator notes template
 
@@ -41,11 +41,11 @@ What counts, so it can be checked afterwards (TODO(human): confirm or change):
 
 ## The script
 
-> TODO(human): write the three lines in your own words, then say them out loud once before the first showing.
+> Lines 1 and 2 drafted by Claude (Dec 8); the debrief questions are the builder's choice of the defaults. TODO(human): say it out loud once in your own words before the first showing.
 
-1. **Set the scene.** Who they're pretending to be, and what just happened. [ ]
-2. **Hand it over and say nothing.** [ ] While they use it, watch where they pause, which answers they change, and whether they click a module. Don't help.
-3. **Debrief right away.** What did you expect? What surprised you? What would you do next? [ ]
+1. **Set the scene.** "Pretend you've just told The Labs you'd like to lead a workshop on something you know well. They sent you this link to find your starting point."
+2. **Hand it over and say nothing.** "Use it however you would on your own. I'll just watch, and I won't help." Then stay quiet. Note where they pause, which answers they change, whether they copy, and which modules they open.
+3. **Debrief right away.** What did you expect? What surprised you? What would you do next?
 
 ## What we learned
 

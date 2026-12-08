@@ -28,8 +28,8 @@ a { color:var(--teal-deep); }
 .quiet { color:var(--on-paper-2); font-size:15px; line-height:24px; }
 .draft { color:var(--on-paper-2); font-size:13px; line-height:20px; border:1px dashed var(--rule); border-radius:var(--r); padding:8px 12px; margin:0 0 24px; }
 ol, ul { list-style:none; margin:0; padding:0; }
-li { padding:16px 0; border-top:1px solid var(--rule); }
-li:last-child { border-bottom:1px solid var(--rule); }
+li, #list > div { padding:16px 0; border-top:1px solid var(--rule); }
+li:last-child, #list > div:last-child { border-bottom:1px solid var(--rule); }
 .stmt { display:block; margin:0 0 8px; }
 .choices { display:flex; flex-wrap:wrap; gap:8px; }
 .choices label { border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; font-size:15px; cursor:pointer; }
@@ -62,7 +62,7 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
   <!-- Screen 2: the statements. -->
   <section id="quiz" hidden>
     <p>For each one, pick the answer that fits you today.</p>
-    <ol id="list"></ol>
+    <div id="list"></div>
     <button type="button" id="done" disabled>[See my results]</button>
   </section>
 
@@ -82,15 +82,21 @@ pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid v
 
 </main>
 <script>
-// The builder's five statements (Dec 8). Each has a placeholder module shown when it's a gap.
+// The builder's ten statements in five groups (Dec 8; replaced the first five before any showing).
+// Each has a placeholder module shown when it's a gap.
 // TODO(human): name each placeholder module. These modules don't exist yet: the title is what the
 // mentor decides on, so write it the way a real training module would be named in the catalog.
 const STATEMENTS = [
-  { id: "present",      text: "I can present to a group.",                                                                          module: "[Module title]" },
-  { id: "activities",   text: "I can create interactive activities for people to work on in pairs or small groups.",               module: "[Module title]" },
-  { id: "runofshow",    text: "I can create a detailed run of show and keep track of time.",                                       module: "[Module title]" },
-  { id: "instructions", text: "I can give clear instructions that I repeat or have available for people to reference.",           module: "[Module title]" },
-  { id: "objectives",   text: "I can give learners clear objectives (for example, \"By the end of the workshop, you will be able to...\").", module: "[Module title]" },
+  { group: "Plan for the learner", id: "outcome",   text: "I can write the learning outcome as something learners will do, and say how I'll know they can do it.", module: "[Module title]" },
+  { group: "Plan for the learner", id: "room",      text: "I can describe who's in the room and what they already know.", module: "[Module title]" },
+  { group: "Make my expertise teachable", id: "steps", text: "I can walk through a task step by step, including the steps I now do without thinking, and name where beginners go wrong.", module: "[Module title]" },
+  { group: "Make my expertise teachable", id: "cut",   text: "I can cut my content to what learners need, and move the rest into resources.", module: "[Module title]" },
+  { group: "Design the practice", id: "doing",      text: "I can plan a session where learners spend at least half the time doing, moving from \"I do\" to \"we do\" to \"you do.\"", module: "[Module title]" },
+  { group: "Design the practice", id: "exercises",  text: "I can design one exercise to do alone and one to do with others.", module: "[Module title]" },
+  { group: "Facilitate", id: "ask",                 text: "I can ask before I tell, wait in silence, and give hints in order without taking over.", module: "[Module title]" },
+  { group: "Facilitate", id: "check",               text: "I can check understanding without asking \"any questions?\" and adjust when the room is stuck.", module: "[Module title]" },
+  { group: "Reflect and grow after", id: "update",  text: "I can use what happened in a session to update its facilitator notes.", module: "[Module title]" },
+  { group: "Reflect and grow after", id: "cofac",   text: "I can co-facilitate with a new trainer and give them specific feedback.", module: "[Module title]" },
 ];
 
 // TODO(human): the answer labels. The Foundations Self-Check used "Yep, I can / Heard of it / No clue, what's that?",
@@ -106,8 +112,14 @@ function note(s) {
 }
 
 const list = document.getElementById("list");
+let lastGroup = "";
 STATEMENTS.forEach(s => {
-  const li = document.createElement("li");
+  if (s.group !== lastGroup) {
+    const h = document.createElement("h2");
+    h.textContent = lastGroup = s.group;
+    list.appendChild(h);
+  }
+  const li = document.createElement("div");
   li.innerHTML = `<span class="stmt">${s.text}</span><div class="choices">${
     LABELS.map((l, i) => `<label><input type="radio" name="${s.id}" value="${i}">${l}</label>`).join("")
   }</div>`;

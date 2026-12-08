@@ -1,6 +1,6 @@
 # Module drafts
 
-Drafted by Claude (Dec 8, 2026) for the builder to review. Each module matches one statement in the self-check and focuses on interactive methods. Numbers in brackets point to that module's sources. "Common practice" means no source is cited. TODO(human): check each against your practice as a teacher trainer, and check each source before relying on it. The text shown on the page comes from `index.html`. Keep the two in step.
+Drafted by Claude (Dec 8, 2026) for the builder to review. Each module matches one statement in the self-check and focuses on interactive methods. Numbers in brackets point to that module's sources. "Common practice" means no source is cited. Reviewed by the builder, Dec 8. TODO(human): check each source against the original before relying on it. The text shown on the page comes from `index.html`. Keep the two in step.
 
 ## 1. Start from the end: writing learning outcomes
 

@@ -1,8 +1,8 @@
-# Mentor Self-Check (prototype)
+# Workshop Facilitator Self-Check (Find Your Starting Point) (prototype)
 
 A rough probe, not a solution. A prospective mentor rates themselves on ten "I can" statements about facilitating a workshop, in five groups (Plan for the learner, Make my expertise teachable, Design the practice, Facilitate, Reflect and grow after), then sees their gaps, each with a placeholder training module. Nothing is saved or sent. Made-up content only. The modules don't exist.
 
-Open it at `/prototypes/mentor-self-check/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each answer and each module click, with seconds since the page opened.
+Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each answer and each module click, with seconds since the page opened.
 
 ## The one question
 

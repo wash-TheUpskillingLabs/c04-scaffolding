@@ -12,14 +12,12 @@ The full draft (frameworks table, Dorst steps, "Shows it", after the Cycle, thre
 
 **Version 2 (Dec 8), current:** When a learner sees this week's "I can" statements, will they mark where they stand on each statement? Then, at the end, they write how they're working on it.
 
-> TODO(human): is the writing step part of the question, or something you just watch? If you'd judge the probe by whether they write, it's a second question.
-
 **Version 1 (Dec 8), replaced before any showing:** Can a past participant use it to decide what to work on? The page had one button per statement, "I'll work on this."
 
 
 ## Which finds it came from
 
-> TODO(human): keep, cut or add. These are the candidates the builder's draft points to, on "not knowing what you're supposed to be doing". Claude listed them; choosing which ones this prototype rests on is the builder's call.
+On "not knowing what you're supposed to be doing." Candidates listed by Claude from the builder's draft; the builder kept all five (Dec 8).
 
 - [#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), past participant (Nov 7): asked for regular meetings "to discuss the next step"; wanted structure about what and when, with freedom in how.
 - [#39](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/39), Cycle 2 participant and Cycle 3 Poderator (Nov 9): "...supposed to be doing. And we weren't given a lot of guidance." Did the stuck team know what to do next? "No."
@@ -29,7 +27,7 @@ The full draft (frameworks table, Dorst steps, "Shows it", after the Cycle, thre
 
 ## Who will see it
 
-> TODO(human): a role. Past participants were dropped for version 2 (Dec 8).
+Participants in a Build Cycle. (Version 1 named past participants; dropped for version 2, Dec 8.)
 
 ## Prediction
 
@@ -45,11 +43,12 @@ The full draft (frameworks table, Dorst steps, "Shows it", after the Cycle, thre
 
 ## Script
 
-> TODO(human): three lines, written with the builder before the first showing.
-
-1. **Set the scene.** Who they're pretending to be, and what just happened.
-2. **Hand it over and say nothing** while they use it.
+1. **Set the scene.** "Imagine you're a participant in a Build Cycle. [Week ___]. [What just happened: ___]."
+   > TODO(human): which week, and what just happened? No week is open when the page loads, so the scene is what tells them which week to pick.
+2. **Hand it over and say nothing** while they use it. Watch where they click first, which choice they pick on each statement, and what they write. Open the observer log afterwards.
 3. **Debrief right away.** What did you expect? What surprised you? What would you do next?
+
+**Shown to:** not shown to anyone yet.
 
 ## What we learned
 

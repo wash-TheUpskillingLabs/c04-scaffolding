@@ -1,6 +1,6 @@
 # Week by week: I can (prototype)
 
-A rough probe, not a solution. The 12 weeks of the Build Cycle, grouped into its three months. Pick a week to see its "I can" statements, each with a practice name. Mark where you stand on each one ("Yes, I can", "I'm working on this" or "What's this?"). Under the list, the statements you haven't marked "Yes, I can" are shown again with "How are you working on these?" and a box to write in. Made-up draft content only. Nothing is saved or sent.
+A rough probe, not a solution. The 12 weeks of the Build Cycle, grouped into its three months. Pick a week to see its "I can" statements, each with a practice name. Mark where you stand on each one ("Yes, I can", "I'm working on this" or "Not yet"). Under the list, the statements you haven't marked "Yes, I can" are shown again with "How are you working on these?" and a box to write in. Made-up draft content only. Nothing is saved or sent.
 
 Open it at `/prototypes/weekly-i-can/` on the pod site, or open `index.html` straight from disk. The "Observer log" at the bottom of the page records each week opened, each mark, and what they wrote, with seconds since the page opened.
 

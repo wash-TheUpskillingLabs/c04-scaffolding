@@ -173,7 +173,7 @@ Looking back at what happened, and why, is how facilitators grow. Do it while it
 - **Minute cards.** At the end, learners write one thing that worked and one thing to change. [3] [4]
 - **Event debrief.** Right after the session, the facilitators, helpers and organizer meet for ten minutes: what was supposed to happen, what happened, why they differed, what to do next time. [2]
 - **One thing to grow.** Each facilitator names one thing they'll try differently next time, and asks someone to watch for it. (Common practice.)
-- **Update the notes the same day.** Write down where people got stuck and what helped, so the next facilitator gets it too. (The builder's statement.)
+- **Update the notes the same day.** Pass them along to a future facilitator: what worked and what didn't, from the facilitator's point of view. (The builder's practice.)
 
 **Try this:** Hold a ten-minute debrief after your next session: planned, happened, why, next time. End with one thing each of you will try.
 

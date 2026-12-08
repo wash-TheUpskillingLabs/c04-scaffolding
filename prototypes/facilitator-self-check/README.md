@@ -14,7 +14,7 @@ Open it at `/prototypes/facilitator-self-check/` on the pod site, or open `index
 - [#42](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/42), `research/interview-c03-project-proposer-2026-11-25.md`. A C03 participant still uses a problem-solving workshop "in most of the things that I do," and singled out a storytelling session. She asked for who a session is for, recordings, and a record of what worked when people were stuck.
 - `research/players.md`, Workshop leaders: participants valued many sessions, but timing, level and access got in the way for others ([#16](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/16), [#23](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/23), [#26](https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/26)).
 
-**Where the statements come from.** The builder's first five (Dec 8) were replaced the same day, before any showing, by ten in five groups. Drafted by Claude and checked by the builder, a former teacher and teacher trainer, against their own practice. That makes them expert judgment, not evidence the pod has gathered. None comes straight from an interview.
+**Where the statements come from.** The builder's first five (Dec 8) were replaced the same day, before any showing, by ten in five groups. Later the same day, statement 5 changed from "at least half the time doing" to "about two thirds," and statement 9 from updating facilitator notes to debriefing with others (the builder). Drafted by Claude and checked by the builder, a former teacher and teacher trainer, against their own practice. That makes them expert judgment, not evidence the pod has gathered. None comes straight from an interview.
 
 ## Who will see it
 

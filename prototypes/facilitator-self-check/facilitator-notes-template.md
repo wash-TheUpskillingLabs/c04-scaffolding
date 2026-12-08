@@ -36,7 +36,7 @@ Moved to resources: [links, guides, further reading]
 ## Design the practice
 
 **Run of show** *(statement 5)*
-Total time: [ ] · Time spent doing: [ ] (at least half)
+Total time: [ ] · Time spent doing: [ ] (about two thirds)
 
 | Time | Phase | What happens |
 |---|---|---|
@@ -64,10 +64,11 @@ If the room is stuck: [what I'll change]
 
 ## Reflect and grow after
 
-**After the session** *(statement 9)*. Fill in the same day.
-What happened that I didn't expect: [ ]
+**Debrief** *(statement 9)*. Fill in the same day, to pass along to a future facilitator.
+What worked, from the facilitator's point of view: [ ]
+What didn't: [ ]
 Where people got stuck: [ ]
-What I'll change in these notes: [ ]
+One thing to do differently next time: [ ]
 
 **Co-facilitation** *(statement 10)*
 Co-facilitator: [role]

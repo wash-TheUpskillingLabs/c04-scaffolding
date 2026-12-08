@@ -35,7 +35,9 @@ The full draft (frameworks table, Dorst steps, "Shows it", after the Cycle, thre
 
 **Version 2 (Dec 8):**
 
-> TODO(human): write it before the first showing. What will they do with the marks, and with the box at the end?
+> The choice they'll pick most is "I"m working on this"
+
+(Recorded word for word, Dec 8, before any showing.)
 
 **Version 1 (written before building, Dec 8), kept as written:**
 

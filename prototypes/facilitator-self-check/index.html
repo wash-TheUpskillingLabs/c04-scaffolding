@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop Facilitator Self-Check (Find Your Starting Point)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Tokens and rules copied from the comment at the top of index.html's <style>.
+   Paper background, Geologica, one 14px radius, hairline rules. No cards, no arrows, no gradients. */
+:root {
+  --ink:#00141b; --forest:#005f68; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef;
+  --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
+  --r:14px; --max:640px; --g:16px;
+  --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html, body { background:var(--paper); }
+body { margin:0; font-family:var(--font); font-size:17px; line-height:28px; color:var(--on-paper); -webkit-font-smoothing:antialiased; }
+main { max-width:var(--max); margin:0 auto; padding:40px var(--g) 64px; }
+h1 { font-size:32px; line-height:40px; font-weight:600; letter-spacing:-.02em; margin:0 0 16px; }
+h2 { font-size:22px; line-height:28px; font-weight:600; margin:32px 0 12px; }
+p { margin:0 0 16px; }
+a { color:var(--teal-deep); }
+.quiet { color:var(--on-paper-2); font-size:15px; line-height:24px; }
+.draft { color:var(--on-paper-2); font-size:13px; line-height:20px; border:1px dashed var(--rule); border-radius:var(--r); padding:8px 12px; margin:0 0 24px; }
+ol, ul { list-style:none; margin:0; padding:0; }
+li, #list > div { padding:16px 0; border-top:1px solid var(--rule); }
+li:last-child, #list > div:last-child { border-bottom:1px solid var(--rule); }
+.stmt { display:block; margin:0 0 8px; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; }
+.choices label { border:1px solid var(--rule); border-radius:var(--r); padding:6px 12px; font-size:15px; cursor:pointer; }
+.choices input { margin:0 6px 0 0; accent-color:var(--teal-deep); }
+.meta { font-size:15px; line-height:24px; color:var(--on-paper-2); margin:4px 0 0; }
+button { font:inherit; font-weight:600; font-size:16px; background:var(--teal-deep); color:#fff; border:0; border-radius:var(--r); padding:12px 20px; margin:24px 0 0; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+button:focus-visible, input:focus-visible, a:focus-visible, textarea:focus-visible, summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+details { margin:48px 0 0; font-size:13px; line-height:20px; color:var(--on-paper-2); }
+summary { cursor:pointer; }
+pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid var(--rule); border-radius:var(--r); padding:12px; margin:8px 0 0; }
+button.small { font-size:14px; padding:4px 12px; margin:8px 0 0; background:transparent; color:var(--teal-deep); border:1px solid var(--rule); }
+.outline { margin:8px 0 0; font-size:15px; line-height:24px; }
+.outline ul { list-style:disc; padding-left:20px; margin:4px 0 8px; }
+.outline ul li { border:0; padding:2px 0; }
+.outline p { margin:0 0 8px; }
+textarea { width:100%; font:inherit; font-size:16px; line-height:24px; color:var(--on-paper); background:#fff; border:1px solid var(--rule); border-radius:var(--r); padding:12px; }
+.sources { list-style:decimal; padding-left:20px; font-size:13px; line-height:20px; color:var(--on-paper-2); }
+.outline ol.sources li { border:0; padding:2px 0; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="draft">Rough prototype. Made-up content, nothing is saved or sent anywhere.</p>
+
+  <!-- Screen 1: what a prospective mentor sees first. Paragraph in the builder's words (Dec 8); heading and the "About five minutes" line drafted by Claude. -->
+  <section id="intro">
+    <h1>Workshop Facilitator Self-Check</h1>
+    <p class="quiet">Find your starting point</p>
+    <p>Thinking about leading a workshop at The Labs? See what you already know and what to set up first, from planning for your learners to improving after the session.</p>
+    <p class="quiet">About five minutes. Your answers stay on this page.</p>
+    <button type="button" id="start">Start</button>
+  </section>
+
+  <!-- Screen 2: the statements. -->
+  <section id="quiz" hidden>
+    <p>For each one, pick the answer that fits you today.</p>
+    <div id="list"></div>
+    <button type="button" id="done" disabled>See my starting point</button>
+  </section>
+
+  <!-- Screen 3: gaps, each with a module. Draft by Claude (Dec 8). TODO(human): review the wording. -->
+  <section id="result" hidden>
+    <h1>Your starting point</h1>
+    <div id="has-gaps">
+      <p id="summary"></p>
+      <button type="button" class="small" id="copy">Copy my starting point</button>
+      <ul id="gaps"></ul>
+    </div>
+    <!-- Reflection: the builder's sign that they've identified a gap (Dec 8). Placed after the gaps and modules.
+         TODO(human): before or after the list? Before, they reflect on the quiz alone; after, on the modules too. -->
+    <h2>Your reflection</h2>
+    <label for="reflect" class="stmt">Based on this quiz, was there anything that surprised you, or that you'd like to learn more about?</label>
+    <textarea id="reflect" rows="4"></textarea>
+    <p id="none" hidden>You said "I can" to all ten. You're ready to lead a workshop. Next step: co-facilitate with someone newer, and give them specific feedback.</p>
+  </section>
+
+  <!-- Observer log: for the person running the showing, not the mentor. Records answers, copies and module clicks. -->
+  <details>
+    <summary>Observer log</summary>
+    <pre id="log"></pre>
+  </details>
+
+</main>
+<script>
+// The builder's ten statements in five groups (Dec 8). Drafted by Claude, checked by the builder, a former teacher and teacher trainer.
+// Module content: drafts by Claude (Dec 8), focused on interactive methods, with sources. Same text as modules.md,
+// which is easier to review. Reviewed by the builder (Dec 8). Sources checked online by Claude (Dec 8).
+const STATEMENTS = [
+  {"group": "Plan for the learner", "id": "outcome", "text": "I can write the learning outcome as something learners will do, and say how I'll know they can do it.", "module": "Start from the end: writing learning outcomes", "why": "Decide what learners will be able to do, then how you'll see it, and only then plan the activities. [1]", "methods": ["**Verb swap.** Avoid \"understand\" and \"know about\": you can't see them happen. Use a verb you can watch instead: build, explain, fix, choose, compare. The revised Bloom's taxonomy lists verbs like these by level. [2]", "**Exit task as evidence.** Make the last five minutes a small task that shows the outcome. If they can do it, you know. [1]", "**Restate in pairs.** Share the outcome at the start, then have pairs say it back in their own words. (Common practice.)"], "tryit": "Rewrite \"Learners will understand GitHub\" as something you could watch, then write the exit task that shows it.", "sources": ["Wiggins, G. & McTighe, J. (2005). *Understanding by Design* (2nd ed.). ASCD. Backward design.", "Anderson, L. W. & Krathwohl, D. R. (Eds.) (2001). *A Taxonomy for Learning, Teaching, and Assessing* (revised Bloom's taxonomy). Longman."]},
+  {"group": "Plan for the learner", "id": "room", "text": "I can describe who's in the room and what they already know.", "module": "Know your room", "why": "What learners already know shapes what they learn next. Prior knowledge can help them, or get in the way if it's wrong or missing. [1]", "methods": ["**Learner personas.** Write two or three short sketches: who's coming, what they already know, what they want. [2]", "**A quick pre-poll.** A few questions before or at the start: \"Have you done X? Never, once, often.\" [3]", "**Opening pair share.** \"What do you want to leave with today?\" Listen in, and adjust. (Common practice.)", "**Mixed pairs.** Pair someone more experienced with someone less, and give each a role. (Common practice.)"], "tryit": "Sketch three made-up learners who might come, and what each already knows.", "sources": ["Ambrose, S. A. et al. (2010). *How Learning Works: Seven Research-Based Principles for Smart Teaching*. Jossey-Bass. Chapter 1, prior knowledge.", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/"]},
+  {"group": "Make my expertise teachable", "id": "steps", "text": "I can walk through a task step by step, including the steps I now do without thinking, and name where beginners go wrong.", "module": "Unpacking what you do without thinking", "why": "Experts often misjudge what beginners find hard, and explain things the way the subject is organized rather than the way beginners learn it (expert blind spot). [1] [2] Part of the reason is that they no longer notice steps they do automatically. [2]", "methods": ["**Think aloud.** Do the task while saying every decision. A colleague writes down the steps you did but didn't say. (Common practice.)", "**Live demo with real mistakes.** Type it live, and let mistakes happen, so learners see how to recover. [3] [2]", "**Faded examples.** Show a worked example, then the same one with blanks to fill, then one from scratch. [2]", "**Misconception questions.** For each place beginners go wrong, write one question whose wrong answers reveal it. [2] [4]"], "tryit": "Record yourself doing the task while narrating. Count the steps you did but didn't say.", "sources": ["Nathan, M. J. & Petrosino, A. (2003). Expert blind spot among preservice teachers. *American Educational Research Journal*, 40(4), 905–928.", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/", "Mazur, E. (1997). *Peer Instruction: A User's Manual*. Prentice Hall."]},
+  {"group": "Make my expertise teachable", "id": "cut", "text": "I can cut my content to what learners need, and move the rest into resources.", "module": "Less is more: cutting to what learners need", "why": "People can only work with a few new things at once. Extra material competes for that space, even when it's interesting. [1] [2] [3]", "methods": ["**Concept map.** Draw the handful of ideas the outcome needs and how they connect. Anything off the map goes to resources. [4]", "**Need to know, nice to know.** Sort your content into two piles with a colleague. Teach the first; link the second. (Common practice.)", "**Short chunks.** Teach a small piece, then practice it, then the next piece. [4]"], "tryit": "For each slide or section, ask: would they miss the outcome without this?", "sources": ["Sweller, J. (1988). Cognitive load during problem solving. *Cognitive Science*, 12(2), 257–285.", "Mayer, R. E. (2009). *Multimedia Learning* (2nd ed.). Cambridge University Press. The coherence principle.", "Pod Record #6: Cognitive load and minimal guidance (Kirschner, Sweller & Clark, 2006). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/6", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech."]},
+  {"group": "Design the practice", "id": "doing", "text": "I can plan a session where learners spend at least half the time doing, moving from \"I do\" to \"we do\" to \"you do.\"", "module": "I do, we do, you do", "why": "Hand over responsibility step by step, from you doing it to them doing it. [1] [2] Studies show that students in active learning did better, and failed less often, than students in lectures. [3]", "methods": ["**I do.** A short demo, narrating what you're thinking. [2]", "**We do.** Learners follow along on their own screens, step by step, at your pace. [2] [4]", "**You do it together (optional).** Before working alone, learners try it in pairs or small groups, and help each other. [2]", "**You do.** A task on their own while you walk the room. Help only as much as needed, then step back. [2] [5]", "**Plan talking time in minutes.** Aim for half the session or less, so learners spend at least half of it doing. Teachers have traditionally done two thirds or more of the talking in class [6] [7] [8]; communicative language-teaching frameworks advise flipping that, so the teacher talks for about a third [9] [10]. (The half is the builder's choice for hands-on workshops.)"], "tryit": "Mark each block of your run of show as I do, we do or you do, and add up the minutes.", "sources": ["Pearson, P. D. & Gallagher, M. C. (1983). The instruction of reading comprehension. *Contemporary Educational Psychology*, 8(3), 317–344. Gradual release of responsibility.", "Fisher, D. & Frey, N. (2008). *Better Learning Through Structured Teaching: A Framework for the Gradual Release of Responsibility*. ASCD. Four phases: focused instruction, guided instruction, collaborative learning, independent learning.", "Freeman, S. et al. (2014). Active learning increases student performance in science, engineering, and mathematics. *PNAS*, 111(23), 8410–8415.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/", "Pod Record #8: Where \"scaffolding\" comes from (Wood, Bruner & Ross, 1976). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/8", "Flanders, N. A. (1970). *Analyzing Teaching Behavior*. Addison-Wesley. (From an AI summary in the builder's literature review; not yet checked.)", "Chaudron, C. (1988). *Second Language Classrooms: Research on Teaching and Learning*. Cambridge University Press. (From an AI summary in the builder's literature review; not yet checked.)", "Hattie, J. (2012). *Visible Learning for Teachers*. Routledge. (From an AI summary in the builder's literature review; not yet checked.)", "Harmer, J. (2007). *The Practice of English Language Teaching* (4th ed.). Pearson Longman. (From an AI summary in the builder's literature review; not yet checked.)", "Nunan, D. (2003). *Practical English Language Teaching*. McGraw-Hill. (From an AI summary in the builder's literature review; not yet checked.)"]},
+  {"group": "Design the practice", "id": "exercises", "text": "I can design one exercise to do alone and one to do with others.", "module": "Designing practice: alone and together", "why": "Practice alone shows you who's stuck. Practice together lets learners explain to each other, which helps both. Some studies find that trying a problem before being taught helps learning. [5]", "methods": ["**Think, pair, share.** Think alone for a minute, talk it over with a partner, then share with the room. [1]", "**Driver and navigator.** One types, one guides. Swap roles on a timer. [2]", "**Jigsaw.** Each person in a group takes one piece, works on it with people from other groups who have the same piece, then goes back and teaches it to their own group. [3]", "**Parsons problems.** Give the right steps in the wrong order, and ask learners to put them in order alone. [4]", "**Try first.** Give a problem before the explanation, then teach from what they tried. [5]"], "tryit": "Write one exercise of each kind, with its instructions on a single slide.", "sources": ["Lyman, F. T. (1981). The responsive classroom discussion: The inclusion of all students. In A. S. Anderson (Ed.), *Mainstreaming Digest* (pp. 109–113). University of Maryland College of Education. Think-pair-share.", "Williams, L. & Kessler, R. (2002). *Pair Programming Illuminated*. Addison-Wesley. Driver and navigator.", "Aronson, E. et al. (1978). *The Jigsaw Classroom*. Sage.", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech.", "Pod Record #3: Productive failure meta-analysis (Sinha & Kapur, 2021). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/3"]},
+  {"group": "Facilitate", "id": "ask", "text": "I can ask before I tell, wait in silence, and give hints in order without taking over.", "module": "Ask, wait, hint: helping without taking over", "why": "When teachers waited three seconds or more after asking a question, more students answered, and their answers were longer. Good help is contingent: more when someone is stuck, less as soon as they're moving. [1] [2] [3]", "methods": ["**Wait time.** After you ask, count silently to five before saying anything. [1]", "**A hint ladder.** Plan three hints: a nudge, a pointer, nearly the answer. Give one, then wait. [2]", "**Hands off the keyboard.** Point and ask. Don't type for them. [4] [5]", "**Let them struggle a little.** Stuck isn't always bad. Watch for stuck and moving versus stuck and stopped. [3]"], "tryit": "Write a three-step hint ladder for the place beginners most often get stuck. Related: the module catalog's \"Helping without taking over.\"", "sources": ["Rowe, M. B. (1986). Wait time: slowing down may be a way of speeding up! *Journal of Teacher Education*, 37(1), 43–50.", "Pod Record #8: Where \"scaffolding\" comes from (Wood, Bruner & Ross, 1976). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/8", "Pod Record #4: Productive struggle (Hiebert & Grouws, 2007; Warshauer, 2014). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/4", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/"]},
+  {"group": "Facilitate", "id": "check", "text": "I can check understanding without asking \"any questions?\" and adjust when the room is stuck.", "module": "Checking understanding without \"any questions?\"", "why": "Checking understanding during the session, and changing what you do based on it, is one of the strongest ways to raise learning. [1] \"Any questions?\" usually gets silence, even from people who are lost.", "methods": ["**Sticky notes.** Each learner has two colors: one up for \"done,\" the other for \"stuck.\" You can see the room at a glance. [4] [5]", "**Hinge question with a finger poll.** Ask a multiple-choice question where each wrong answer points to a specific misunderstanding. Everyone votes at once by holding up fingers: two fingers for option 2. You see the whole room in a second. [2] (The finger poll is common practice; the source describes cards and mini whiteboards.)", "**Peer instruction.** Everyone answers, then talks with a neighbor and answers again. [3]", "**Have a Plan B.** Decide ahead of time what you'll do if more than a third of the room is stuck. (Common practice.)"], "tryit": "Add two checks to your run of show, and write what you'll do if each one shows the room is stuck.", "sources": ["Black, P. & Wiliam, D. (1998). Inside the black box: raising standards through classroom assessment. *Phi Delta Kappan*, 80(2), 139–144, 146–148.", "Wiliam, D. (2011). *Embedded Formative Assessment*. Solution Tree. Hinge questions, all-student response.", "Mazur, E. (1997). *Peer Instruction: A User's Manual*. Prentice Hall.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech."]},
+  {"group": "Reflect and grow after", "id": "update", "text": "I can debrief a session with others and name one thing to do differently next time.", "module": "Reflect and grow: debriefing after the session", "why": "Looking back at what happened, and why, is how facilitators grow. Do it while it's fresh, together if you can. [1] [2]", "methods": ["**Minute cards.** At the end, learners write one thing that worked and one thing to change. [3] [4]", "**Event debrief.** Right after the session, the facilitators, helpers and organizer meet for ten minutes: what was supposed to happen, what happened, why they differed, what to do next time. [2]", "**One thing to grow.** Each facilitator names one thing they'll try differently next time, and asks someone to watch for it. (Common practice.)", "**Update the notes the same day.** Pass them along to a future facilitator: what worked and what didn't, from the facilitator's point of view. (The builder's practice.)"], "tryit": "Hold a ten-minute debrief after your next session: planned, happened, why, next time. End with one thing each of you will try.", "sources": ["Schön, D. A. (1983). *The Reflective Practitioner*. Basic Books. Reflection-on-action.", "U.S. Army (1993). *A Leader's Guide to After-Action Reviews* (TC 25-20). Department of the Army. Since replaced by TC 7-0.1, *After Action Reviews*.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/", "Wilson, G. (2019). *Teaching Tech Together: How to Make Lessons That Work and Build a Teaching Community Around Them*. Chapman & Hall/CRC. Free at https://teachtogether.tech."]},
+  {"group": "Reflect and grow after", "id": "cofac", "text": "I can co-facilitate with a new trainer and give them specific feedback.", "module": "Co-facilitating and giving useful feedback", "why": "New facilitators learn by taking on real but smaller parts alongside someone experienced, and taking on more each time. Feedback helps most when it's specific about the task and how it was done. [2] [3]", "methods": ["**Pick a co-teaching model before you start.** For example: one leads and one observes, or each runs a station, or you teach together. [1]", "**Start them small.** The new trainer runs one exercise the first time, and a whole section the next. [2]", "**Observe with a focus.** The new trainer picks one thing they want feedback on. (Common practice.)", "**Two-by-two feedback.** What went well and what to change, for both content and presentation. [4]", "**Ask first.** \"What did you notice?\" Then: what they did, what it caused, one thing to try. [3]"], "tryit": "After a session together, give one observation, one question and one suggestion.", "sources": ["Friend, M., Cook, L., Hurley-Chamberlain, D. & Shamberger, C. (2010). Co-teaching: an illustration of the complexity of collaboration in special education. *Journal of Educational and Psychological Consultation*, 20, 9–27. https://doi.org/10.1080/10474410903535380", "Pod Record #13: Communities of practice (Lave & Wenger, 1991; Wenger, 1998). https://github.com/wash-TheUpskillingLabs/c04-scaffolding/issues/13", "Hattie, J. & Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1), 81–112.", "The Carpentries, Instructor Training curriculum (accessed Dec 8, 2026). https://carpentries.github.io/instructor-training/"]},
+];
+
+// The builder's labels (Dec 8). Only "I can" counts as not a gap.
+const LABELS = ["I can", "Maybe", "Not yet"];
+
+const log = [];
+const t0 = Date.now();
+function note(s) {
+  log.push(`${Math.round((Date.now() - t0) / 1000)}s  ${s}`);
+  document.getElementById("log").textContent = log.join("\n");
+}
+
+const list = document.getElementById("list");
+let lastGroup = "";
+STATEMENTS.forEach(s => {
+  if (s.group !== lastGroup) {
+    const h = document.createElement("h2");
+    h.textContent = lastGroup = s.group;
+    list.appendChild(h);
+  }
+  const row = document.createElement("div");
+  row.innerHTML = `<span class="stmt">${s.text}</span><div class="choices">${
+    LABELS.map((l, i) => `<label><input type="radio" name="${s.id}" value="${i}">${l}</label>`).join("")
+  }</div>`;
+  list.appendChild(row);
+});
+
+const answers = {};
+list.addEventListener("change", e => {
+  answers[e.target.name] = Number(e.target.value);
+  note(`${e.target.name}: ${LABELS[e.target.value]}`);
+  document.getElementById("done").disabled = Object.keys(answers).length < STATEMENTS.length;
+});
+
+document.getElementById("start").onclick = () => {
+  document.getElementById("intro").hidden = true;
+  document.getElementById("quiz").hidden = false;
+  note("started");
+};
+
+// Tiny formatter for the module text: **bold**, *italic*, and bare links.
+function md(t) {
+  return t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/(https?:\/\/[^\s)]+[^\s).,])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+
+let gaps = [];
+document.getElementById("done").onclick = () => {
+  document.getElementById("quiz").hidden = true;
+  document.getElementById("result").hidden = false;
+  window.scrollTo(0, 0);
+  gaps = STATEMENTS.filter(s => answers[s.id] !== 0);
+  note(`results: ${gaps.length} gap(s) of ${STATEMENTS.length}`);
+  document.getElementById("has-gaps").hidden = gaps.length === 0;
+  document.getElementById("none").hidden = gaps.length > 0;
+  document.getElementById("summary").textContent =
+    `You marked ${gaps.length} of ${STATEMENTS.length} as Maybe or Not yet. Start with any of these. Each has a short module.`;
+  const ul = document.getElementById("gaps");
+  gaps.forEach(s => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="stmt">${s.text}</span>
+      <p class="meta">You said: ${LABELS[answers[s.id]]}</p>
+      <a href="#" data-id="${s.id}">${s.module}</a>
+      <div class="outline" id="outline-${s.id}" hidden>
+        <p>${md(s.why)}</p>
+        <p><strong>Ways to make it interactive</strong></p>
+        <ul>${s.methods.map(p => `<li>${md(p)}</li>`).join("")}</ul>
+        <p><strong>Try this:</strong> ${s.tryit}</p>
+        <p class="quiet">Sources</p>
+        <ol class="sources">${s.sources.map(x => `<li>${md(x)}</li>`).join("")}</ol>
+        <p class="quiet">Full module coming soon.</p>
+      </div>`;
+    ul.appendChild(li);
+  });
+};
+
+// Copy: the builder's sign that they've identified their gaps (Dec 8).
+document.getElementById("copy").onclick = async () => {
+  const text = "My starting point as a workshop facilitator\n\n" +
+    gaps.map(s => `- ${s.text} (${LABELS[answers[s.id]]})\n  Module: ${s.module}`).join("\n");
+  const r = document.getElementById("reflect").value.trim();
+  try { await navigator.clipboard.writeText(text + (r ? `\n\nMy reflection\n${r}` : "")); } catch (e) {}
+  document.getElementById("copy").textContent = "Copied";
+  note("copied starting point");
+};
+
+// Reflection: logged when they leave the box, so the observer can read it afterwards.
+document.getElementById("reflect").addEventListener("change", e => note(`reflection: ${e.target.value.trim() || "(empty)"}`));
+
+// Module click: opens a short outline in place (Claude's reading of the builder's answer to 7, Dec 8). TODO(human): confirm.
+document.getElementById("gaps").addEventListener("click", e => {
+  const a = e.target.closest("a[data-id]");
+  if (!a) return;
+  e.preventDefault();
+  const o = document.getElementById("outline-" + a.dataset.id);
+  o.hidden = !o.hidden;
+  note(`${o.hidden ? "closed" : "opened"} module: ${a.dataset.id}`);
+});
+</script>
+</body>
+</html>

@@ -33,7 +33,7 @@ What counts, so it can be checked afterwards (the builder, Dec 8):
 
 ## Module drafts
 
-[`modules.md`](modules.md) has the draft content for all ten modules, focused on interactive methods, with numbered sources for each. Drafted by Claude (Dec 8); reviewed by the builder, a former teacher trainer, the same day. The sources were cited from Claude's knowledge, not checked against the originals yet; "Common practice" marks methods with no source. Where a pod research record fits (#3, #4, #6, #8, #13), it's cited. The page shows the same text, from `index.html`.
+[`modules.md`](modules.md) has the draft content for all ten modules, focused on interactive methods, with numbered sources for each. Drafted by Claude (Dec 8); reviewed by the builder, a former teacher trainer, the same day. The sources were cited from Claude's knowledge, then checked online the same day and corrected (see the note at the top of `modules.md`); "Common practice" marks methods with no source. Where a pod research record fits (#3, #4, #6, #8, #13), it's cited. The page shows the same text, from `index.html`.
 
 ## Facilitator notes template
 

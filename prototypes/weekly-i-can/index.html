@@ -160,18 +160,13 @@ const WEEKS = {
 const START_WEEK = null;
 
 // Version 2 (Dec 8): the learner marks where they stand on each statement ("sorting").
-// "I'm working on this" is the builder's label.
-// TODO(human): the other choices. How many, and exactly what they say?
-// Weigh: two choices force a side; three allow a middle; a choice like "Not yet" invites honesty, but
-// "I can already" may be what everyone picks if it sounds like the right answer. Your question is whether
-// they mark where they stand, so the words decide how easy it is to be honest.
-const CHOICES = ["[Choice A]", "I'm working on this", "[Choice B]"];
+// Choices written by the builder (Dec 8).
+const CHOICES = ["Yes, I can", "I'm working on this", "What's this?"];
 
 // The writing step, shown under the statements once a week is open.
-// TODO(human): the prompt above the text box. Your idea: "at the end they write how they're working on this."
-// Decide: does it ask about every statement they marked "I'm working on this", or just one? Does it ask
-// what they're doing, what's in the way, or what help they want? Each gives you a different kind of answer.
-const WRITE_PROMPT = "[Prompt: how are you working on this?]";
+// Builder (Dec 8): list this week's statements they have NOT marked "Yes, I can", then ask how they're working on them.
+// Prompt wording is the builder's ("something like"); change it here.
+const WRITE_PROMPT = "How are you working on these?";
 
 // LATER, NOT IN THIS PROTOTYPE: connect this to the existing weekly Learning Log
 // (where participants already rate progress and write "one thing I learned"). Builder's note, Dec 8.
@@ -252,7 +247,7 @@ const notes = {};
 function renderWrite(w) {
   const write = document.getElementById("write");
   if (!write) return;
-  const working = WEEKS[w].items.filter((_, i) => marks[`${w}-${i}`] === "I'm working on this");
+  const working = WEEKS[w].items.filter((_, i) => marks[`${w}-${i}`] !== "Yes, I can");
   write.innerHTML = `<label for="note">${WRITE_PROMPT}</label>` +
     (working.length ? `<ol>${working.map(([stmt]) => `<li>I can ${stmt}</li>`).join("")}</ol>` : "") +
     `<textarea id="note"></textarea>`;

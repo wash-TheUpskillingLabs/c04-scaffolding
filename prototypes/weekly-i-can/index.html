@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week by week: I can</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Tokens and rules copied from the comment at the top of index.html's <style>.
+   Paper background, Geologica, one 14px radius, hairline rules. No cards, no arrows, no gradients. */
+:root {
+  --ink:#00141b; --forest:#005f68; --teal:#0094a0; --teal-deep:#007882; --paper:#f6f4ef; --gold:#cfab67;
+  --on-paper:#00141b; --on-paper-2:#3d4a4f; --rule:rgba(0,20,27,.14);
+  --r:14px; --max:720px; --g:16px;
+  --font:"Geologica",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+* { box-sizing:border-box; }
+html, body { background:var(--paper); }
+body { margin:0; font-family:var(--font); font-size:17px; line-height:28px; color:var(--on-paper); -webkit-font-smoothing:antialiased; }
+main { max-width:var(--max); margin:0 auto; padding:40px var(--g) 64px; }
+h1 { font-size:32px; line-height:40px; font-weight:600; letter-spacing:-.02em; margin:0 0 16px; }
+h2 { font-size:22px; line-height:28px; font-weight:600; margin:0 0 4px; }
+p { margin:0 0 16px; }
+a { color:var(--teal-deep); }
+.quiet { color:var(--on-paper-2); font-size:15px; line-height:24px; }
+.draft { color:var(--on-paper-2); font-size:13px; line-height:20px; border:1px dashed var(--rule); border-radius:var(--r); padding:8px 12px; margin:0 0 24px; }
+
+/* The timeline: three months, each a row of week dots. */
+.months { margin:24px 0 32px; border-top:1px solid var(--rule); }
+.month { padding:16px 0; border-bottom:1px solid var(--rule); }
+.month .name { font-size:15px; line-height:24px; color:var(--on-paper-2); margin:0 0 8px; }
+.weeks { display:flex; flex-wrap:wrap; gap:8px; }
+.week { font:inherit; font-size:15px; line-height:20px; text-align:left; background:none; color:var(--on-paper);
+  border:1px solid var(--rule); border-radius:var(--r); padding:8px 12px; cursor:pointer; }
+.week b { font-weight:600; display:block; }
+.week span { color:var(--on-paper-2); }
+.week[aria-pressed="true"] { border-color:var(--teal-deep); background:#fff; }
+
+/* The selected week's statements. */
+#panel h2 { margin-top:8px; }
+ul { list-style:none; margin:16px 0 0; padding:0; }
+li { padding:16px 0; border-top:1px solid var(--rule); }
+li:last-child { border-bottom:1px solid var(--rule); }
+.stmt { display:block; }
+.practice { display:block; font-size:15px; line-height:24px; color:var(--on-paper-2); }
+.act { font:inherit; font-size:15px; font-weight:600; background:none; color:var(--teal-deep); border:1px solid var(--teal-deep); border-radius:var(--r); padding:4px 12px; margin:8px 0 0; cursor:pointer; }
+
+button:focus-visible, a:focus-visible, summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+details { margin:48px 0 0; font-size:13px; line-height:20px; color:var(--on-paper-2); }
+summary { cursor:pointer; }
+pre { white-space:pre-wrap; font-size:13px; line-height:20px; border:1px solid var(--rule); border-radius:var(--r); padding:12px; margin:8px 0 0; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="draft">Rough prototype. Made-up draft, not how The Labs runs today. Nothing is saved or sent anywhere.</p>
+
+  <!-- TODO(human): what they see first. Write the heading and one sentence under it.
+       Decide: does it tell them what to do ("Find your week"), or just name the page and let them explore?
+       Weigh: the more the page tells them, the less you learn about whether they'd find their week on their own,
+       which is half of your prediction. -->
+  <h1>[Heading]</h1>
+  <p>[One sentence under the heading.]</p>
+
+  <div class="months" id="months"></div>
+
+  <section id="panel" aria-live="polite"></section>
+
+  <details>
+    <summary>Observer log (for the person running the session)</summary>
+    <pre id="log"></pre>
+  </details>
+
+</main>
+
+<script>
+// Weeks 0 to 12 from the dashboard timeline. Statements and practice names from statements.md.
+const MONTHS = [
+  { name: "Month 1: Problem Discovery & Definition", weeks: [0, 1, 2, 3] },
+  { name: "Month 2: Exploration & Experimentation", weeks: [4, 5, 6, 7] },
+  { name: "Month 3: Prototype Building & Iterating", weeks: [8, 9, 10, 11, 12] },
+];
+
+const WEEKS = {
+  0: { title: "Kickoff + Summit", items: [
+    ["say in one sentence what the Build Cycle is for, and what I want from it", "Goal setting"],
+    ["explain that I research a problem with a larger group first, then join a team of 3 to 5 in week 7", "Team formation"],
+    ["check which “I can” Foundations statements I already meet, and pick where to start", "Self-assessment"],
+  ]},
+  1: { title: "Problem Proposals", items: [
+    ["find out who first called this a problem, how they described it, and what has been tried", "Problem history"],
+    ["write a problem proposal: what is happening, who it affects, and what has been tried", "Problem statement"],
+  ]},
+  2: { title: "Problem Voting", items: [
+    ["compare proposals and vote for one based on the evidence, not the pitch", "Problem prioritization"],
+    ["plan and run a short interview, and write it up without names", "User research, interviewing"],
+  ]},
+  3: { title: "Pod Creation", items: [
+    ["map the people who affect the problem today, and what each wants", "Stakeholder mapping"],
+    ["widen the map to everyone around the problem who isn’t in the room", "Ecosystem mapping"],
+    ["use AI to speed up research, and check what it tells me against a source", "AI-assisted research"],
+  ]},
+  4: { title: "Meet the Pods", items: [
+    ["group what I found into patterns, and patterns into themes: the needs many players share", "Synthesis, insights"],
+    ["say what makes the problem hard: two things that are both true and pull against each other", "Problem statement, problem analysis"],
+    ["write a frame: “Everyone assumes this is about ___. What if it’s about ___?”, then turn it into a question to design for", "Reframing, hypothesis, “How might we”"],
+  ]},
+  5: { title: "Experiments", items: [
+    ["build a quick probe to test a frame (a landing page, a mock-up, a survey) in a few hours with AI", "Rapid prototyping, MVP"],
+    ["show a probe to real people and record what they did and said", "User testing, customer discovery"],
+    ["say how each stakeholder would benefit under this frame", "Value proposition"],
+  ]},
+  6: { title: "Project Pitches", items: [
+    ["pitch an idea in 3 minutes: the problem, who it’s for, and the evidence", "Pitching, storytelling"],
+    ["write a handoff packet: the problem, paradox, themes, frames, evidence and likely owner", "Research synthesis"],
+  ]},
+  7: { title: "Project Voting", items: [
+    ["translate earlier terms into the ones used next (themes → insights, frame → “How might we”, field map → stakeholders and personas)", "Design thinking vocabulary"],
+    ["explain what joining a team means: my role, what I’ve committed to, and agree to common norms around communication, logistics, meeting schedules and platforms", "Team charter"],
+  ]},
+  8: { title: "Meet the Projects", items: [
+    ["set up a shared repo and hosting so everyone on the team can contribute", "Version control, team workflow"],
+    ["write a short product requirements doc: who it’s for, the problem, what’s in and out", "PRD, scoping"],
+  ]},
+  9: { title: "Mentor Intensive", items: [
+    ["plan a week of work, release something, and review it with the team", "Agile sprints, weekly releases"],
+    ["bring a mentor a specific question, with what I’ve tried", "Asking for help"],
+  ]},
+  10: { title: "Mentor Intensive", items: [
+    ["test with real users and change the build based on what I saw", "Build-measure-learn, usability testing"],
+    ["map who would need to do what differently to adopt this, and what it costs or gains them", "Change management, adoption planning"],
+  ]},
+  11: { title: "Rehearsal", items: [
+    ["tell the story of our project: the problem, the frame, what we built and what we learned", "Storytelling, presenting"],
+    ["describe what I can now do, in words an employer would recognize", "Career storytelling"],
+  ]},
+  12: { title: "Showcase + Summit", items: [
+    ["write a handoff README: status, next steps and contacts", "Documentation, open source handoff"],
+    ["run a short retro: what went well, what was hard, what we got wrong about the frame", "Retrospective"],
+  ]},
+};
+
+// TODO(human): which week is open when the page loads.
+// Options: null (nothing open; they must pick a week), or a number (e.g. 0, or the week your scene puts them in).
+// Weigh: your prediction says "they find their week". If you open it for them, you can't see whether they find it.
+const START_WEEK = null;
+
+// TODO(human): the one thing they can do with a statement. This is the action that would show
+// "deciding what to work on", so it is the heart of your question.
+// Decide the label (e.g. "I'll work on this", "Not yet", "I can already"), and whether there is one button or a choice.
+// Weigh: a button that says what you hope they'll do may lead them; no button means you only learn from what they say aloud.
+const ACTION_LABEL = "[Button label]";
+
+// Routine: the observer log. Seconds since the page opened, then what they did.
+const t0 = Date.now();
+const logEl = document.getElementById("log");
+function log(msg) {
+  const s = ((Date.now() - t0) / 1000).toFixed(1).padStart(6, " ");
+  logEl.textContent += `${s}s  ${msg}\n`;
+}
+log("page opened");
+
+const monthsEl = document.getElementById("months");
+const panel = document.getElementById("panel");
+let current = null;
+
+for (const m of MONTHS) {
+  const div = document.createElement("div");
+  div.className = "month";
+  div.innerHTML = `<p class="name">${m.name}</p><div class="weeks"></div>`;
+  const row = div.querySelector(".weeks");
+  for (const w of m.weeks) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "week";
+    b.dataset.week = w;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<b>Week ${w}</b><span>${WEEKS[w].title}</span>`;
+    b.addEventListener("click", () => { log(`opened week ${w}`); show(w); });
+    row.appendChild(b);
+  }
+  monthsEl.appendChild(div);
+}
+
+function show(w) {
+  current = w;
+  document.querySelectorAll(".week").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.week === w)));
+  const wk = WEEKS[w];
+  panel.innerHTML = `<h2>Week ${w}: ${wk.title}</h2><p class="quiet">By the end of this week:</p><ul></ul>`;
+  const ul = panel.querySelector("ul");
+  wk.items.forEach(([stmt, practice], i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="stmt">I can ${stmt}</span><span class="practice">${practice}</span>`;
+    const act = document.createElement("button");
+    act.type = "button";
+    act.className = "act";
+    act.textContent = ACTION_LABEL;
+    // TODO(human): what happens when they click it. Right now it only writes to the observer log.
+    // Options: nothing visible; the button changes ("Added"); a short list of picks builds up at the top.
+    // Weigh: something visible confirms the action, but a running list starts to look like a planner, which is a second prototype.
+    act.addEventListener("click", () => log(`week ${w}, statement ${i + 1}: clicked "${ACTION_LABEL}" (${practice})`));
+    li.appendChild(act);
+    ul.appendChild(li);
+  });
+}
+
+if (START_WEEK !== null) show(START_WEEK);
+</script>
+</body>
+</html>

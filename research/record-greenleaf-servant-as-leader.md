@@ -21,7 +21,18 @@ Greenleaf calls difficult to administer. Paraphrased, in two halves:
   or at least not become further deprived?
 
 ## What it tells us about the problem (my read)
-[mine]
+Poderators would like to offer support if they see that their pod or team
+is struggling. The two Poderators we spoke to (#29, #39) were unsure whether
+to offer help, or understood that The Labs discouraged it, since The Labs
+encourages autonomy. Greenleaf's test gives us a path where support and
+autonomy can both be true. It tells us both how to offer support and whether
+it helped.
+
+Scrum Alliance describes a Scrum Master as a coach and a guide, and calls the
+role a servant leader, also called a "true leader" in the Scrum Guide. It also
+says the Scrum Master teaches the team to manage itself and then steps back,
+which fits with support and autonomy both being true
+(https://www.scrumalliance.org/what-is-a-scrum-master).
 
 ## Is any of this hearsay?
 No, it is the author's own essay. Limits: this is the 1973 revision, not

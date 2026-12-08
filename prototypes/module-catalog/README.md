@@ -1,6 +1,6 @@
 # Module catalog (prototype)
 
-> **Version 2, current thinking as of Dec 3, 2026.** A version to react to, not a finished design. It follows the PRD as it stood on Dec 3: cards recommend and never gate, related content replaces prerequisites, tags can emerge and then get approved, and each module has a feedback prompt that goes to a review queue. Version 1 was a quick first pass and carried little weight. The Thinking tab in the page lists what is decided, what is a working name, and what is only proposed.
+> **Version 2, current thinking as of Dec 3, 2026, with Dec 8 additions** (help logs can say what didn't work first; the Thinking tab lists the Dec 8 decisions). A version to react to, not a finished design. It follows the PRD as it stood on Dec 3: cards recommend and never gate, related content replaces prerequisites, tags can emerge and then get approved, and each module has a feedback prompt that goes to a review queue. Version 1 was a quick first pass and carried little weight. The Thinking tab in the page lists what is decided, what is a working name, and what is only proposed.
 
 A rough probe of the PRD "[A Bottom-Up Module Catalog for The Upskilling Labs](PRD.md)" (draft of Nov 14, 2026). Help given in one situation gets logged in a few lines. Modules form around the situations that keep coming back. Each module is one Markdown file with a standard structure and a review of the learning material. Keeping it current runs through an open queue that anyone with permission can pick items up from (schema draft, proposal 10), not through named maintainers. The catalog lists each module as a card.
 
@@ -18,7 +18,7 @@ Open it at `/prototypes/module-catalog/` on the pod site, or open `index.html` s
 
 | Piece | Where | What it is |
 | --- | --- | --- |
-| Help log (the schema draft's name; the Nov 21 memo said "situation log") | `help-logs/<date>-<slug>.md` | What the problem was and what worked. Role, never a name. Template: `help-logs/_template.md`. The "Write a help log" view writes one for you and can open it as a GitHub issue. |
+| Help log (the schema draft's name; the Nov 21 memo said "situation log") | `help-logs/<date>-<slug>.md` | What the problem was, what didn't work first (optional) and what worked. Role, never a name. Template: `help-logs/_template.md`. The "Write a help log" view writes one for you and can open it as a GitHub issue. |
 | Module | `modules/<slug>.md` | The module: its metadata in the front matter (shown on its page under "About this module"), then an overview (the general-knowledge entry), exercises, notes for facilitators and resources. `formed_from` lists the situations it grew from. Template: `modules/_template.md`. |
 | Card | The catalog list, and the OpenGraph image on each module page | A view of a module, the way an event has a card: title, summary, thumbnail and a few metadata fields. The card is how you find a module. It isn't part of how a module is built. |
 | Taxonomy | `taxonomy.md` | A small starting set of tags and metadata values. Any tag can be used. The build lists the new ones and counts them so they can grow from use. |
@@ -52,7 +52,9 @@ Values outside the starting set are only warnings, because the taxonomy is meant
 
 - **The card is a view, not part of a module.** The metadata belongs to the module. The card shows a default set of fields plus the title, summary and thumbnail, and a row of checkboxes above the cards switches each field on or off, so testers can say which ones they would use. The defaults are a guess for testers to correct. Home is off by default because whether learners should see it is open.
 - **Plain words, then standard terms.** Authors write plain words. Each module page shows a proposed mapping to LRMI (kind of learning, time) and O*NET (skills) for a maintainer to check. The pairings are a proposal, not a decision.
-- **Working names.** "Before you start" (what is recommended first), "Handing over" (a facilitator-notes heading) and "Home" can change.
+- **Working names.** "Before you start" (what is recommended first; "Recommended preparation" is another candidate), "Handing over" (a facilitator-notes heading) and "Home" can change.
+- **Learner filter not shown yet.** Decided Dec 8: the catalog is filterable by learner stage, in plain words. The "Stage" filter here means before, during or after a Cycle, so the learner filter needs another name, and whether it is a new field or a filter on "Who it's for" is open. It goes in once those are settled.
+- **Help logs can say what didn't work first** (Dec 8), an optional section, so a log records the alternate route.
 - **Skills as technical or durable** tests a suggestion from issue #47. It is not decided.
 - **Feedback prompt.** "Was this the right fit?" on each module page opens a prefilled GitHub issue as the review-queue item. It never edits a module.
 - **"Recurring" means two or more help logs sharing a tag with no module.** That is a display rule, not a decision. When repeated help becomes a module, and who decides, is still open.
@@ -63,7 +65,7 @@ Values outside the starting set are only warnings, because the taxonomy is meant
 
 ## Who saw it, and what we learned
 
-Not shown to anyone yet. The PRD's first test is to write three or four real past workshops as modules and show their cards to a participant, a workshop leader and an employer.
+A few people have looked at it so far; their roles are still to add below. The PRD's first test is to write three or four real past workshops as modules and show their cards to a participant, a workshop leader and an employer.
 
 | Date | Who (role) | What they did | What we learned |
 | --- | --- | --- | --- |

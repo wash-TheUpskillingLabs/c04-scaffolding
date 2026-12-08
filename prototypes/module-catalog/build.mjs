@@ -163,6 +163,7 @@ const situations = readDir("help-logs").map((f) => {
     tags: asList(data.tags),
     module: data.module || "",
     problem: section(body, "The problem"),
+    didnt: section(body, "What didn't work first"),
     worked: section(body, "What worked"),
     file,
   };
@@ -170,7 +171,7 @@ const situations = readDir("help-logs").map((f) => {
   if (!s.problem) errors.push(`${file}: needs a "## The problem" section`);
   if (!s.worked) errors.push(`${file}: needs a "## What worked" section`);
   if (s.scale && !STARTING.scale.includes(s.scale)) warnings.push(`${file}: scale "${s.scale}" is outside the starting values`);
-  const words = (s.problem + " " + s.worked).split(/\s+/).length;
+  const words = (s.problem + " " + s.didnt + " " + s.worked).split(/\s+/).length;
   if (words > 150) warnings.push(`${file}: ${words} words. A help log is meant to be a few lines.`);
   return s;
 });
@@ -353,7 +354,7 @@ function modulePage(m) {
   const formed = m.formed_from.map((id) => situationById[id]).filter(Boolean);
   const situationsHtml = formed.length
     ? `<h2>Formed from</h2><p class="quiet">The help logs this module grew from: what the problem was and what worked.</p><ul class="situations">${formed
-        .map((s) => `<li><span class="meta">${esc(s.date)}, logged by ${esc(s.logged_by)}${s.scale ? `, ${esc(s.scale)}` : ""}</span><p><strong>The problem.</strong> ${inline(s.problem.replace(/\n+/g, " "))}</p><p><strong>What worked.</strong> ${inline(s.worked.replace(/\n+/g, " "))}</p></li>`)
+        .map((s) => `<li><span class="meta">${esc(s.date)}, logged by ${esc(s.logged_by)}${s.scale ? `, ${esc(s.scale)}` : ""}</span><p><strong>The problem.</strong> ${inline(s.problem.replace(/\n+/g, " "))}</p>${s.didnt ? `<p><strong>What didn't work first.</strong> ${inline(s.didnt.replace(/\n+/g, " "))}</p>` : ""}<p><strong>What worked.</strong> ${inline(s.worked.replace(/\n+/g, " "))}</p></li>`)
         .join("")}</ul>`
     : `<h2>Formed from</h2><p class="quiet">No help logs yet. This module was written from a past workshop.</p>`;
   return `<!doctype html>

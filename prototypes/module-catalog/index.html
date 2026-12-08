@@ -17,7 +17,7 @@
     <p class="lockup"><a href="/">Scaffolding</a>, a prototype with mostly made-up data</p>
     <h1>Module catalog</h1>
     <p class="q">Help given in one situation gets logged. Modules form around the situations that keep coming back. Every module is optional.</p>
-    <p class="banner"><strong>Current thinking, Dec 3, 2026.</strong> A version to react to, not a finished design. Four of the five modules are invented, and fields marked "working name" can change. See the Thinking tab.</p>
+    <p class="banner"><strong>Current thinking, Dec 8, 2026.</strong> A version to react to, not a finished design. Four of the five modules are invented, and fields marked "working name" can change. See the Thinking tab.</p>
   </div>
 </header>
 
@@ -58,8 +58,16 @@
   </section>
 
   <section id="view-thinking" hidden>
-    <h2>Current thinking, Dec 3, 2026</h2>
-    <p>This is the Scaffolding pod's current thinking, shown so people can react to it. The first version was a quick first pass and carried little weight. This version follows the <a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/PRD.md">PRD</a> as it stood on Dec 3. The PRD is the record; if this page and the PRD disagree, the PRD wins.</p>
+    <h2>Current thinking, Dec 8, 2026</h2>
+    <p>This is the Scaffolding pod's current thinking, shown so people can react to it. The first version was a quick first pass and carried little weight. This version follows the <a href="https://github.com/wash-TheUpskillingLabs/c04-scaffolding/blob/main/prototypes/module-catalog/PRD.md">PRD</a> as it stood on Dec 3, with the Dec 8 decisions below added. The PRD is the record; if this page and the PRD disagree, the PRD wins.</p>
+    <h3>Decided on Dec 8</h3>
+    <ul>
+      <li><strong>The catalog is filterable by learner stage,</strong> in plain words a newcomer would pick for themselves. It is not shown here yet: the name is open ("Starting point" is suggested), and so is whether it is a new field or a filter on "Who it's for". The "Stage" filter here means before, during or after a Cycle, which is a different thing.</li>
+      <li><strong>Help logs record alternate routes.</strong> The first fix might not have worked, so a log can say what didn't work first and what worked instead.</li>
+      <li><strong>Help log names are collected, and Upskillers see roles.</strong> Which other roles see names is open. This prototype stays roles only, because the repo is public.</li>
+      <li><strong>Content governance:</strong> a guideline for how often content is checked, by whom, and when it is retired. Not written yet.</li>
+      <li><strong>Learning paths</strong> are proposed: suggested routes toward a goal that someone can join partway, skip or leave. Not in this prototype.</li>
+    </ul>
     <h3>Decided on Dec 3</h3>
     <ul>
       <li><strong>Cards recommend and never gate.</strong> "Who it's for" and "Before you start" are advice. Nothing on a card keeps anyone out.</li>
@@ -71,7 +79,7 @@
     </ul>
     <h3>Working names, may change</h3>
     <ul>
-      <li><strong>Before you start</strong>: what is recommended before starting. It replaces "Good to know", which was too vague. Other candidates are "Recommended first" and "Get ready". Open: does it stay a one-line field for experience, or fold into Related content, since a step (create a GitHub account) or a reading (about agents) is already a related item?</li>
+      <li><strong>Before you start</strong>: what is recommended before starting. It replaces "Good to know", which was too vague. Other candidates are "Recommended first", "Get ready" and "Recommended preparation". Open: does it stay a one-line field for experience, or fold into Related content, since a step (create a GitHub account) or a reading (about agents) is already a related item?</li>
       <li><strong>Handing over</strong>: the facilitator-notes heading for how support comes down as people get more confident. The industry names are "fading" (cognitive apprenticeship) and "gradual release of responsibility" ("I do, we do, you do").</li>
       <li><strong>Home</strong>: whether a module belongs to the national catalog or one regional lab. Whether learners see it on the card is open. It is off by default here. Turn it on above.</li>
     </ul>
@@ -89,10 +97,11 @@
 
   <section id="view-log" hidden>
     <h2>Write a help log</h2>
-    <p>A few lines: what the problem was and what worked. Roles only, never names, because the repo is public. No recordings or transcripts.</p>
+    <p>A few lines: what the problem was, what didn't work first if anything, and what worked. Roles only, never names, because the repo is public. No recordings or transcripts. (In the real catalog, names would be collected and shown by role; which roles see names is open. See the PRD.)</p>
     <form class="form-grid" id="log-form">
       <div><label for="l-problem">The problem</label><textarea id="l-problem" required placeholder="What was someone stuck on?"></textarea></div>
-      <div><label for="l-worked">What worked</label><textarea id="l-worked" required placeholder="What got them unstuck? If nothing did, say so."></textarea></div>
+      <div><label for="l-didnt">What didn't work first (optional)</label><textarea id="l-didnt" placeholder="What was tried first that didn't help? Leave blank if the first thing worked."></textarea></div>
+      <div><label for="l-worked">What worked</label><textarea id="l-worked" required placeholder="What got them unstuck, or what worked instead? If nothing did, say so."></textarea></div>
       <div><label for="l-role">You are</label><input id="l-role" list="roles" placeholder="a mentor"></div>
       <datalist id="roles"><option value="a mentor"><option value="a Poderator"><option value="a participant"><option value="an organizer"><option value="a workshop leader"></datalist>
       <div><label for="l-scale">Scale</label><select id="l-scale"><option>1:1</option><option>1:few</option><option>1:cohort/public</option></select></div>
@@ -202,7 +211,7 @@ const bySlug = Object.fromEntries(C.modules.map((m) => [m.slug, m]));
 function situationItem(s) {
   const mod = s.module && bySlug[s.module] ? `<a href="m/${s.module}/">${esc(bySlug[s.module].title)}</a>` : "No module yet";
   return `<li><span class="meta">${esc(s.date)}, logged by ${esc(s.logged_by)}${s.scale ? `, ${esc(s.scale)}` : ""}. Tags: ${esc(s.tags.join(", "))}. Module: ${mod}</span>
-    <p><strong>The problem.</strong> ${esc(s.problem)}</p><p><strong>What worked.</strong> ${esc(s.worked)}</p></li>`;
+    <p><strong>The problem.</strong> ${esc(s.problem)}</p>${s.didnt ? `<p><strong>What didn't work first.</strong> ${esc(s.didnt)}</p>` : ""}<p><strong>What worked.</strong> ${esc(s.worked)}</p></li>`;
 }
 $("situations").innerHTML = [...C.situations].sort((a, b) => b.date.localeCompare(a.date)).map(situationItem).join("");
 const seeds = C.tags.filter((t) => t.unmoduled >= 2);
@@ -221,6 +230,7 @@ $("log-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const today = new Date().toISOString().slice(0, 10);
   const problem = $("l-problem").value.trim();
+  const didnt = $("l-didnt").value.trim();
   const worked = $("l-worked").value.trim();
   const tags = $("l-tags").value.split(",").map((t) => t.trim().toLowerCase().replace(/\s+/g, "-")).filter(Boolean);
   const md = `---
@@ -234,7 +244,7 @@ module: ${$("l-module").value}
 ## The problem
 
 ${problem}
-
+${didnt ? `\n## What didn't work first\n\n${didnt}\n` : ""}
 ## What worked
 
 ${worked}

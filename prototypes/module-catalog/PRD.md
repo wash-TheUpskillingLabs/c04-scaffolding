@@ -1,6 +1,6 @@
 # PRD: A Bottom-Up Module Catalog for The Upskilling Labs (C04 Scaffolding)
 
-Draft of 2026-11-14, updated 2026-12-03. Hypotheses to test, not settled design.
+Draft of 2026-11-14, updated 2026-12-08. Hypotheses to test, not settled design.
 
 ## Overview
 
@@ -116,12 +116,14 @@ The goal is that help given in a specific situation can become shared learning m
 
 ## Requirements
 
-The requirements come in six parts: capturing help given, the module itself, the card that lists it, review of the learning material, structure for volunteers and mentors, and the shared taxonomy. They come from the steering committee member's notes, the interviews, and the Nov 21 memo and participant guide, and each is a candidate to test.
+The requirements come in six parts: capturing help given, the module itself, the card that lists it, review of the learning material, structure for volunteers and mentors, and the shared taxonomy. A proposal for learning paths (Dec 8) follows them. They come from the steering committee member's notes, the interviews, and the Nov 21 memo and participant guide, and each is a candidate to test.
 
 ### Capture help given
 
 - A short log for help given in a specific situation (a help log, the schema draft's name): what the problem was and what worked. It should be light enough for a mentor to write in minutes. [Steering notes, Nov 14]
-- A log can name the participants and mentors involved, as the people who solved it. Whether logs are public, and whether someone can ask to be left out, is open. [Pod maintainer, Nov 24]
+- A log can name the participants and mentors involved, as the people who solved it. [Pod maintainer, Nov 24]
+- Names are collected in the database, and who sees them depends on role. Upskillers see roles, not names. Poderators, and possibly others, will likely need names; which roles is open. Also open: names on one's own log, people who are not members, free text that contains names, and opting out. Whether logs are public is still open. [Pod maintainer, Dec 8]
+- A log can record alternate routes: the first fix might not have worked, so it says what was tried and what worked instead. The schema draft's `what_didnt_work` holds the first. [Pod maintainer, Dec 8; Schema draft]
 - The record asks how the way a mentor solved an escalated team's problem is captured. Putting it in the log, and forming modules from accrued logs, is the pod's proposal. [Steering notes, Nov 14 (question); Claude's proposal]
 - Everything starts tied to one situation. A situation that recurs, or an approach that holds across several, becomes a candidate for a module. Who decides, and when, is open. [Steering notes, Nov 14; Claude's proposal]
 
@@ -179,20 +181,21 @@ Beyond the fields:
 
 - Nothing in the card format marks a module as required, because modules are optional by default. [Claude's proposal; follows from #25, where modules are optional]
 - Cards recommend and never gate. Who it's for, recommended experience and a related prerequisite do not stop anyone from attending. A skill level that kept someone out is judged to go too far. Where something is required, a Cycle step says so, not the module (schema `expectation`). [Pod maintainer, Dec 3]
-- The trail is an analogy, not a field name. Trail apps such as AllTrails post a type, a difficulty and what to bring, and the card can do a similar job. Difficulty is an example from those apps only. Nothing yet shows it is the right word for a workshop or a cohort, so the card does not use it. [Pod maintainer, Dec 3]
+- The trail is an analogy, not a source of field names. Trail apps such as AllTrails post a type, a difficulty and what to bring, and the card can do a similar job. Difficulty is an example from those apps only. Nothing yet shows it is the right word for a workshop or a cohort, so the card does not use it, and on Dec 8 it was set aside as a name for the learner filter (below). [Pod maintainer, Dec 3 and Dec 8]
 - A maintainer sets who it's for and the recommended experience, with organizers or a reviewer confirming. Who exactly is open. Learner feedback can change them after review, as trail ratings change with hikers' reports: "right level" answers go to the review queue (schema proposal 8) and do not edit the card on their own. [Pod maintainer, Dec 3; Schema proposal 8]
-- Recommended content is written for the learner. The person delivering is assumed to have the skills. What a volunteer needs in order to deliver a module is a follow-up with the people bringing on moderators and subject-matter experts. [Pod maintainer, Dec 3]
+- Recommended content is written for the learner. The person delivering is assumed to have the skills. What a volunteer needs in order to deliver a module is a follow-up with the people bringing on moderators and subject-matter experts. No definition of moderator was found in the repo; it may mean Pod Facilitators, and that is open. [Pod maintainer, Dec 3 and Dec 8]
 - Related content is reusable content in the content model, not a document that goes stale. Each reading or exercise is its own item with its own maintainer and review date, so one fix updates every card that points to it. Items can live in the catalog or be links to outside material, and the link check stays for the outside ones. Scaffolding says which relations are needed. How they are stored is Front Door's lane. This applies the reusable content components Must above. [Pod maintainer, Dec 3; Memo, Nov 21 (stale docs)]
 - A card can be written from a past workshop in one sitting, so the catalog can start from what already exists. [Pod maintainer, handoff]
 - A card has a status, such as draft or stable, so readers know how far to trust it. Draft would mean the material is still being written or not yet reviewed, and stable that it has been reviewed and can be relied on. Claude suggested this from a Carpentries lesson life cycle in the pod maintainer's earlier notes, but the Carpentries case draft in the repo says nothing on a life cycle, so it is an idea to test, not a finding and not from the steering committee. [Claude's proposal]
 - Cards credit the people behind the material, such as presenters and authors, by name. They link to recordings and slides. [Pod maintainer, Nov 24]
 
 - Cards can be found by situation and by learner stage first, not by Cycle week. How the catalog view works is Front Door's lane. [Memo, Nov 21]
+- The catalog is filterable by learner stage, in plain words a newcomer would pick for themselves (decided Dec 8). Learner stage here means where someone is in their own learning, not the Stage field, which already means before, during or after a Cycle, so the filter needs another name. The name is open: "Starting point" is suggested, and "difficulty", "Good to know" and "recommended level" were set aside. Also open: whether it is a new field or a filter on "Who it's for". A concern was raised that a stage tied to the Cycle breaks for people outside a Cycle, so timing and learner experience look like two filters. This is how the open question on self-direction under "Who it's for" is being worked out, not yet a field. [Pod maintainer, Dec 8]
 
 ### Review of the learning material
 
 - Each module names who reviewed the material itself, and when. A steering committee member said workshops rely entirely on outside experts and their own content, with no QA. [Steering notes, Nov 14]
-- How often to review, and whether the checks below are the right ones, is open. [Open]
+- Content governance (agreed addition, Dec 8): a written guideline for how often content is checked, by whom, and when it is retired. The schema draft's proposal (a maintainer confirms each module once a year, or it is flagged when feedback drops, and a `retired` status keeps it on record but unlisted) is a starting point, not the guideline. How often, by whom, the retirement rule, and whether the checks below are the right ones are open. [Pod maintainer, Dec 8; Schema draft]
 - One idea to test, from a Poderator interview (#29), who spoke as the person who takes on mentors and workshop content (the pod maintainer, Dec 3): ask presenters for the audience's needs, "three key points" and at least two in-class exercises. The interview file marks it as parked, not evidence. [Interview #29, parked]
 
 - Evidence that review matters: the memo's check of the two "What to Expect" docs found an example that doesn't match the book it cites, four milestone dates still marked "Exact date TBD" after the Cycle ended, past dates, a cut-off folder name, stray asterisks from a copy-paste, and an out-of-date "what this Cycle is about" section. Most of it is staleness, not wrong ideas. [Memo, Nov 21]
@@ -208,6 +211,7 @@ Whatever the learning goals turn out to be, volunteers and mentors need some str
 - A named person volunteers can go to when the load is too much, and some way to see when a few people carry most of the sessions. [Pod maintainer (burnout aim); relayed organizer mention]
 - A clear path beyond volunteering, such as the participant to practitioner to contributor to leader path a past participant proposed. The Brigade case quotes chapter leaders saying there is no clear path to grow beyond being a volunteer organization, and one chapter later paid former fellows as mentors. [Memo, Nov 21; Case: Brigades]
 - Plan for short tenures and give new volunteers a valuable first task quickly. Several Brigade chapters saw about three months of high commitment from a new volunteer, and Code for Miami's newcomers dropped off when they got little value. [Case: Brigades]
+- A catalog content maintainer: a new role for the content itself (Dec 8). Nobody is named for it. How it relates to module maintainers and to the schema draft's open upkeep queue is open. [Pod maintainer, Dec 8]
 - Decide which roles count as volunteers. The pod's stakeholder map (players.md) keeps volunteers separate from participants and marks which roles count as volunteers as open, so the list of roles above, including organizer, is provisional. [players.md]
 - Priority (Must), the pod maintainer's proposal of Nov 24: the catalog can be maintained by a non-technical volunteer. That covers fixing or refreshing a module, adding a help log, editing a card, and proposing a new module, without Git, GitHub or Markdown skills. The capability is the requirement. The mechanism is Front Door's lane. [Pod maintainer, Nov 24]
 - A non-builder's change goes through review before it goes live, so opening up updates doesn't lower quality. Who reviews, how fast, and which roles may publish directly and which only propose are open. [Claude's proposal]
@@ -229,6 +233,19 @@ Whatever the learning goals turn out to be, volunteers and mentors need some str
 - Alternatives for skill terms, not chosen: ESCO (European Commission) and the Lightcast Skills Taxonomy. From their own pages, read Dec 3: ESCO's skills pillar has four sub-classifications (knowledge, language skills and knowledge, skills, transversal skills), types concepts as skill/competence or knowledge, and offers them in 28 languages; its page shows 13,939 near the download options without a label and does not state the licence. Lightcast says 34,000+ skills (its meta description says 35,000+) in a category, subcategory, skill hierarchy, free access for nonprofits that register, API access on request, and no licence stated. O\*NET's page states a Creative Commons Attribution 4.0 licence. An earlier comparison, from one vendor's blog, gave about 14,000 for ESCO and 30,000+ for Lightcast, and said Lightcast has been free only for nonprofits since April 2026; the official pages differ on the size and I did not confirm the April date. An official ESCO to O*NET crosswalk exists, for occupations, so choosing one does not rule out the other. [Standards, read Dec 3]
 - The prototype stores the standard term next to the plain-words label on each card as optional "maps to" values. The plain label stays what a learner sees. [Claude's proposal]
 - Cards cite steps by plain name, not number. The participant guide numbers its steps in the Labs' order and the memo's table uses Dorst's order, so the same number points to different steps. [Memo, Nov 21]
+
+### Learning paths (proposal, Dec 8)
+
+New, not in earlier drafts of this PRD. Direction from the pod maintainer, to test. Nothing here is decided beyond the direction itself.
+
+- A learning path is a suggested route toward a goal. A Build Cycle is one. Building an app with AI is another. [Pod maintainer, Dec 8]
+- Someone can join partway, skip or leave. [Pod maintainer, Dec 8]
+- A path shows the last sure point. [Pod maintainer, Dec 8]
+- Some people only need one module or workshop, not a path. [Pod maintainer, Dec 8]
+- Mentors need help preparing. Check the facilitator notes template ([facilitator-notes-template.md](../facilitator-self-check/facilitator-notes-template.md), draft of Dec 8) before proposing anything: it already plans for the learner, the practice and a debrief, and its own note asks how it relates to the module template. [Pod maintainer, Dec 8]
+- A tension to resolve: the non-goals say modules follow no fixed path, and list "you are here" as Wayfinding's lane. A path that can be joined partway, skipped or left is not a curriculum, but where it sits between this catalog and Wayfinding is open.
+
+Open: who decides which goals get a path; how someone knows where to join; whether a path is a chain of related content or a written route; and its overlap with Wayfinding. These are also listed under Open questions.
 
 ## Parked ideas
 
@@ -329,7 +346,9 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] How do mentors and workshop leaders spend their volunteer hours, and what would make that time go further? (no interview covers it)
 - [ ] Does a plan that is fixed for a Cycle matter more than any card? (#28)
 
-- [ ] Who reviews the learning material, what do they check, and how often?
+- [ ] Who reviews the learning material, what do they check, and how often? When is content retired? (Content governance, agreed Dec 8; the guideline is not written.)
+- [ ] Who is the catalog content maintainer (a new role, Dec 8; nobody named)?
+- [ ] What is a moderator? No definition was found; it may mean Pod Facilitators.
 
 - [ ] How are tags and categories meant to emerge, and who decides when a tag becomes a term in the taxonomy?
 - [ ] Which things stay top down (GitHub training is one) and which are optional?
@@ -353,7 +372,11 @@ The biggest risk is that the catalog hardens into a syllabus, which is the trap 
 - [ ] Does The Labs need dedicated capacity, such as a few paid or part-time roles, to keep volunteer-run learning going? One Brigade chapter described its lesson as the need for dedicated capacity.
 - [ ] Which roles count as volunteers: mentors, workshop leaders, facilitators, organizers, maintainers? (players.md marks this open)
 
-- [ ] What is the second field called: "recommended experience", "recommended background" or something else? Does how self-directed the learner is need its own field?
+- [ ] What is the second field called: "recommended experience", "recommended background" or something else? The prototype shows "Before you start", which the pod maintainer said on Dec 8 is also good; "recommended preparation" is another candidate. Does how self-directed the learner is need its own field?
+- [ ] Learner filter (decided Dec 8: filterable by learner stage, in plain words). What is it called ("Starting point" suggested)? Is it a new field or a filter on "Who it's for"? Are timing and learner experience two filters?
+- [ ] Help log names (Dec 8: collected in the database; Upskillers see roles). Which roles see names (Poderators likely, possibly others)? Does someone see names on their own log? How are non-members recorded? What happens to names in free text? Can someone opt out?
+- [ ] Learning paths (proposal, Dec 8): who decides which goals get a path? How does someone know where to join? A chain of related content or a written route? Where is the line with Wayfinding?
+- [ ] Front Door, to ask first: what content system will hold the catalog, and when? Then how submissions are stored, review before publishing, and access.
 - [ ] Form uses standard language (agreed Dec 3, following #47). Which vocabulary and which values? LRMI is proposed because it maps to the IEEE LOM that #47 names. O*NET is the working pick for skill terms, still to confirm. Who does the mapping?
 - [ ] Taxonomy governance for the final product: emerging tags are approved before they become terms. Who approves, how fast, how does someone request a term, and how does that sit with the steering committee's wish that structure emerge? Discussion point. (Pod maintainer, Dec 3; #47)
 - [ ] Issue #47 reports that terms already differ across the project: the module types in the schema don't include meetup although the steering notes and the regional site list it; the regional site says "Learning Library" and the schema says "knowledge base"; the Wayfinding site says "session" and "workshop" but not "event" or "module"; and "maintainer" means a pull-request reviewer on the Wayfinding site and someone looking after a module in the schema. Not checked against those sites here. Which words does the shared taxonomy use? (#47)

@@ -176,7 +176,7 @@ Home: national by default (see "Home and listings").
 | `delivered_by_role` | text | Must | The role that usually runs it. Who taught each session is in `session_people` |
 | `facilitator_notes` | text | Should | How to run it: what to ask instead of telling, and how to step back as people get more confident |
 | `timings` | text[]: `before-attempt`, `when-stuck`, `after` | Should | |
-| `learner_stages` | text[]: `dependent`, `interested`, `involved`, `self-directed` | Should | |
+| `learner_stages` | text[]: `dependent`, `interested`, `involved`, `self-directed` | Should | Dec 8: the catalog is filterable by learner stage, in plain words a newcomer would pick for themselves. The filter's name ("Starting point" suggested), its values, and whether it is this column or a filter on "Who it's for" are open. Not the same as `stages`, which is before, during or after a Cycle |
 | `time_estimate` | text | Should | |
 | `private_way_in`, `way_out` | text | Must if `before-attempt` | Planned struggle can read as public failure (#5) |
 | `validated_note` | text | | For the small top-down core, such as GitHub training. A sentence, not a "required" flag |
@@ -317,7 +317,7 @@ A log stays a few lines. Only the problem and the outcome are required.
 | `id` | serial | |
 | `occurred_on` | date | Required. When the help happened, which can be days before it was logged |
 | `problem` | text | Required. A few lines |
-| `what_didnt_work` | text, nullable | Optional. What was tried first that didn't help, so the next person can skip it |
+| `what_didnt_work` | text, nullable | Optional. What was tried first that didn't help, so the next person can skip it. With `what_worked`, this records an alternate route: the first fix didn't work, and this is what worked instead (Dec 8) |
 | `what_worked` | text, nullable | Blank if nothing did |
 | `outcome` | text: `resolved`, `partly-resolved`, `still-stuck` | Required |
 | `help_needed` | text, nullable | When not resolved: what's still needed |
@@ -325,7 +325,7 @@ A log stays a few lines. Only the problem and the outcome are required.
 | `follow_up_by_participant_id` | integer → `participants`, nullable | Who picked it up |
 | `follow_up_requested_at`, `follow_up_picked_up_at`, `follow_up_done_at` | timestamptz, nullable | Shows how long a request waited, and how long it took to resolve |
 | `follow_up_log_id` | integer → `help_logs`, nullable | The log written when the follow-up happened, so a problem's history reads in order |
-| `logged_by_participant_id` | integer → `participants` | Never shown outside the permissions below |
+| `logged_by_participant_id` | integer → `participants` | Never shown outside the permissions below. Names are collected here (Dec 8); see "Names in help logs" below |
 | `logged_by_role` | text | What others see: "a mentor," "a Poderator" |
 | `scale` | text: `1:1`, `1:few`, `1:cohort/public` | |
 | `source` | text: `learning-session`, `cohort`, `event`, `escalation`, `front-door`, `learning-log` | `escalation`: a team escalated in OLOS and a mentor accepted. `learning-log`: shared from the Learning Log by answering "yes" to "Anything from this week that might be useful to others?" |
@@ -381,6 +381,8 @@ Questions to ask participants: Would you answer "yes" some weeks? What would mak
 "Organizers" means the lab's organizers (OLOS's `lab_leads`). Every Poderator in the home lab can see `support` logs, not only the pod's own, so Poderators can learn from each other's pods (decided Nov 19).
 
 **A note on pods and teams.** At the Labs today, a pod is a group researching one problem area, and project teams form out of it later. In wider use, "pod" usually means a small cross-functional team that builds something together, which is closer to what the Labs calls a team. People at the Labs mix the two up already (organizer interview, #28). Whether to rename them is an open question (Nov 19). Two pairings have come up: **Pod** for the team with **Tribe** above it, or **Team** with **Track** or **Research Group** above it. Either way, the field for the team and the field for the larger group get those names (for example `pod_id` and `tribe_id`, or `team_id` and `track_id`). The proposal and where the terms come from are in the glossary. That's a change for OLOS and the Cycle, not only this schema, so it's listed as an open question.
+
+**Names in help logs (Dec 8).** Names of the people involved are collected in the database. Upskillers see roles (`logged_by_role`, and roles in the text), not names. Poderators, and possibly other roles, will likely need names. Open: which roles see names; whether someone sees names on their own log; how people who are not members are recorded; what happens to names typed into free text; and opting out.
 
 **Who can widen a help log.** Permissions follow the log's home:
 
@@ -467,6 +469,8 @@ Every module, session and resource goes through the same states. Nothing is show
 - An attempt-first module has a private way in and a way out.
 - No names, recordings of people, or identifying details. Outside content is anonymized where needed.
 - Fit with the Labs (brand safety). Content is accurate and current.
+
+**Content governance (agreed Dec 8).** The PRD adds a guideline for how often content is checked, by whom, and when it is retired. It is not written yet. The proposal below is a starting point for it, and the `retired` status above is where retired content goes.
 
 **When it's reviewed again (proposal).** Editing a published module makes a new draft version. The published version stays up until the new one is approved, so nothing changes in front of learners without review. Beyond that, a maintainer confirms each module is current once a year, or a module is flagged when its feedback drops. How often is for the pod to set.
 
@@ -706,6 +710,9 @@ This replaces the two-maintainer rule. A module can be published with no named p
 ## Open questions
 
 - [ ] Must identifying details come out of a help log before it's seen beyond its home?
+- [ ] Help log names (Dec 8): which roles see names, names on one's own log, non-members, names in free text, opting out. See "Names in help logs".
+- [ ] Learner filter (Dec 8): its name, its values, and whether it uses `learner_stages` or `who_its_for`.
+- [ ] Content governance (Dec 8): how often content is checked, by whom, and when it is retired. Who is the catalog content maintainer, a new role with nobody named?
 - [ ] What does a review check, and how often is a module confirmed as current? Drafted above as a proposal.
 - [ ] What's the default listing distance, and can each lab change its own?
 - [ ] Do notifications fit OLOS's existing follows, or need `location_follows`?

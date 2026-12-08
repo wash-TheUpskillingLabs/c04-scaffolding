@@ -52,6 +52,8 @@ These are starting points, not a fixed list. `build.mjs` warns, but does not fai
 
 `who_its_for` and `recommended_experience` (shown as "Before you start", a working name) are plain sentences, not coded values. They are advice and never a gate. Grow's learner stages (dependent, interested, involved, self-directed) are a starting point for the words, not required.
 
+Decided Dec 8: the catalog is filterable by learner stage, in plain words a newcomer would pick for themselves. `stage` above means before, during or after a Cycle, so the learner filter needs another name ("Starting point" is suggested). Its name, its values, and whether it is a new field or a filter on `who_its_for` are open (PRD, The card).
+
 ## Standards for portability (proposed)
 
 The field-by-field mapping, with the skill vocabularies compared, is in [`crosswalk.md`](crosswalk.md). It is a draft for the pod maintainer to trim.
